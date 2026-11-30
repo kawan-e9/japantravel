@@ -2,7 +2,8 @@
   "name": "Japan Winter Field Guide (冬旅案内)",
   "short_name": "冬旅案内",
   "description": "Panduan perjalanan musim dingin Jepang 10 hari (27 Des 2026 - 5 Jan 2027).",
-  "start_url": "./index.html",
+  "id": "./",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -19,7 +20,13 @@
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

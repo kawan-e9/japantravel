@@ -2884,12 +2884,23 @@ function setupPwaManifestAndSw(){
   const hint = document.getElementById("install-hint");
   const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches || window.navigator.standalone;
   if (!isStandalone && bar) {
+    bar.classList.add("show");
     if (location.protocol === "file:" || location.protocol === "content:") {
       if (hint) hint.textContent = "Buka lewat tautan GitHub Pages (https://...) di Chrome agar tombol Instal langsung muncul.";
-      bar.classList.add("show");
     } else if (hint) {
-      hint.textContent = "Ketuk Instal App atau menu Chrome (⋮) -> Instal aplikasi.";
-      bar.classList.add("show");
+      hint.textContent = "Memeriksa kesiapan instalasi PWA (manifest & ikon)...";
+      Promise.all([
+        fetch("./manifest.json", { cache: "no-store" }).then(r => r.ok).catch(() => false),
+        fetch("./icon-192.png", { cache: "no-store" }).then(r => r.ok).catch(() => false),
+        fetch("./icon-512.png", { cache: "no-store" }).then(r => r.ok).catch(() => false),
+        fetch("./sw.js", { cache: "no-store" }).then(r => r.ok).catch(() => false)
+      ]).then(([mOk, i1Ok, i5Ok, swOk]) => {
+        if (mOk && i1Ok && i5Ok && swOk) {
+          hint.innerHTML = "Status PWA: <strong>Siap diinstal (4/4 OK)</strong>. Jika menu Chrome masih menonaktifkan Instal, muat ulang halaman sekali lalu buka menu (⋮) -> <strong>Instal aplikasi</strong>.";
+        } else {
+          hint.innerHTML = `File belum lengkap di server — manifest:${mOk?'OK':'404'}, 192px:${i1Ok?'OK':'404'}, 512px:${i5Ok?'OK':'404'}, sw:${swOk?'OK':'404'}.`;
+        }
+      });
     }
   }
 }
