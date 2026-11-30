@@ -2868,63 +2868,16 @@ function _unused_canvas_icon(size){
 
 function setupPwaManifestAndSw(){
   const i192 = generateAppIconPng(192);
-  const i512 = generateAppIconPng(512);
-  if (i192) {
-    const ap = document.getElementById("apple-icon-link");
-    if (ap) ap.href = i192;
+  const ap = document.getElementById("apple-icon-link");
+  if (ap) ap.href = (location.protocol === "http:" || location.protocol === "https:") ? "./icon-192.png" : i192;
+
+  const mLink = document.getElementById("pwa-manifest-link");
+  if (mLink && (location.protocol === "http:" || location.protocol === "https:")) {
+    mLink.href = "./manifest.json";
   }
-  const icons = [];
-  if (i192) icons.push({ src: i192, sizes: "192x192", type: "image/png", purpose: "any" });
-  if (i512) icons.push({ src: i512, sizes: "512x512", type: "image/png", purpose: "any maskable" });
-
-  const manifestObj = {
-    name: "Japan Winter Field Guide (冬旅案内)",
-    short_name: "冬旅案内",
-    description: "Panduan perjalanan musim dingin Jepang 10 hari (27 Des 2026 - 5 Jan 2027).",
-    start_url: "./",
-    scope: "./",
-    display: "fullscreen",
-    orientation: "portrait",
-    background_color: "#F3EFE6",
-    theme_color: "#F3EFE6",
-    icons: icons
-  };
-
-  try {
-    const mLink = document.getElementById("pwa-manifest-link");
-    if (mLink && (location.protocol === "file:" || location.protocol === "content:")) {
-      const mBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
-      mLink.href = URL.createObjectURL(mBlob);
-    } else if (mLink && !mLink.getAttribute("href")) {
-      mLink.href = "./manifest.json";
-    }
-  } catch (e) {}
 
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-    const swCode = `
-      const CACHE_NAME = "jwfg-pwa-v1";
-      self.addEventListener("install", e => {
-        self.skipWaiting();
-      });
-      self.addEventListener("activate", e => {
-        e.waitUntil(self.clients.claim());
-      });
-      self.addEventListener("fetch", e => {
-        if (e.request.method !== "GET") return;
-        e.respondWith(
-          fetch(e.request).then(res => {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then(c => c.put(e.request, copy)).catch(()=>{});
-            return res;
-          }).catch(() => caches.match(e.request))
-        );
-      });
-    `;
-    try {
-      const swBlob = new Blob([swCode], { type: "application/javascript" });
-      const swUrl = URL.createObjectURL(swBlob);
-      navigator.serviceWorker.register(swUrl, { scope: "./" }).catch(()=>{});
-    } catch (e) {}
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(()=>{});
   }
 
   const bar = document.getElementById("install-bar");
@@ -2932,10 +2885,10 @@ function setupPwaManifestAndSw(){
   const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.matchMedia("(display-mode: fullscreen)").matches || window.navigator.standalone;
   if (!isStandalone && bar) {
     if (location.protocol === "file:" || location.protocol === "content:") {
-      if (hint) hint.textContent = "Buka lewat tautan GitHub Pages (https://...) di Chrome agar tombol Instal langsung muncul, atau pilih 'Add to Home screen' di menu browser.";
+      if (hint) hint.textContent = "Buka lewat tautan GitHub Pages (https://...) di Chrome agar tombol Instal langsung muncul.";
       bar.classList.add("show");
     } else if (hint) {
-      hint.textContent = "Ketuk Instal App atau menu browser (⋮) -> Add to Home screen / Instal aplikasi.";
+      hint.textContent = "Ketuk Instal App atau menu Chrome (⋮) -> Instal aplikasi.";
       bar.classList.add("show");
     }
   }
@@ -2956,6 +2909,7 @@ window.addEventListener("appinstalled", () => {
 });
 
 function renderAll(){
+  setupPwaManifestAndSw();
   updateLocalClocks();
   renderTheme();
   renderHeroCarousel();
