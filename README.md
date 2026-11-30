@@ -1,12 +1,10 @@
-# GitHub Pages PWA Bundle
+# 冬旅案内 · Japan Winter Field Guide (27 Des 2026 – 5 Jan 2027)
 
-Live URL: https://kawan-e9.github.io/kawan-e9/
+Paket web app lengkap dengan ikon khas Jepang (Torii, Gunung Fuji, Matahari Merah & Stempel Hanko 冬) untuk GitHub Pages maupun akses offline di ponsel.
 
-## Supporting Files Included
-- `sw.js` — Service Worker untuk *caching* aset utama dan dukungan mode *standalone* / *offline*.
-- `manifest.json` — Konfigurasi Web App Manifest.
-- `icon-192.png` & `icon-512.png` — Ikon aplikasi PNG.
-- `favicon.ico` — Ikon *tab browser*.
-- `og-preview.svg` — Gambar pratinjau tautan / *open graph*.
-- `robots.txt` & `sitemap.xml` — Konfigurasi perayapan & *sitemap* GitHub Pages.
-- `tailwind.min.css` — Berkas utilitas CSS pendukung agar tidak terjadi *404* jika direferensikan.
+## Struktur File
+- `index.html` — Aplikasi utama lengkap.
+- `manifest.json` — Konfigurasi PWA (layar penuh & ikon layar utama).
+- `sw.js` — Service Worker untuk caching offline.
+- `icons/icon-192.png` & `icons/icon-512.png` — Ikon PWA bergaya Jepang (Torii, Gunung Fuji, Matahari Merah, & stempel hanko 冬).
+- `.nojekyll` — Penanda statis untuk deployment GitHub Pages.
