@@ -861,9 +861,9 @@
         <span class="q-ico"><span class="zen-ico"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 19h8M7 7l5-3 5 3"/></svg></span></span>
         <div><div class="q-t">Kartu Tanpa Babi</div><div class="q-s">Kaldu, lard &amp; menu</div></div>
       </button>
-      <button type="button" class="q-btn" data-act="sub" data-s="kana">
-        <span class="q-ico"><span class="zen-ico"><svg viewBox="0 0 24 24"><path d="M4 7h10M9 4c-.5 6-2.5 11-5 14M13 11h7M17 8v9c0 1.5-1 2.2-2.5 2"/></svg></span></span>
-        <div><div class="q-t">Panduan Kana &amp; JP</div><div class="q-s">Hiragana · Katakana</div></div>
+      <button type="button" class="q-btn" data-act="sub" data-s="exits">
+        <span class="q-ico"><span class="zen-ico"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span></span>
+        <div><div class="q-t">10 Exit &amp; Asakusa</div><div class="q-s">Stasiun, HP 2nd &amp; Narita</div></div>
       </button>
       <button type="button" class="q-btn" data-act="tab" data-p="page-map">
         <span class="q-ico"><span class="zen-ico"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 12h12M9 17l-2 4M15 17l2 4"/></svg></span></span>
@@ -1051,13 +1051,14 @@
       <button type="button" class="btn btn-sm" data-act="close-sheet">✕</button>
     </div>
     <div class="more-grid">
+      <button type="button" class="more-tile" data-act="sub" data-s="exits"><span class="zen-ico"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span><span>10 Exit, Asakusa &amp; HP 2nd</span></button>
       <button type="button" class="more-tile" data-act="sub" data-s="kana"><span class="zen-ico"><svg viewBox="0 0 24 24"><path d="M4 7h10M9 4c-.5 6-2.5 11-5 14M13 11h7M17 8v9c0 1.5-1 2.2-2.5 2"/></svg></span><span>Panduan Kana &amp; Istilah</span></button>
       <button type="button" class="more-tile" data-act="sub" data-s="alternatives"><span class="zen-ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></span><span>Alternatif Tokyo (28)</span></button>
       <button type="button" class="more-tile" data-act="sub" data-s="logistics"><span class="zen-ico"><svg viewBox="0 0 24 24"><path d="M4 20V6l8-3 8 3v14"/><path d="M9 20v-5h6v5"/></svg></span><span>Hotel, Shuttle &amp; Suica (29)</span></button>
       <button type="button" class="more-tile" data-act="sub" data-s="onebag"><span class="zen-ico"><svg viewBox="0 0 24 24"><path d="M6 8h12l1.5 12h-15L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span>One-Bag &amp; Berat (34)</span></button>
       <button type="button" class="more-tile" data-act="sub" data-s="planb"><span class="zen-ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 10-12h-7l1-8z"/></svg></span><span>Plan B IF 01-IF 10 (32-33)</span></button>
       <button type="button" class="more-tile" data-act="sub" data-s="backup"><span class="zen-ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Backup / Restore JSON</span></button>
-      <button type="button" class="more-tile" data-act="sub" data-s="sources" style="grid-column:span 2;"><span class="zen-ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2V5z"/><path d="M8 7h6"/></svg></span><span>56 Sumber Resmi (Hal. 36-38)</span></button>
+      <button type="button" class="more-tile" data-act="sub" data-s="sources"><span class="zen-ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2V5z"/><path d="M8 7h6"/></svg></span><span>56 Sumber Resmi (36-38)</span></button>
     </div>
     <div class="row">
       <button type="button" class="btn btn-sm" style="flex:1;" data-act="theme" id="theme-btn">Mode Gelap · Sumi</button>
@@ -1161,7 +1162,7 @@ const DAYS = [
       { id:"d1_1", t:"Pagi", n:"Daeso menuju Incheon", b:"warn", bt:"Cek Jadwal Bus", d:"Pilih bus yang memberi waktu cukup sebelum penerbangan. Jam 07.00 adalah opsi pada dokumen lama, bukan jadwal 27 Des yang sudah dipastikan.", m:"https://www.google.com/maps/search/Daeso+Bus+Terminal+Eumseong" },
       { id:"d1_2", t:"11.30-14.15", n:"Check-in dan duty-free (ICN T1)", b:"ok", bt:"Plafon Belanja", d:"Setelah urusan penerbangan selesai, beli 1 slop rokok dan ginseng stick. Gunakan batas belanja gabungan pada anggaran, bukan belanja tanpa plafon.", m:"https://www.google.com/maps/search/Incheon+International+Airport+Terminal+1" },
       { id:"d1_3", t:"15.20-17.45", n:"Eastar Jet ZE603 (ICN T1 -> NRT T3)", b:"ok", bt:"Sesuai E-Ticket", d:"Jam mengikuti dokumen perjalananmu. Cocokkan kembali terminal, jadwal, dan ketentuan bagasi dengan e-ticket terbaru.", m:"https://www.google.com/maps/search/Narita+Airport+Terminal+3" },
-      { id:"d1_4", t:"17.45-19.15", n:"Narita dan kartu IC (Welcome Suica)", b:"ok", bt:"Isi Awal ~¥3.000", d:"Imigrasi, ambil barang bila ada, lalu menuju stasiun T2/3. Welcome Suica fisik dijual di stasiun bandara; isi awal sekitar JPY 3.000.", m:"https://www.google.com/maps/search/Narita+Airport+Terminal+2+3+Station" },
+      { id:"d1_4", t:"17.45-19.15", n:"Narita: QR VJW, Welcome Suica & ATM Konbini (7 Langkah)", b:"ok", bt:"Isi Awal ~¥3.000", d:"Checklist mendarat anti-ribet: (1) Aktifkan eSIM/roaming sebelum mendarat; (2) Siapkan screenshot QR Visit Japan Web (Imigrasi & Bea Cukai) offline + naikkan kecerahan layar; (3) Ambil Welcome Suica di stasiun T2/3 (~¥3.000) tanpa beli pass wisata yang tidak terpakai; (4) Tarik tunai yen secukupnya di ATM 7-Eleven / FamilyMart bandara (hindari tukar uang besar di counter money changer); (5) One-bag langsung jalan tanpa jasa kirim bagasi Yamato.", m:"https://www.google.com/maps/search/Narita+Airport+Terminal+2+3+Station" },
       { id:"d1_5", t:"19.15-23.30", n:"Kereta menuju Ishige", b:"warn", bt:"Cek Koneksi Akhir", d:"Rute kerja: JR Narita Line via Narita dan Abiko, JR Joban ke Toride, lalu Kantetsu Joso Line ke Ishige, menuju 1425-4 Shinishige, Joso, Ibaraki 300-2706, Jepang. Cek koneksi terakhir saat tiba; waktu ini alokasi, bukan jadwal kereta terpesan.", m:"https://www.google.com/maps/dir/Narita+Airport+Terminal+2/1425-4+Shinishige,+Joso,+Ibaraki+300-2706,+Japan" }
     ],
     move:"Narita T3 ke stasiun T2/3 dahulu. Joso Line menerima Suica. Cocokkan stasiun turun dan jemputan rumah kawan.",
@@ -1199,20 +1200,21 @@ const DAYS = [
     planb:"Jika cuaca pesisir buruk, batalkan Oarai dan jalankan hari lokal di Joso (belanja bahan, foto singkat, masak). Menghemat sebagian besar plafon transport JPY 6.500."
   },
   {
-    d:4, dt:"30 Des 2026", w:"Rabu", ti:"Markets, temples & return to Ishige", stay:"Jōsō, Ibaraki · Malam 4 dari 4 (Rumah Kawan)",
+    d:4, dt:"30 Des 2026", w:"Rabu", ti:"Markets, Asakusa Walk & return to Ishige", stay:"Jōsō, Ibaraki · Malam 4 dari 4 (Rumah Kawan)",
     tr:3800, fd:3500, at:0, krw:65700,
-    focus:"Pasar Tokyo sebelum libur (tanpa bawa ransel besar), lalu malam pulang ke Ishige, Ibaraki.",
+    focus:"Pasar Tokyo sebelum libur (tanpa bawa ransel besar), rute jalan Asakusa 8 titik, cek HP second Akihabara, lalu pulang ke Ishige.",
     slots:[
       { id:"d4_1", t:"07.00-09.30", n:"Ishige -> Tokyo (Day trip bawa daypack kecil)", b:"ok", bt:"Ransel di Ishige", d:"Ransel utama tetap di rumah kawan di Ishige. Naik Joso Line ke Moriya lalu Tsukuba Express (TX) ke Akihabara / Asakusa.", m:"https://www.google.com/maps/dir/Ishige+Station/Akihabara+Station" },
       { id:"d4_2", t:"10.30-12.00", n:"Toyosu Market / Senkyaku Banrai", b:"warn", bt:"Koridor Pengunjung", d:"Targetkan koridor pengunjung pasar, bukan lelang dini hari. Bila akses dibatasi, pilih Senkyaku Banrai (footbath lt. 8 gratis).", m:"https://www.google.com/maps/search/Toyosu+Senkyaku+Banrai" },
       { id:"d4_3", t:"12.30-13.30", n:"Tsukiji Outer Market", b:"warn", bt:"Prioritas 30 Des", d:"Makan seafood/ikan dan jelajahi lorong. Banyak toko libur Tahun Baru setelah akhir tahun; jam tiap toko berbeda.", m:"https://www.google.com/maps/search/Tsukiji+Outer+Market+Tokyo" },
-      { id:"d4_4", t:"14.30-16.15", n:"Senso-ji dan Kaminarimon", b:"ok", bt:"Buka", d:"Naik metro ke Asakusa; foto gerbang, halaman kuil, dan Nakamise. Skytree cukup dilihat dari kawasan Sumida.", m:"https://www.google.com/maps/search/Senso-ji+Temple+Asakusa" },
-      { id:"d4_5", t:"16.45-18.30", n:"Akihabara & makan malam", b:"warn", bt:"Cek Jam Libur", d:"Jelajahi jalan elektronik dan toko anime/game sesuai minat, lalu makan malam sebelum kembali ke Ibaraki.", m:"https://www.google.com/maps/search/Akihabara+Electric+Town+Tokyo" },
+      { id:"d4_4", t:"14.30-15.45", n:"Asakusa Walk Bagian 1: Kaminarimon → Senso-ji → Denboin", b:"ok", bt:"Ginza Line Exit 1", d:"(1) Mulai Asakusa Station (Metro Ginza Line Exit 1) → (2) Kaminarimon Gate (3 mnt jalan) → (3) Nakamise Street (3 mnt) → (4) Senso-ji Temple (4 mnt) → (5) Asakusa Shrine (3 mnt, kuil Shinto tenang di sisi kanan) → (6) Denboin Street (5 mnt, lorong retro Edo).", m:"https://www.google.com/maps/search/Kaminarimon+Asakusa" },
+      { id:"d4_4b", t:"15.45-16.45", n:"Asakusa Walk Bagian 2: Kappabashi Street → Sumida Park", b:"ok", bt:"Total ~4 km · 8 Titik", d:"(7) Kappabashi Street (15 mnt dari Denboin — sentra alat dapur, pisau chef Jepang, keramik & replika makanan) → (8) Sumida Park (15 mnt ke tepi Sungai Sumida untuk duduk santai dengan latar panorama Tokyo Skytree).", m:"https://www.google.com/maps/search/Sumida+Park+Asakusa" },
+      { id:"d4_5", t:"17.00-18.45", n:"Akihabara (Electric Town Exit): Berburu HP Second & Makan", b:"warn", bt:"Iosis · Janpara · Sofmap", d:"Keluar JR Akihabara Electric Town Exit menuju Chuo-dori. Cek etalase Iosis, Janpara, atau Sofmap: wajib tertulis SIMフリー (SIM-Free), cek status jaringan ○ (Maru) dan hindari △/×, tes fisik/kamera (suara shutter Jepang permanen), dan bawa paspor asli untuk Tax-Free 10% (min. ¥5.000).", m:"https://www.google.com/maps/search/Iosis+Akihabara+Chuo+Dori" },
       { id:"d4_6", t:"19.30-22.00", n:"Kembali ke Ishige, Jōsō (Malam terakhir di Ibaraki)", b:"ok", bt:"Cek Kereta TX -> Jōso", d:"Naik TX dari Akihabara ke Moriya, lanjut Kantetsu Jōso Line pulang ke Ishige. Siapkan barang karena besok pagi 31 Des pindah ke Tokyo.", m:"https://www.google.com/maps/dir/Akihabara+Station/Ishige+Station,+Joso,+Ibaraki" }
     ],
     move:"Pulang-pergi Ishige - Moriya (TX) - Tokyo; alokasi transport dinaikkan untuk menutup PP ke Ibaraki. Cek jadwal kereta Jōso Line malam.",
     food:"Siang: ikan/seafood di Tsukiji (cek kaldu/lard). Malam: gyudon dasar (hindari butadon/tonjiru), Ayam-YA, atau Honolu di Asakusa.",
-    planb:"Jika tiba Tokyo lebih siang, pilih satu: Toyosu/Senkyaku Banrai ATAU Tsukiji. Pertahankan Asakusa dan pastikan pulang ke Ishige tidak terlalu larut."
+    planb:"Jika tiba Tokyo lebih siang, pilih satu: Toyosu/Senkyaku Banrai ATAU Tsukiji. Pertahankan rute jalan Asakusa dan pastikan pulang ke Ishige tidak terlalu larut."
   },
   {
     d:5, dt:"31 Des 2026", w:"Kamis", ti:"Ishige -> Tokyo, bay & year-end bells", stay:"Rumah Teman · 2-chōme-30 Ōmorihonchō, Ota City, Tokyo 143-0011, Jepang (1 Malam)",
@@ -1220,9 +1222,9 @@ const DAYS = [
     focus:"Berangkat pagi dari Ishige (Ibaraki) bawa ransel ke rumah teman di Ōmorihonchō (Ota City), lalu ketemu teman & Zojo-ji.",
     slots:[
       { id:"d5_1", t:"07.30-09.45", n:"Berangkat dari Ishige (Ibaraki) menuju Ōmorihonchō, Tokyo", b:"ok", bt:"Bawa Ransel Kabin", d:"Pamit dari rumah kawan (1425-4 Shinishige, Joso, Ibaraki 300-2706, Jepang) pagi 31 Des membawa seluruh barang. Naik Joso Line ke Moriya lalu TX/JR menuju selatan Tokyo (area Omori / Ōmorihonchō, Ota City).", m:"https://www.google.com/maps/dir/Ishige+Station/Tokyo+Station" },
-      { id:"d5_2", t:"10.00-12.15", n:"Titip ransel di rumah teman (Ōmorihonchō) & ketemu teman", b:"warn", bt:"Koordinasi Titik Temu", d:"Simpan ransel di rumah teman (2-chōme-30 Ōmorihonchō, Ota City, Tokyo 143-0011, Jepang) atau loker stasiun bila teman baru bisa bertemu siang/sore; sebelum ketemu teman bisa jalan santai singkat di sekitar Ueno/Yanaka atau Omori.", m:"https://www.google.com/maps/search/2-chome-30+Omorihoncho,+Ota+City,+Tokyo+143-0011" },
-      { id:"d5_3", t:"13.30-15.15", n:"Odaiba waterfront & Senja Teluk (Opsional)", b:"ok", bt:"Bisa Dilewati", d:"Via Shimbashi lalu Yurikamome ke Daiba/Odaiba-kaihinkoen. Fokus tepi teluk, garis pantai, dan suasana senja kota sebelum bergeser ke area Tokyo Tower.", m:"https://www.google.com/maps/search/Odaiba+Marine+Park+Tokyo" },
-      { id:"d5_4", t:"16.00-17.15", n:"Tokyo Tower: 6 Spot Foto & Koordinat (Area Publik)", b:"ok", bt:"6 Koordinat GPS", d:"Berburu angle Tokyo Tower dari area sekitar Shiba Park, Akabanebashi, Kamiyacho/Atago, & Zojo-ji: (1) Shiba Park / Prince Park Tower (35.656226, 139.748226), (2) Trotoar malam dekat Akabanebashi / 7-Eleven (35.653083, 139.745201), (3) Tangga bawah tanah / Tokyo Tower Underground Parking Stairs di depan Tofuya Ukai (35.657059, 139.745761), (4) Gedung atap piramida Reiyukai Shakaden di dekat Kamiyacho (35.662218, 139.741905), (5) Sudut jalan / tikungan dekat Koshin-do / Shiba (35.6580261, 139.7440429), (6) Gang sempit Mamianazaka / arah Azabudai (35.658421, 139.743677).", m:"https://www.google.com/maps/search/35.657059,139.745761" },
+      { id:"d5_2", t:"10.00-12.15", n:"Titip ransel di rumah teman (Ōmorihonchō) & ketemu teman", b:"warn", bt:"Koordinasi Titik Temu", d:"Simpan ransel di rumah teman (2-chōme-30 Ōmorihonchō, Ota City, Tokyo 143-0011, Jepang) atau loker stasiun bila teman baru bisa bertemu siang/sore; sebelum ketemu teman bisa jalan santai singkat di sekitar Ueno (Park Exit) atau Omori.", m:"https://www.google.com/maps/search/2-chome-30+Omorihoncho,+Ota+City,+Tokyo+143-0011" },
+      { id:"d5_3", t:"13.30-15.15", n:"Odaiba waterfront & Senja Teluk (Opsional)", b:"ok", bt:"Bisa Dilewati", d:"Via Shimbashi (Ginza Exit) lalu Yurikamome ke Daiba/Odaiba-kaihinkoen. Fokus tepi teluk, garis pantai, dan suasana senja kota sebelum bergeser ke area Tokyo Tower.", m:"https://www.google.com/maps/search/Odaiba+Marine+Park+Tokyo" },
+      { id:"d5_4", t:"16.00-17.15", n:"Tokyo Tower: 6 Spot Foto & Koordinat (Area Publik)", b:"ok", bt:"6 Koordinat GPS", d:"Berburu angle Tokyo Tower dari area sekitar Shiba Park, Akabanebashi, Kamiyacho/Atago, & Zojo-ji (akses JR Hamamatsucho North Exit): (1) Shiba Park / Prince Park Tower (35.656226, 139.748226), (2) Trotoar malam dekat Akabanebashi / 7-Eleven (35.653083, 139.745201), (3) Tangga bawah tanah / Tokyo Tower Underground Parking Stairs di depan Tofuya Ukai (35.657059, 139.745761), (4) Gedung atap piramida Reiyukai Shakaden di dekat Kamiyacho (35.662218, 139.741905), (5) Sudut jalan / tikungan dekat Koshin-do / Shiba (35.6580261, 139.7440429), (6) Gang sempit Mamianazaka / arah Azabudai (35.658421, 139.743677).", m:"https://www.google.com/maps/search/35.657059,139.745761" },
       { id:"d5_5", t:"17.30-20.30", n:"Hangaku, makan, dan jeda", b:"warn", bt:"Diskon Tidak Dijamin", d:"Cari diskon makanan di supermarket yang masih buka sepanjang rute (50% tidak dijamin). Pilih lauk tanpa babi, makan, lalu istirahat.", m:"https://www.google.com/maps/search/Supermarket+near+Shimbashi+or+Hamamatsucho" },
       { id:"d5_6", t:"21.30-23.00", n:"Zojo-ji: Joya no Kane & pulang ke Ōmorihonchō", b:"warn", bt:"Malam Tahun Baru", d:"Acuan pengumuman 2026: upacara 21.30 dan lonceng 21.45, berakhir ~23.00. Setelah selesai, kembali menginap di rumah teman (2-chōme-30 Ōmorihonchō, Ota City, Tokyo 143-0011, Jepang).", m:"https://www.google.com/maps/search/Zojo-ji+Temple+Tokyo" }
     ],
@@ -1236,10 +1238,10 @@ const DAYS = [
     focus:"Check-in 9h Hamamatsucho (Agoda #1801710619) & tidur cukup untuk prioritas istana esok.",
     slots:[
       { id:"d6_1", t:"09.00-11.30", n:"Dari Ōmorihonchō ke Meiji Jingu (Hatsumode) bareng teman", b:"warn", bt:"Antrean Awal Tahun", d:"Berangkat dari rumah teman (2-chōme-30 Ōmorihonchō, Ota City, Tokyo 143-0011, Jepang) menuju Harajuku / Meiji Jingu bersama teman. Beri kelonggaran untuk antrean hatsumode.", m:"https://www.google.com/maps/search/Meiji+Jingu+Shrine+Tokyo" },
-      { id:"d6_2", t:"11.30-12.45", n:"Takeshita Street, Omotesando & Vending Machine", b:"warn", bt:"Jam Libur Toko · Cek Label", d:"Pilih segmen jalan yang ramai. Minuman matcha, camilan, atau es krim vending machine (seperti Seventeen Ice) masuk jatah makan — wajib cek bahan babi & gelatin (ゼラチン).", m:"https://www.google.com/maps/search/Takeshita+Street+Harajuku" },
-      { id:"d6_3", t:"13.15-14.15", n:"Shibuya Crossing dan Hachiko", b:"ok", bt:"Area Publik", d:"JR satu segmen atau jalan kaki. Foto penyeberangan dari area publik (Shibuya Sky dilewati).", m:"https://www.google.com/maps/search/Shibuya+Scramble+Crossing" },
+      { id:"d6_2", t:"11.30-12.45", n:"Takeshita Street (Takeshita Exit), Omotesando & Vending Machine", b:"warn", bt:"Jam Libur Toko · Cek Label", d:"Keluar JR Harajuku Takeshita Exit. Pilih segmen jalan yang ramai. Minuman matcha, camilan, atau es krim vending machine (seperti Seventeen Ice) masuk jatah makan — wajib cek bahan babi & gelatin (ゼラチン).", m:"https://www.google.com/maps/search/Takeshita+Street+Harajuku" },
+      { id:"d6_3", t:"13.15-14.15", n:"Shibuya Crossing & Hachiko (Hachiko Exit)", b:"ok", bt:"Area Publik", d:"JR satu segmen atau jalan kaki, keluar JR Shibuya Hachiko Exit. Foto penyeberangan dari area publik (Shibuya Sky dilewati).", m:"https://www.google.com/maps/search/Shibuya+Scramble+Crossing" },
       { id:"d6_4", t:"15.00-16.00", n:"Tocho: luar gedung / dek bersyarat", b:"warn", bt:"Cek Pengumuman 1 Jan", d:"Foto Tokyo Metropolitan Government Building. Masuk dek hanya jika diumumkan buka; Shinjuku Gyoen tutup 29 Des-3 Jan.", m:"https://www.google.com/maps/search/Tokyo+Metropolitan+Government+Building" },
-      { id:"d6_5", t:"16.30-18.30", n:"Omoide Yokocho dan Kabukicho", b:"warn", bt:"Cek Yakitori & Kuah", d:"Jelajahi gang dan gerbang neon di Shinjuku. Yakitori: minta ayam/sapi tanpa bahan babi; periksa sup & saus.", m:"https://www.google.com/maps/search/Omoide+Yokocho+Shinjuku" },
+      { id:"d6_5", t:"16.30-18.30", n:"Omoide Yokocho & Kabukicho (Shinjuku East Exit)", b:"warn", bt:"Cek Yakitori & Kuah", d:"Keluar JR Shinjuku East Exit; jelajahi gang dan gerbang neon di Shinjuku. Yakitori: minta ayam/sapi tanpa bahan babi; periksa sup & saus.", m:"https://www.google.com/maps/search/Omoide+Yokocho+Shinjuku" },
       { id:"d6_6", t:"18.30-21.00", n:"Check-in 9h nine hours Hamamatsucho (1-4 Jan)", b:"ok", bt:"Ref #1801710619 · Bawa Paspor", d:"Ambil ransel dari rumah teman (2-chōme-30 Ōmorihonchō, Ota City, Tokyo 143-0011, Jepang) lalu check-in di 9h nine hours Hamamatsucho (1-25-20 Hamamatsucho, Minato-ku). Tunjukkan paspor/ID berfoto & alamat; bayar di tempat ~¥10.593 + pajak kota.", m:"https://www.google.com/maps/search/9h+nine+hours+Hamamatsucho" }
     ],
     move:"Dari Shinjuku/Harajuku ke Hamamatsucho sangat praktis via JR Yamanote Line langsung tanpa pindah kereta.",
@@ -1251,7 +1253,7 @@ const DAYS = [
     tr:1500, fd:3000, at:3000, krw:67500,
     focus:"Kaisar menjadi prioritas. Kabuki, belanja, dan night walk menyesuaikan.",
     slots:[
-      { id:"d7_1", t:"08.00-09.30", n:"Hamamatsucho menuju kawasan istana", b:"ok", bt:"Bawa Daypack Kecil", d:"Bawa daypack kecil; ransel utama di loker 9h Hamamatsucho. Naik JR Yamanote/Keihin-Tohoku ke Tokyo Station (hanya ~6 menit) atau metro ke kawasan istana.", m:"https://www.google.com/maps/search/Tokyo+Station+to+Imperial+Palace" },
+      { id:"d7_1", t:"08.00-09.30", n:"Hamamatsucho -> Tokyo Station (Marunouchi Central Exit)", b:"ok", bt:"Bawa Daypack Kecil", d:"Bawa daypack kecil; ransel utama di loker 9h Hamamatsucho. Naik JR Yamanote/Keihin-Tohoku ke Tokyo Station (~6 mnt) dan keluar lewat Marunouchi Central Exit.", m:"https://www.google.com/maps/search/Tokyo+Station+to+Imperial+Palace" },
       { id:"d7_2", t:"Pagi-Siang", n:"PRIORITAS: Melihat Kaisar di Palace East Plaza", b:"warn", bt:"Menunggu Info Resmi 2027", d:"Ikuti jalur masuk resmi ke Palace East Plaza untuk penampilan di balkon (acuan pola 2026: masuk 09.30-14.10; penampilan 10.10-14.20). Jangan antre dini hari.", m:"https://www.google.com/maps/search/Tokyo+Imperial+Palace+Kokyo+Gaien" },
       { id:"d7_3", t:"Setelah Keluar", n:"Makan dan evaluasi waktu", b:"ok", bt:"Evaluasi Antrean", d:"Makan di sekitar Tokyo/Marunouchi atau Ginza. Jika antrean memakan waktu, batalkan teater.", m:"https://www.google.com/maps/search/Ginza+Tokyo" },
       { id:"d7_4", t:"15.00-18.30", n:"Ginza / Kabuki-za bersyarat (Plafon ¥3.000)", b:"warn", bt:"Jangan Dikunci Dini", d:"Satu babak (hitomaku-mi) hanya dibeli bila waktu keluar istana dan jadwal teater cocok. Alternatif: jalan Ginza.", m:"https://www.google.com/maps/search/Kabukiza+Theatre+Ginza" },
@@ -1264,12 +1266,12 @@ const DAYS = [
   {
     d:8, dt:"3 Jan 2027", w:"Minggu", ti:"Kamakura, with a port-city option", stay:"9h nine hours Hamamatsucho · Malam 3 dari 3",
     tr:4500, fd:3000, at:750, krw:74250,
-    focus:"Dua kuil dulu; Yokohama boleh dicoret agar packing tetap santai.",
+    focus:"5 titik utama Kamakura (Great Buddha, Hasedera, Komachi Street, Tsurugaoka Hachimangu & Enoden Shichirigahama); Yokohama boleh dicoret agar packing tetap santai.",
     slots:[
-      { id:"d8_1", t:"07.30-09.30", n:"Hamamatsucho -> Shimbashi -> Kamakura & Enoden (Hase / Kamakurakōkōmae)", b:"ok", bt:"JR Yokosuka + Enoden", d:"Dari Hamamatsucho naik JR 1 stasiun ke Shimbashi (atau Tokyo), lanjut JR Yokosuka Line langsung ke Kamakura; naik Enoden ke Hase (bisa lanjut foto perlintasan kereta & pesisir ala Kamakurakōkōmae bila waktu longgar). Sisihkan waktu antre Tahun Baru.", m:"https://www.google.com/maps/dir/Hamamatsucho+Station/Hase+Station+Kamakura" },
-      { id:"d8_2", t:"09.30-11.00", n:"Kotoku-in: Kamakura Daibutsu", b:"ok", bt:"¥300 (+¥50 Dalam Patung)", d:"Tarif dewasa JPY 300; bagian dalam patung opsional JPY 50 bila tersedia. Musim dingin reguler hingga 17.00.", m:"https://www.google.com/maps/search/Kotoku-in+Kamakura" },
-      { id:"d8_3", t:"11.00-12.30", n:"Hasedera", b:"ok", bt:"Tarif Dewasa ¥400", d:"Jalan dari Kotoku-in ke kuil dan taman. Tarif reguler dewasa JPY 400; penerimaan musim ini hingga 16.30.", m:"https://www.google.com/maps/search/Hasedera+Temple+Kamakura" },
-      { id:"d8_4", t:"13.00-15.00", n:"Makan dan Komachi-dori", b:"warn", bt:"Cek Jam Libur", d:"Shirasu-don/ikan atau menu Muslim Kondo (A ¥1.870 / B ¥2.420). Jangan tambah Enoshima jika memilih Yokohama.", m:"https://www.google.com/maps/search/Komachi-dori+Kamakura" },
+      { id:"d8_1", t:"07.30-09.30", n:"Hamamatsucho -> Shimbashi -> Kamakura & Enoden (Area Shichirigahama)", b:"ok", bt:"JR Yokosuka + Enoden", d:"Dari Hamamatsucho naik JR ke Shimbashi (Ginza Exit) / Tokyo, lanjut JR Yokosuka Line langsung ke Kamakura (~1 jam). Pindah ke kereta lokal Enoden menuju Hase (atau lanjut ke Stasiun Shichirigahama / Kamakurakōkōmae untuk melihat kereta hijau-krem melintas di tepi pantai dengan peluang latar Gunung Fuji jika cuaca cerah).", m:"https://www.google.com/maps/dir/Hamamatsucho+Station/Shichirigahama+Station+Kamakura" },
+      { id:"d8_2", t:"09.30-11.00", n:"The Great Buddha (Kotoku-in)", b:"ok", bt:"¥300 (+¥50 Dalam Patung)", d:"Turun di Stasiun Hase (~7 mnt jalan kaki). Patung Buddha perunggu raksasa di ruang terbuka. Tarif dewasa JPY 300; bagian dalam patung opsional JPY 50. Musim dingin reguler hingga 17.00.", m:"https://www.google.com/maps/search/Kotoku-in+Kamakura" },
+      { id:"d8_3", t:"11.00-12.30", n:"Hasedera Temple", b:"ok", bt:"Tarif Dewasa ¥400", d:"Jalan kaki ~5 mnt dari Kotoku-in. Kuil dengan taman berundak, gua Benten-kutsu, dan dek pandang menghadap Teluk Sagami. Tarif dewasa JPY 400; penerimaan musim dingin hingga 16.30.", m:"https://www.google.com/maps/search/Hasedera+Temple+Kamakura" },
+      { id:"d8_4", t:"13.00-15.15", n:"Komachi Street & Tsurugaoka Hachimangu", b:"warn", bt:"Cek Jam Libur", d:"Kembali ke Stasiun Kamakura, susuri jalan kuliner & suvenir Komachi Street lurus menuju kuil utama Tsurugaoka Hachimangu (gerbang torii merah & tangga batu besar; ramai tradisi hatsumode awal Januari). Makan shirasu-don/ikan atau Washoku Kondo (A ¥1.870 / B ¥2.420).", m:"https://www.google.com/maps/search/Tsurugaoka+Hachimangu+Kamakura" },
       { id:"d8_5", t:"16.00-18.30", n:"Yokohama Chinatown (Opsional)", b:"warn", bt:"Singgah Bersyarat", d:"Jika cukup tenaga, turun di Yokohama, lanjut JR ke Ishikawacho dan jalan ke Chinatown. Fokus gerbang, jalan, dan makan singkat.", m:"https://www.google.com/maps/search/Yokohama+Chinatown" },
       { id:"d8_6", t:"19.00-21.00", n:"Hamamatsucho: packing ransel kabin", b:"ok", bt:"Timbang Ransel", d:"Kembali ke 9h Hamamatsucho, rapikan dokumen dan timbang ransel. Bila Kamakura selesai lambat, lewati Yokohama dan pulang langsung.", m:"https://www.google.com/maps/search/9h+nine+hours+Hamamatsucho" }
     ],
@@ -1358,27 +1360,27 @@ const CORRIDORS = {
       { id:"ikebukuro", name:"Ikebukuro", jp:"池袋駅", x:145, y:76,
         addr:"〒171-0022 Tokyo-to, Toshima-ku, Minami-Ikebukuro 1-chome (JR Yamanote / Metro)",
         slots:["Pola ~08:15","Pola ~10:00","Pola ~17:00","Pola ~21:00"],
-        note:"Simpul barat-utara Yamanote & jalur metro; perpindahan mudah ke Shinjuku & Ueno.",
+        note:"Pintu keluar utama: JR Ikebukuro East Exit. Simpul barat-utara Yamanote & jalur metro; perpindahan mudah ke Shinjuku & Ueno.",
         q:"Ikebukuro+Station+Tokyo", yq:"池袋" },
       { id:"shinjuku", name:"Shinjuku", jp:"新宿駅", x:118, y:126,
         addr:"〒160-0022 Tokyo-to, Shinjuku-ku, Shinjuku 3-chome (Meiji Jingu · Tocho · Suehirotei)",
         slots:["Pola ~09:00","Pola ~13:15","Pola ~16:30","Pola ~19:00"],
-        note:"Akses ke Meiji Jingu (1 Jan), Tocho, Omoide Yokocho, Kabukicho & Suehirotei.",
+        note:"Pintu keluar utama: JR Shinjuku East Exit (arah Kabukicho/Omoide Yokocho) & JR Harajuku Takeshita Exit (arah Meiji Jingu/Takeshita Street).",
         q:"Shinjuku+Station+Tokyo", yq:"新宿" },
       { id:"shibuya", name:"Shibuya", jp:"渋谷駅", x:152, y:172,
         addr:"〒150-0002 Tokyo-to, Shibuya-ku, Dogenzaka / Shibuya Crossing & Hachiko",
         slots:["Pola ~11:30","Pola ~13:15","Pola ~15:00","Pola ~18:00"],
-        note:"Penyeberangan Shibuya & Hachiko (1 Jan); Shibuya Sky dilewati sesuai rencana.",
+        note:"Pintu keluar utama: JR Shibuya Hachiko Exit (langsung ke patung Hachiko & Shibuya Scramble Crossing).",
         q:"Shibuya+Station+Tokyo", yq:"渋谷" },
       { id:"shinagawa", name:"Shinagawa", jp:"品川駅", x:235, y:214,
         addr:"〒108-0074 Tokyo-to, Minato-ku, Takanawa 3-chome (JR Yamanote / Yokosuka / Keikyu)",
         slots:["Pola ~07:45","Pola ~15:30","Pola ~18:45","Pola ~22:10"],
-        note:"Simpul selatan dekat 9h Hamamatsucho (1-4 Jan), Tokyo Tower / Zojo-ji & jalur JR Yokosuka ke Kamakura.",
+        note:"Pintu keluar utama: JR Hamamatsucho North Exit (arah Tokyo Tower & Zojo-ji) & JR Shimbashi Ginza Exit (transit Yokosuka Line ke Kamakura).",
         q:"Shinagawa+Station+Tokyo", yq:"品川" },
       { id:"ueno", name:"Ueno / Keisei Ueno", jp:"上野駅・京成上野駅", x:332, y:86,
         addr:"〒110-0005 Tokyo-to, Taito-ku, Ueno 7-chome (Simpul JR Ueno & Keisei Narita)",
         slots:["Pola ~08:30","Pola ~10:15","Pola ~14:30","Pola ~15:00"],
-        note:"Simpul Ueno & akses Keisei Ueno ke Narita T2/3 (~15.00 pada 4 Jan).",
+        note:"Pintu keluar utama: JR Ueno Park Exit (Taman Ueno & museum) · Keisei Ueno ke Narita T2/3 (~15.00 pada 4 Jan).",
         q:"Ueno+Station+Tokyo", yq:"上野" },
       { id:"kitasenju", name:"Kita-Senju", jp:"北千住駅", x:435, y:44,
         addr:"〒120-0026 Tokyo-to, Adachi-ku, Senju 2-chome (Tsukuba Express / JR Joban / Metro)",
@@ -1388,12 +1390,12 @@ const CORRIDORS = {
       { id:"asakusa", name:"Asakusa & Skytree", jp:"浅草駅・東京スカイツリー", x:425, y:92,
         addr:"〒111-0032 Tokyo-to, Taito-ku, Asakusa 2-chome (Senso-ji · Kaminarimon · Sumida)",
         slots:["Pola ~10:00","Pola ~14:30","Pola ~16:45","Pola ~19:00"],
-        note:"Senso-ji & Kaminarimon (30 Des); Skytree dilihat dari kawasan Sumida.",
+        note:"Pintu keluar utama: Metro Ginza Line Exit 1. Rute jalan 8 titik (~4 km): Exit 1 → Kaminarimon → Nakamise → Senso-ji → Asakusa Shrine → Denboin → Kappabashi → Sumida Park.",
         q:"Asakusa+Station+Tokyo", yq:"浅草" },
       { id:"tokyo", name:"Tokyo Station & Istana", jp:"東京駅・皇居東御苑周辺", x:338, y:144,
         addr:"〒100-0005 Tokyo-to, Chiyoda-ku, Marunouchi 1-chome & Chiyoda 1-1 (Palace East Plaza)",
         slots:["Pola ~08:30","Pola ~09:30","Pola ~13:30","Pola ~15:30"],
-        note:"Prioritas 2 Jan di Palace East Plaza (cek info resmi IHA 2027); East Gardens tutup 28 Des-3 Jan.",
+        note:"Pintu keluar utama: JR Tokyo Marunouchi Central Exit (arah Imperial Palace / Palace East Plaza untuk agenda 2 Jan).",
         q:"Tokyo+Station", yq:"東京" },
       { id:"odaiba", name:"Odaiba", jp:"お台場海浜公園周辺", x:335, y:218,
         addr:"〒135-0091 Tokyo-to, Minato-ku, Daiba 1-chome (Yurikamome / Waterfront)",
@@ -1408,7 +1410,7 @@ const CORRIDORS = {
       { id:"tokyotower", name:"Tokyo Tower (6 Spot)", jp:"東京タワー周辺・芝公園", x:245, y:176,
         addr:"35.657059, 139.745761 (Tangga Bawah Tanah) · 35.656226, 139.748226 (Shiba Park) · 35.653083, 139.745201 (Akabanebashi) · 35.662218, 139.741905 (Kamiyacho)",
         slots:["16:00 Shiba Park","16:30 Tangga Beton","17:00 Gang Barat","20:30 Malam Akabanebashi"],
-        note:"6 titik foto Tokyo Tower di sekitar Shiba Park, Akabanebashi, Kamiyacho & Zojo-ji (31 Des).",
+        note:"6 titik foto Tokyo Tower di sekitar Shiba Park, Akabanebashi, Kamiyacho & Zojo-ji (31 Des). Akses JR Hamamatsucho North Exit.",
         q:"35.657059,139.745761", yq:"赤羽橋" }
     ],
     edges:[
@@ -1427,7 +1429,7 @@ const CORRIDORS = {
       { id:"kam", name:"Kamakura", jp:"鎌倉駅", x:255, y:95,
         addr:"〒248-0006 Kanagawa-ken, Kamakura-shi, Komachi 1-1-1 (JR <-> Enoden)",
         slots:["Pola ~08:40","Pola ~09:10","Pola ~13:00","Pola ~16:00"],
-        note:"Dekat Komachi-dori; pindah ke kereta Enoden menuju Hase.",
+        note:"Dekat Komachi Street & Tsurugaoka Hachimangu; pindah ke kereta Enoden menuju Hase & pesisir Shichirigahama.",
         q:"Kamakura+Station", yq:"鎌倉" },
       { id:"hase", name:"Hase", jp:"長谷駅", x:405, y:95,
         addr:"〒248-0016 Kanagawa-ken, Kamakura-shi, Hase 1-chome (Kotoku-in & Hasedera)",
@@ -1437,7 +1439,7 @@ const CORRIDORS = {
       { id:"yok", name:"Yokohama (Opsi)", jp:"横浜中華街", x:535, y:95,
         addr:"〒231-0023 Kanagawa-ken, Yokohama-shi, Naka-ku, Yamashitacho (via JR Ishikawacho)",
         slots:["Pola ~16:00","Pola ~17:00","Pola ~18:00","Pola ~18:30"],
-        note:"Singgah opsional pada rute pulang 3 Jan; lewati jika sore agar packing Ueno santai.",
+        note:"Singgah opsional pada rute pulang 3 Jan; lewati jika sore agar packing 9h Hamamatsucho santai.",
         q:"Yokohama+Chinatown", yq:"石川町" }
     ],
     edges:[[0,1],[1,2],[2,3]]
@@ -1461,14 +1463,15 @@ const JP_TERMS = [
   ["鶏肉 / 牛肉 / 魚", "Toriniku / Gyūniku / Sakana", "Ayam / daging sapi / ikan (aman)"],
   ["駅 / 改札 / 出口", "Eki / Kaisatsu / Deguchi", "Stasiun / gerbang tiket / pintu keluar"],
   ["終電 / 始発", "Shūden / Shihatsu", "Kereta terakhir / kereta pertama"],
-  ["温泉 / 朝食 / 部屋", "Onsen / Chōshoku / Heya", "Pemandian air panas / sarapan / kamar"]
+  ["温泉 / 朝食 / 部屋", "Onsen / Chōshoku / Heya", "Pemandian air panas / sarapan / kamar"],
+  ["SIMフリー / ネットワーク利用制限", "SIM-Furī / Nettowāku Riyō Seigen", "HP bebas kartu operator / status blokir jaringan (pilih ○)"]
 ];
 
 const ROUTES = [
   { id:"rt1", n:"Narita T2/3 -> Ishige (Jōso)", yen:1450, t:"~2j 15m", note:"Cek koneksi terakhir malam 27 Des; jemput cadangan Moriya/Toride." },
   { id:"rt2", n:"Jōsō -> Oarai (PP)", yen:3600, t:"~2j 20m/arah", note:"Pulang sebelum gelap (~15:00) pada 29 Des." },
   { id:"rt3", n:"Ishige -> Moriya (TX) -> Ueno", yen:1580, t:"~1j 35m", note:"Pindah ke Tsukuba Express di Moriya pada 30 Des." },
-  { id:"rt4", n:"Ueno -> Kamakura -> Hase (PP)", yen:2350, t:"~1j 15m/arah", note:"JR Yokosuka Line + Enoden pada 3 Jan." },
+  { id:"rt4", n:"Hamamatsucho -> Kamakura -> Hase (PP)", yen:2350, t:"~1j 15m/arah", note:"JR Yokosuka Line (via Shimbashi) + Enoden pada 3 Jan." },
   { id:"rt5", n:"Keisei Ueno -> Narita T2", yen:1050, t:"~45-60m", note:"Keluar Ueno ~15.00 pada 4 Jan; shuttle hotel di T2 Halte 26." }
 ];
 
@@ -1587,7 +1590,7 @@ let st = {
   lastScan: null,
   stNotes: {},
   customSlots: {},
-  sub:"kana"
+  sub:"exits"
 };
 try {
   const raw = JSON.parse(localStorage.getItem(SKEY) || "null");
@@ -1836,22 +1839,6 @@ function renderMap(){
   const idx = Math.min(st.stIdx || 0, c.stations.length - 1);
   const sAct = c.stations[idx];
 
-  const lines = c.edges.map(([a,b])=>{
-    const sa = c.stations[a], sb = c.stations[b];
-    return `<line x1="${sa.x}" y1="${sa.y}" x2="${sb.x}" y2="${sb.y}" stroke="#244736" stroke-width="3.5" stroke-linecap="round"/>`;
-  }).join("");
-
-  const nodes = c.stations.map((s,i)=>{
-    const sel = i === idx;
-    return `
-      <g class="st-node" data-act="go-st" data-i="${i}">
-        ${sel ? `<circle cx="${s.x}" cy="${s.y}" r="12" fill="none" stroke="#B6362B" stroke-width="2.5"/>` : ''}
-        <circle cx="${s.x}" cy="${s.y}" r="6.5" fill="${sel?'#B6362B':'#244736'}"/>
-        <text x="${s.x}" y="${s.y - 15}" text-anchor="middle" font-size="11" font-weight="700" fill="#1C1B18">${s.name}</text>
-      </g>
-    `;
-  }).join("");
-
   const viewH = st.corr === "tokyo" ? 245 : 175;
   const multiColors = ["#9EF01A","#E63946","#F3A712","#2EC4B6","#A8ADC0","#F4A261"];
   const schLines = c.edges.map(([a,b], ei)=>{
@@ -1944,17 +1931,21 @@ function renderMap(){
   if (disp) disp.textContent = savedMemo ? `Catatan tersimpan di ${sAct.name}: "${savedMemo}"` : `Belum ada catatan jam lapangan untuk ${sAct.name}.`;
 }
 
+let _stScrollLock = null;
 function goStationSlide(idx, smooth=true){
   const c = CORRIDORS[st.corr] || CORRIDORS.ibaraki;
   const total = c.stations.length;
   st.stIdx = ((idx % total) + total) % total;
   save();
+  clearTimeout(_stScrollLock);
+  _stScrollLock = setTimeout(() => { _stScrollLock = null; }, 450);
   renderMap();
   const sw = document.getElementById("st-swipe");
   if (sw) sw.scrollTo({ left: st.stIdx * sw.clientWidth, behavior: smooth ? "smooth" : "auto" });
 }
 
 document.getElementById("st-swipe")?.addEventListener("scroll", e=>{
+  if (_stScrollLock) return;
   const sw = e.target;
   const c = CORRIDORS[st.corr] || CORRIDORS.ibaraki;
   if (!sw.clientWidth) return;
@@ -1963,6 +1954,8 @@ document.getElementById("st-swipe")?.addEventListener("scroll", e=>{
     st.stIdx = idx;
     save();
     renderMap();
+    const sw2 = document.getElementById("st-swipe");
+    if (sw2) sw2.scrollLeft = st.stIdx * sw2.clientWidth;
   }
 }, { passive: true });
 
@@ -2160,7 +2153,6 @@ function commitScanToState(scan, options = {}){
       imgData: scan.preview || ""
     };
     st.tickets.unshift(tk);
-    // Also append quick reminder note to matching day so itinerary reflects the uploaded ticket
     const dObj = DAYS.find(x => x.d === tk.day);
     if (dObj) {
       const prev = st.notes[tk.day] || "";
@@ -2207,7 +2199,113 @@ function renderSub(){
   const bodyEl = document.getElementById("more-body");
   const s = st.sub;
 
-  if (s === "kana") {
+  if (s === "exits") {
+    titleEl.textContent = "10 Pintu Stasiun, Rute Asakusa, HP Second & Checklist Narita";
+    const exitsList = [
+      ["Hamamatsucho (JR)", "North Exit", "浜松町駅 北口", "Akses terdekat dari 9h Hamamatsucho ke Tokyo Tower & Kuil Zojo-ji.", "Hamamatsucho+Station+North+Exit"],
+      ["Tokyo Station (JR)", "Marunouchi Central Exit", "東京駅 丸の内中央口", "Langsung menghadap Imperial Palace (Palace East Plaza · agenda 2 Jan).", "Tokyo+Station+Marunouchi+Central+Exit"],
+      ["Akihabara (JR)", "Electric Town Exit", "秋葉原駅 電気街口", "Pusat toko gadget & HP second (Iosis, Janpara, Sofmap) di Chuo-dori.", "Akihabara+Station+Electric+Town+Exit"],
+      ["Asakusa (Metro Ginza Line)", "Exit 1", "浅草駅 1番出口", "Pintu tercepat menuju Kaminarimon Gate & Senso-ji tanpa memutar jauh.", "Asakusa+Station+Exit+1"],
+      ["Ueno (JR)", "Park Exit", "上野駅 公園口", "Langsung ke Taman Ueno, museum & jalan belanja Ameyoko.", "Ueno+Station+Park+Exit"],
+      ["Shibuya (JR)", "Hachiko Exit", "渋谷駅 ハチ公口", "Keluar tepat di patung Hachiko & Shibuya Scramble Crossing.", "Shibuya+Station+Hachiko+Exit"],
+      ["Shinjuku (JR)", "East Exit", "新宿駅 東口", "Arah Kabukicho, Omoide Yokocho & pusat belanja timur.", "Shinjuku+Station+East+Exit"],
+      ["Harajuku (JR)", "Takeshita Exit", "原宿駅 竹下口", "Berhadapan langsung dengan Takeshita Street & jalur ke Meiji Jingu.", "Harajuku+Station+Takeshita+Exit"],
+      ["Ikebukuro (JR)", "East Exit", "池袋駅 東口", "Akses utama Sunshine City & distrik perbelanjaan timur.", "Ikebukuro+Station+East+Exit"],
+      ["Shimbashi (JR)", "Ginza Exit", "新橋駅 銀座口", "Arah Ginza & transit jalur JR Yokosuka menuju Kamakura.", "Shimbashi+Station+Ginza+Exit"]
+    ];
+    const asakusaSteps = [
+      ["asa_1", "1. Asakusa Station (Metro Ginza Line – Exit 1)", "Titik awal paling dekat dengan gerbang utama.", "Asakusa+Station+Tokyo"],
+      ["asa_2", "2. Kaminarimon Gate (3 menit jalan)", "Gerbang lentera merah raksasa; foto sebentar lalu masuk ke lorong dalam.", "Kaminarimon+Gate+Asakusa"],
+      ["asa_3", "3. Nakamise Street (3 menit jalan)", "Lorong belanja tradisional sepanjang ~250 m menuju aula utama kuil.", "Nakamise+Shopping+Street+Asakusa"],
+      ["asa_4", "4. Senso-ji Temple (4 menit jalan)", "Kuil Buddha tertua di Tokyo; area utama kunjungan budaya.", "Senso-ji+Temple+Tokyo"],
+      ["asa_5", "5. Asakusa Shrine (3 menit jalan)", "Kuil Shinto tenang di sisi kanan Senso-ji, jauh lebih sepi.", "Asakusa+Shrine+Tokyo"],
+      ["asa_6", "6. Denboin Street (5 menit jalan)", "Jalan samping bergaya zaman Edo dengan papan toko kayu klasik.", "Denboin+Street+Asakusa"],
+      ["asa_7", "7. Kappabashi Street (15 menit jalan)", "Sentra perlengkapan dapur, pisau chef Jepang, keramik & replika makanan.", "Kappabashi+Dougu+Street+Tokyo"],
+      ["asa_8", "8. Sumida Park (15 menit jalan)", "Taman tepi Sungai Sumida untuk duduk santai berlatar Tokyo Skytree.", "Sumida+Park+Asakusa"]
+    ];
+    const arrivalChecks = [
+      ["arr_vjw", "Screenshot QR Code Visit Japan Web (Imigrasi & Bea Cukai) tersimpan offline di galeri HP & kecerahan layar dinaikkan saat scan."],
+      ["arr_esim", "Paket data eSIM / roaming Jepang sudah aktif sebelum pesawat mendarat di Narita (NRT T3)."],
+      ["arr_ic", "Beli / isi saldo kartu IC (Welcome Suica / PASMO) ~¥3.000 di stasiun Narita T2/3 (tidak perlu pass wisata yang tidak terpakai)."],
+      ["arr_atm", "Tarik tunai yen secukupnya di ATM 7-Eleven (Seven Bank) / FamilyMart bandara (hindari tukar uang besar di counter money changer)."],
+      ["arr_bag", "One-bag travel siap — tidak perlu layanan kirim koper Yamato, langsung naik kereta ke Ishige."],
+      ["arr_duty", "Batas bebas bea aman: alkohol maks. 3 botol (acuan 760 ml/botol) & rokok maks. 200 batang (1 slop)."]
+    ];
+    const phoneChecks = [
+      ["ph_shop", "Lokasi utama: Akihabara Electric Town Exit (Iosis, Janpara, Sofmap) atau GEO Mobile / BOOKOFF."],
+      ["ph_sim", "Wajib tertulis SIMフリー (SIM-Free / Unlocked) agar kartu SIM Korea/Indonesia & eSIM bisa dipakai."],
+      ["ph_net", "Cek simbol status jaringan (ネットワーク利用制限): pilih ○ (Maru = lunas aman), hindari △ (cicilan) & × (blokir)."],
+      ["ph_tax", "Bawa paspor fisik asli berstempel Temporary Visitor untuk potongan Tax-Free 10% (belanja min. ¥5.000 sebelum pajak)."],
+      ["ph_cam", "Tes layar, baterai, mikrofon/speaker & kamera (bunyi shutter kamera HP pasar Jepang memang permanen)."]
+    ];
+
+    bodyEl.innerHTML = `
+      <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--hanko);margin-bottom:6px;">🚉 10 Pintu Keluar Stasiun Utama Tokyo</div>
+      <input type="text" id="exit-filter-in" placeholder="Cari stasiun atau tujuan (mis. Akihabara, Tokyo Tower, Imperial Palace)..." style="margin-bottom:8px;">
+      <div id="exits-list-wrap" style="display:grid;gap:6px;margin-bottom:14px;">
+        ${exitsList.map(([stName, door, jpDoor, desc, qMap]) => `
+          <div class="exit-row-item" data-search="${(stName + ' ' + door + ' ' + desc).toLowerCase()}" style="padding:8px 10px;background:var(--washi);border:1px solid var(--rule);border-radius:9px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+              <strong>${stName}</strong>
+              <span class="tag tag-ok">${door} (${jpDoor})</span>
+            </div>
+            <div style="font-size:11.5px;color:var(--sumi);margin:3px 0 6px;">${desc}</div>
+            <div class="row">
+              <button type="button" class="btn btn-sm" data-act="speak-jp" data-jp="${jpDoor}" data-lbl="${stName} ${door}" data-txt="${jpDoor}">Audio &amp; Salin JP</button>
+              <button type="button" class="btn btn-sm btn-kincha" data-act="ext" data-t="${stName} - ${door}" data-u="https://www.google.com/maps/search/${qMap}">Peta</button>
+            </div>
+          </div>
+        `).join("")}
+      </div>
+
+      <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--matcha);margin-bottom:6px;">🏮 Rute Jalan Kaki Asakusa (8 Titik · ~4 km · 3–4 Jam)</div>
+      <div style="display:grid;gap:6px;margin-bottom:14px;">
+        ${asakusaSteps.map(([id, title, desc, qMap]) => {
+          const chk = !!st.done[id];
+          return `
+            <div class="slot ${chk?'done':''}" style="margin-bottom:0;padding:8px 10px;">
+              <div class="slot-top">
+                <input type="checkbox" ${chk?'checked':''} data-act="done-sub" data-id="${id}">
+                <div style="flex:1;min-width:0;">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <strong style="font-size:12.5px;">${title}</strong>
+                    <button type="button" class="btn btn-sm" data-act="ext" data-t="${title}" data-u="https://www.google.com/maps/search/${qMap}">Peta</button>
+                  </div>
+                  <div style="font-size:11.5px;color:var(--sumi);margin-top:2px;">${desc}</div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--kincha);margin-bottom:6px;">🛬 Checklist Mendarat di Narita (Anti-Ribet)</div>
+      <div style="background:var(--washi);border:1px solid var(--rule);border-radius:10px;padding:8px 10px;margin-bottom:14px;">
+        ${arrivalChecks.map(([id, txt]) => {
+          const chk = !!st.done[id];
+          return `
+            <label style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px dashed var(--rule);cursor:pointer;${chk?'opacity:0.55;text-decoration:line-through;':''}">
+              <input type="checkbox" ${chk?'checked':''} data-act="done-sub" data-id="${id}" style="margin-top:3px;accent-color:var(--matcha);">
+              <span style="font-size:12px;">${txt}</span>
+            </label>
+          `;
+        }).join("")}
+      </div>
+
+      <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--hanko);margin-bottom:6px;">📱 Panduan &amp; Checklist Beli HP Second di Jepang</div>
+      <div style="background:var(--washi);border:1px solid var(--rule);border-radius:10px;padding:8px 10px;">
+        ${phoneChecks.map(([id, txt]) => {
+          const chk = !!st.done[id];
+          return `
+            <label style="display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px dashed var(--rule);cursor:pointer;${chk?'opacity:0.55;text-decoration:line-through;':''}">
+              <input type="checkbox" ${chk?'checked':''} data-act="done-sub" data-id="${id}" style="margin-top:3px;accent-color:var(--hanko);">
+              <span style="font-size:12px;">${txt}</span>
+            </label>
+          `;
+        }).join("")}
+      </div>
+    `;
+  } else if (s === "kana") {
     titleEl.textContent = "Panduan Kana (Hiragana & Katakana) + Istilah";
     const kanaTiles = KANA_SAMPLE.map(([ch, ro])=>`
       <div class="kana-tile" data-act="speak-jp" data-jp="${ch}" data-lbl="${ch} (${ro})" data-txt="${ch}" title="Ketuk untuk dengar suara & salin">
@@ -2451,6 +2549,8 @@ function renderTheme(){
   document.body.classList.toggle("night", !st.light);
   const b = document.getElementById("theme-btn");
   if (b) b.textContent = st.light ? "Mode Malam · Sumi" : "Mode Siang · Washi";
+  const mt = document.getElementById("meta-theme-color");
+  if (mt) mt.setAttribute("content", st.light ? "#F3EFE6" : "#121210");
 }
 
 function switchPage(p){
@@ -2679,19 +2779,20 @@ document.body.addEventListener("click", e=>{
     const amtYen = parseInt(document.getElementById("scan-yen")?.value || "0", 10) || 0;
     const toTl = !!document.getElementById("scan-to-timeline")?.checked;
     const toExp = !!document.getElementById("scan-to-exp")?.checked;
-    const fname = st.lastScan?.fileName || "voucher_upload.png";
+    const rawFname = st.lastScan?.fileName || "";
     const prev = st.lastScan?.preview || "";
-    const parsed = { ...parseVoucherPayload(fname, rawTxt, forced), day: chosenDay, amountJpy: amtYen, fileName: fname, preview: prev };
     const editedTitle = (document.getElementById("scan-edit-title")?.value || "").trim();
     const editedCode = (document.getElementById("scan-edit-code")?.value || "").trim();
     const editedDates = (document.getElementById("scan-edit-dates")?.value || "").trim();
+    if (!rawTxt && !rawFname && !prev && !editedTitle) { toast("Pilih foto atau isi detail voucher dulu"); return; }
+    const fname = rawFname || "voucher_upload.png";
+    const parsed = { ...parseVoucherPayload(fname, rawTxt, forced), day: chosenDay, amountJpy: amtYen, fileName: fname, preview: prev };
     if (editedTitle) parsed.title = editedTitle;
     if (editedCode) parsed.code = editedCode;
     if (editedDates) parsed.dates = editedDates;
     if (!parsed.title) {
       parsed.title = parsed.kind === "hotel" ? `Akomodasi (${parsed.provider})` : `Tiket / Voucher (${parsed.provider})`;
     }
-    if (!rawTxt && !fname && !prev && !editedTitle) { toast("Pilih foto atau isi detail voucher dulu"); return; }
     if (st.lastScan && st.lastScan.committed) {
       toast("Hasil scan ini sudah diterapkan");
       return;
@@ -2723,7 +2824,7 @@ document.body.addEventListener("click", e=>{
     try {
       const p = JSON.parse(document.getElementById("j-box").value);
       st = { ...st, ...p }; save(); setupPwaManifestAndSw();
-renderAll(); toast("Data dipulihkan!");
+      renderAll(); toast("Data dipulihkan!");
     } catch(err){ toast("JSON tidak valid"); }
   }
   else if (act === "ics") {
@@ -2765,6 +2866,7 @@ document.body.addEventListener("change", e=>{
   }
   const act = el.dataset ? el.dataset.act : null;
   if (act === "done") { st.done[el.dataset.id] = el.checked; save(); renderSchedule(); }
+  else if (act === "done-sub") { st.done[el.dataset.id] = el.checked; save(); renderSub(); }
   else if (act === "bag") { st.bag[el.dataset.id] = el.checked; save(); renderSub(); }
   else if (el.id === "scan-kind") {
     if (st.lastScan) {
@@ -2779,18 +2881,36 @@ document.body.addEventListener("change", e=>{
 
 document.body.addEventListener("input", e=>{
   if (e.target.id === "fx-in") renderBudget();
+  else if (e.target.id === "exit-filter-in") {
+    const q = e.target.value.toLowerCase().trim();
+    document.querySelectorAll("#exits-list-wrap .exit-row-item").forEach(row => {
+      row.style.display = !q || (row.dataset.search || "").includes(q) ? "" : "none";
+    });
+  }
 });
 
 
 function updateLocalClocks(){
   const el = document.getElementById("jst-clock");
+  const msEl = document.getElementById("next-trip-milestone");
   if (!el) return;
   try {
-    const nowJp = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
+    const now = new Date();
+    const nowJp = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
     const hh = String(nowJp.getHours()).padStart(2, "0");
     const mm = String(nowJp.getMinutes()).padStart(2, "0");
     const ss = String(nowJp.getSeconds()).padStart(2, "0");
     el.textContent = `${hh}:${mm}:${ss}`;
+    if (msEl) {
+      const dep = new Date("2026-12-27T15:20:00+09:00");
+      const diffMs = dep - now;
+      if (diffMs > 0) {
+        const dLeft = Math.ceil(diffMs / 86400000);
+        msEl.textContent = `H-${dLeft} · Berangkat 27 Des 2026 (ZE603 15:20)`;
+      } else {
+        msEl.textContent = `Berangkat 27 Des 2026 · ZE603 (15:20)`;
+      }
+    }
   } catch (e) {
     el.textContent = "--:--:--";
   }
