@@ -1,0 +1,22 @@
+# Changelog
+
+## 3.0 — 14 Desember 2026
+- Struktur proyek Android lengkap di repo (Gradle, manifest, MainActivity)
+- GitHub Actions: build APK otomatis dan pemeriksa web
+- Sinkronisasi Google Drive, Firebase, dan Google Calendar
+- Paket Power: pencarian global, Sekarang, kompas stasiun, frasa besar,
+  jurnal, hemat baterai, kunci Hari-H, pengingat 30 menit
+- Akses Cepat 8 tombol kanji dan Mode Simpel
+- Pemilih hari sticky, tombol kembali ke atas
+- JavaScript dan CSS dipisah ke app.js dan style.css
+
+## 2.2 — 13 Desember 2026
+- Peta Kaisar Bahasa Indonesia offline, audio frasa, furigana,
+  pemeriksa konflik, foto struk, checklist persiapan
+
+## 2.0 — 13 Desember 2026
+- Mode Hari-H, kartu darurat, cuaca live, waktu sholat dan kiblat,
+  eki stamp tracker, penjaga kereta terakhir
+
+## 1.0 — 13 Desember 2026
+- Perbaikan bug inti, desain Jepang noren/shoji/hanko, peta rute interaktif
