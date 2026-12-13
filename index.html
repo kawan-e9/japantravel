@@ -1452,7 +1452,7 @@
     <div class="card">
       <div class="card-hd">
         <span class="card-lbl">Pencatat Pengeluaran Harian (¥)</span>
-        <span class="tag tag-ok" id="b-pill">¥0 / ¥68,350</span>
+        <span class="tag tag-ok" id="b-pill">¥0 / ¥68,950</span>
       </div>
       <div class="row" style="margin-bottom:7px;">
         <select id="e-day" style="flex:1 1 120px;"></select>
@@ -1496,11 +1496,11 @@
         </div>
       </div>
       <div class="row" style="margin-bottom:8px;">
-        <input type="number" id="fx-in" value="68350" style="flex:1;" min="0" inputmode="numeric">
+        <input type="number" id="fx-in" value="68950" style="flex:1;" min="0" inputmode="numeric">
         <strong>JPY</strong>
       </div>
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;background:var(--washi);padding:9px;border-radius:9px;border:1px solid var(--rule);">
-        <div><div style="font-size:10.5px;color:var(--sumi);">Won</div><strong id="fx-krw" style="font-size:15px;">KRW 615.150</strong></div>
+        <div><div style="font-size:10.5px;color:var(--sumi);">Won</div><strong id="fx-krw" style="font-size:15px;">KRW 620,550</strong></div>
         <div><div style="font-size:10.5px;color:var(--sumi);">Rupiah (~Rp105)</div><strong id="fx-idr" style="font-size:15px;">Rp 7.176.750</strong></div>
         <div><div style="font-size:10.5px;color:var(--sumi);">Tax-Free (≥¥5.000)</div><strong id="fx-tf" style="color:var(--matcha);">✅ Memenuhi</strong></div>
       </div>
@@ -1647,10 +1647,10 @@ const HERO_SLIDES = [
   },
   {
     id:"budget",
-    jp:"旅費予算管理 · KRW 990.950",
+    jp:"旅費予算管理 · KRW 996,350",
     kicker:"04 / ANGGARAN · DI LUAR PESAWAT + HOTEL",
-    title:"Total Disiapkan KRW 990.950",
-    spec:"Batas KRW 1.000.000 · Harian ¥68.350 (KRW 615.150 @9.0) · Cadangan KRW 170.000",
+    title:"Total Disiapkan KRW 996,350",
+    spec:"Batas KRW 1.000.000 · Harian ¥68,950 (KRW 620,550 @9.0) · Cadangan KRW 170.000",
     desc:"Sudah termasuk bus Daeso-Incheon PP, eSIM, asuransi, kebutuhan kecil/loker/kairo, duty-free/oleh-oleh, dana darurat KRW 120.000, dan buffer kurs KRW 50.000.",
     btnText:"Buka Anggaran",
     btnAct:"tab", btnVal:"page-budget",
@@ -1775,21 +1775,20 @@ const DAYS = [
     planb:"Bila lelah setelah pindah dari Ibaraki, lewati Odaiba, istirahat di rumah teman di Ōmorihonchō, lalu sore fokus Tokyo Tower dan Zojo-ji bersama teman."
   },
   {
-    d:6, dt:"1 Jan 2027", w:"Jumat", ti:"Forest, fashion & 9h Hamamatsucho", stay:"9h nine hours Hamamatsucho · Malam 1 dari 3",
-    tr:1500, fd:3500, at:4000, krw:81000,
-    focus:"Meiji Jingu, Shibuya, Gōtoku-ji (Maneki-neko), Shinjuku & check-in 9h Hamamatsucho (Agoda #1801710619).",
+    d:6, dt:"1 Jan 2027", w:"Jumat", ti:"Quiet New Year: Sengakuji, Zojoji & Gotoku-ji", stay:"9h nine hours Hamamatsucho · Malam 1 dari 3",
+    tr:1800, fd:2500, at:1000, krw:47700,
+    focus:"Rute tenang menggantikan Meiji Jingu, Takeshita, Shibuya, dan Shinjuku yang sangat ramai pada 1 Jan. Sengakuji dan Zojoji pagi hari, buffet solo di Shimbashi, Gotoku-ji sore, lalu check-in 9h Hamamatsucho.",
     slots:[
-      { id:"d6_1", t:"09.00-11.30", n:"Dari Ōmorihonchō ke Meiji Jingu (Hatsumode) bareng teman", b:"warn", bt:"Antrean Awal Tahun", d:"Berangkat dari rumah teman (2-chōme-30 Ōmorihonchō, Ota City, Tokyo 143-0011, Jepang) menuju Harajuku / Meiji Jingu bersama teman. Beri kelonggaran untuk antrean hatsumode.", m:"https://www.google.com/maps/search/Meiji+Jingu+Shrine+Tokyo" },
-      { id:"d6_2", t:"11.30-12.45", n:"Takeshita Street (Takeshita Exit), Omotesando & Vending Machine", b:"warn", bt:"Jam Libur Toko · Cek Label", d:"Keluar JR Harajuku Takeshita Exit. Pilih segmen jalan yang ramai. Minuman matcha, camilan, atau es krim vending machine (seperti Seventeen Ice) masuk jatah makan — wajib cek bahan babi & gelatin (ゼラチン).", m:"https://www.google.com/maps/search/Takeshita+Street+Harajuku" },
-      { id:"d6_3", t:"13.15-14.15", n:"Shibuya Crossing & Hachiko (Hachiko Exit)", b:"ok", bt:"Area Publik", d:"JR satu segmen atau jalan kaki, keluar JR Shibuya Hachiko Exit. Foto penyeberangan dari area publik (Shibuya Sky dilewati).", m:"https://www.google.com/maps/search/Shibuya+Scramble+Crossing" },
-      { id:"d6_3b", t:"14.30-16.00", n:"Gōtoku-ji Temple (豪徳寺 · Kuil Maneki-neko Setagaya)", b:"ok", bt:"Gratis · 06.00-17.00", d:"Dari Shibuya naik Den-en-toshi Line ke Sangenjaya lalu trem Tokyu Setagaya Line ke Miyanosaka (~5 mnt jalan), ATAU dari Shinjuku naik Odakyu Line (~15 mnt) ke Stasiun Gōtoku-ji (~10 mnt jalan). Lihat ribuan patung kucing Maneki-neko di area pagoda & Shofuku-den (loket suvenir kucing biasanya tutup ~15.00-16.00; gerbang kompleks tutup ~17.00).", m:"https://www.google.com/maps/search/Gotokuji+Temple+Setagaya+Tokyo" },
-      { id:"d6_4", t:"16.15-16.45", n:"Tocho (Shinjuku): luar gedung / dek bersyarat", b:"warn", bt:"Cek Pengumuman 1 Jan", d:"Kembali ke Shinjuku via Odakyu Line; foto Tokyo Metropolitan Government Building dari luar. Masuk dek hanya jika diumumkan buka; Shinjuku Gyoen tutup 29 Des-3 Jan.", m:"https://www.google.com/maps/search/Tokyo+Metropolitan+Government+Building" },
-      { id:"d6_5", t:"16.30-18.30", n:"Omoide Yokocho & Kabukicho (Shinjuku East Exit)", b:"warn", bt:"Cek Yakitori & Kuah", d:"Keluar JR Shinjuku East Exit; jelajahi gang dan gerbang neon di Shinjuku. Yakitori: minta ayam/sapi tanpa bahan babi; periksa sup & saus.", m:"https://www.google.com/maps/search/Omoide+Yokocho+Shinjuku" },
-      { id:"d6_6", t:"18.30-21.00", n:"Check-in 9h nine hours Hamamatsucho (1-4 Jan)", b:"ok", bt:"Ref #1801710619 · Bawa Paspor", d:"Ambil ransel dari rumah teman (2-chōme-30 Ōmorihonchō, Ota City, Tokyo 143-0011, Jepang) lalu check-in di 9h nine hours Hamamatsucho (1-25-20 Hamamatsucho, Minato-ku). Tunjukkan paspor/ID berfoto & alamat; bayar di tempat ~¥10.593 + pajak kota.", m:"https://www.google.com/maps/search/9h+nine+hours+Hamamatsucho" }
+      { id:"d6_1", t:"08.00-09.00", n:"Dari rumah teman ke Sengakuji", b:"ok", bt:"1 Menit dari Stasiun", d:"Berangkat pagi dari rumah teman di Ota menuju Sengakuji, kuil makam 47 ronin Ako, sekitar 1 menit jalan dari Stasiun Sengakuji. Tidak ada acara hatsumode besar di sini sehingga suasananya cenderung hening dan khidmat.", m:"https://www.google.com/maps/search/Sengakuji+Temple+Tokyo" },
+      { id:"d6_2", t:"09.00-10.30", n:"Zojoji & Shiba Park sebelum jam ramai", b:"warn", bt:"Ramai 10.00-14.00", d:"Lanjut ke Zojoji dan Shiba Park dengan latar Tokyo Tower, sekitar 10 menit jalan dari Hamamatsucho. Datang sebelum jam ramai hatsumode 10.00-14.00. Gerbang utama Sangedatsumon direnovasi dan tidak bisa dilewati 31 Des-3 Jan, ikuti rute yang diarahkan petugas.", m:"https://www.google.com/maps/search/Zojoji+Temple+Tokyo" },
+      { id:"d6_3", t:"11.00-12.30", n:"Buffet solo Shinbashi-ya, Shimbashi", b:"warn", bt:"Set Sapi ¥1.380 · Cek Buka 1 Jan", d:"Makan siang set daging sapi lada hitam JPY 1.380 termasuk buffet 10+ macam sepuasnya. Hindari shogayaki dan tonkatsu babi, cek isi buffet harian. Jam buka 1 Jan belum terkonfirmasi, cek mendekati hari H; bila tutup, makan di area Hamamatsucho/Shimbashi dari pilihan ayam, ikan, atau sapi yang bahan babinya jelas.", m:"https://www.google.com/maps/search/Shinbashiya+Ekimae+Honten+Shimbashi" },
+      { id:"d6_4", t:"13.30-16.00", n:"Gotoku-ji Temple (Kuil Maneki-neko Setagaya)", b:"ok", bt:"Gratis · Tutup 17.00", d:"Naik kereta ke area Gotoku-ji, lihat ribuan patung kucing Maneki-neko. Loket suvenir kucing biasanya tutup sekitar 15.00-16.00 dan gerbang kompleks tutup 17.00, jadi tiba sebelum 15.00.", m:"https://www.google.com/maps/search/Gotokuji+Temple+Setagaya+Tokyo" },
+      { id:"d6_5", t:"16.00-17.30", n:"Ambil ransel di rumah teman", b:"ok", bt:"Jangan Tertinggal", d:"Kembali mengambil ransel dan barang yang dititipkan di rumah teman di Ota sebelum check-in. Periksa paspor, charger, dan obat pribadi.", m:"https://www.google.com/maps/search/Omorihoncho+Ota+Tokyo" },
+      { id:"d6_6", t:"18.00-21.00", n:"Check-in 9h nine hours Hamamatsucho (1-4 Jan)", b:"ok", bt:"Bawa Paspor", d:"Check-in di 9h nine hours Hamamatsucho, tunjukkan paspor/ID berfoto. Istirahat awal untuk Ippan Sanga besok pagi.", m:"https://www.google.com/maps/search/9h+nine+hours+Hamamatsucho" }
     ],
-    move:"Shibuya -> Sangenjaya -> Miyanosaka (Tokyu Setagaya Line) ke Gōtoku-ji, lalu naik Odakyu Line langsung ke Shinjuku (~15 mnt), dan JR Yamanote ke Hamamatsucho.",
-    food:"Shinjuku-tei dekat Suehirotei, gyudon dasar Yoshinoya (hindari tonjiru), atau area Hamamatsucho/Shinbashi. Cek komposisi bahan tiap menu.",
-    planb:"Jika antrean Meiji panjang atau sore terlalu mepet, potong Omotesando/Tocho dan utamakan Gōtoku-ji sebelum pukul 16.00 (karena gerbang kuil tutup 17.00), lalu ambil tas & check-in 9h Hamamatsucho."
+    move:"Rute hari ini sengaja pendek dan searah: Ota -> Sengakuji -> Zojoji/Shiba -> Shimbashi -> Gotoku-ji -> ambil ransel -> Hamamatsucho. Tidak ada Meiji Jingu, Takeshita, Shibuya Crossing, atau Shinjuku pada 1 Jan.",
+    food:"Buffet Shinbashi-ya set sapi JPY 1.380 bila buka 1 Jan. Alternatif area Hamamatsucho/Shimbashi: ayam, ikan, sapi, atau telur, cek kuah dan lemak babi.",
+    planb:"Jika Zojoji sudah ramai saat tiba, cukup foto dari Shiba Park dan lanjut makan siang. Jika Shinbashi-ya tutup 1 Jan, buffet digeser ke Shabu-Yo Ginza pada 2 Jan setelah Ippan Sanga."
   },
   {
     d:7, dt:"2 Jan 2027", w:"Sabtu", ti:"The Emperor comes first", stay:"9h nine hours Hamamatsucho · Malam 2 dari 3",
@@ -2950,7 +2949,7 @@ const PREP_ITEMS = [
   ["insurance","Asuransi perjalanan aktif 27 Des–5 Jan, nomor polis tersimpan."],
   ["esim","eSIM Jepang: beli, jangan aktifkan sebelum mendarat; unduh paket bahasa Jepang offline."],
   ["suica","Welcome Suica: beli fisik di Narita T2/3, isi awal ¥3.000, cek sisa di mesin/aplikasi."],
-  ["yen","Tukar yen: siapkan kebutuhan ¥68.350 bertahap, jangan tukar semua saat kurs buruk."],
+  ["yen","Tukar yen: siapkan kebutuhan ¥68,950 bertahap, jangan tukar semua saat kurs buruk."],
   ["bus","Bus Daeso–Incheon 27 Des 07.00 sudah dipesan."],
   ["power","Powerbank + kabel, adaptor colokan Jepang tipe A."],
   ["meds","Obat pribadi + salinan resep bila ada."]
@@ -2970,8 +2969,8 @@ function renderPrep(){
       <button type="button" class="btn btn-sm" data-act="ext" data-t="Welcome Suica" data-u="https://www.jreast.co.jp/en/multi/welcomesuica/welcomesuica.html">Welcome Suica</button>
     </div>
     <div style="font-size:12px;color:var(--sumi);margin-top:9px;line-height:1.6;">
-      <strong style="color:var(--ink);">Strategi tukar yen:</strong> kebutuhan harian ¥68.350.
-      Pada kurs aplikasi 9,0 = KRW 615.150; pada 8,5 = KRW 580.975; pada 10,0 = KRW 683.500.
+      <strong style="color:var(--ink);">Strategi tukar yen:</strong> kebutuhan harian ¥68,950.
+      Pada kurs aplikasi 9,0 = KRW 620,550; pada 8,5 = KRW 586,075; pada 10,0 = KRW 689,500.
       Tukar bertahap 2–3 kali, sisakan cadangan KRW, dan jangan kejar kurs sempurna.
     </div>`;
 }
