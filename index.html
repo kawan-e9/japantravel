@@ -42,7 +42,7 @@
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; max-width: 100%; }
-  html, body { width: 100%; overflow-x: hidden; }
+  html, body { width: 100%; overflow-x: clip; }
   body {
     font-family: var(--font);
     color: var(--ink);
@@ -202,6 +202,17 @@
     scrollbar-width: none;
   }
   .days-swipe::-webkit-scrollbar { display: none; }
+  .days-sticky {
+    position: sticky;
+    top: var(--hdr-h, 76px);
+    z-index: 44;
+    background: var(--paper);
+    border: 1.5px solid var(--ink);
+    box-shadow: 3px 3px 0 rgba(28,27,24,.10);
+    padding: 7px;
+    margin: 10px 0 12px;
+  }
+  #day-detail { scroll-margin-top: calc(var(--hdr-h, 76px) + 58px); }
   .day-chip {
     flex: 0 0 auto;
     background: var(--paper);
@@ -1197,6 +1208,8 @@
         Berangkat 27 Des 2026 · ZE603 (15:20)
       </div>
     </div>
+
+    <div class="days-swipe days-sticky" id="day-chips-top" aria-label="Pilih hari jadwal"></div>
 
     <div class="kakejiku-shell">
       <div class="swipe-track" id="hero-track"></div>
@@ -2528,9 +2541,18 @@ function renderMasthead(dayNum){
 
 function renderSchedule(){
   document.getElementById("q-suica-sub").textContent = `Saldo ¥${st.suica.toLocaleString("id-ID")}`;
-  document.getElementById("day-chips").innerHTML = DAYS.map(x=>`
+  const chipsHtml = DAYS.map(x=>`
     <button type="button" class="day-chip ${st.day===x.d?'active':''}" data-act="day" data-d="${x.d}">D${String(x.d).padStart(2,"0")} · ${x.dt.slice(0,6)}</button>
   `).join("");
+  ["day-chips-top","day-chips"].forEach(id=>{
+    const el = document.getElementById(id);
+    if (!el) return;
+    const sl = el.scrollLeft;
+    el.innerHTML = chipsHtml;
+    el.scrollLeft = sl;
+    const act = el.querySelector(".day-chip.active");
+    if (act) el.scrollLeft = Math.max(0, act.offsetLeft - el.clientWidth/2 + act.clientWidth/2);
+  });
 
   const cur = DAYS.find(x=>x.d===st.day) || DAYS[0];
   renderMasthead(cur.d);
@@ -3868,6 +3890,12 @@ function renderTheme(){
   try { if (window.AndroidBridge && window.AndroidBridge.setDarkMode) window.AndroidBridge.setDarkMode(!st.light); } catch(e){}
 }
 
+function syncHeaderHeight(){
+  const hdr = document.querySelector("header");
+  if (hdr) document.documentElement.style.setProperty("--hdr-h", hdr.offsetHeight + "px");
+}
+window.addEventListener("resize", syncHeaderHeight);
+
 function switchPage(p){
   if (!document.getElementById(p)) p = "page-schedule";
   st.page = p;
@@ -3939,7 +3967,17 @@ document.body.addEventListener("click", e=>{
   else if (act === "open-sheet") { toggleSheet(true); }
   else if (act === "close-sheet") { toggleSheet(false); }
   else if (act === "sub") { st.sub = b.dataset.s; save(); toggleSheet(false); renderSub(); switchPage("page-more"); }
-  else if (act === "day") { st.day = parseInt(b.dataset.d || b.dataset.v, 10); save(); renderSchedule(); renderPhotoGift(); switchPage("page-schedule"); }
+  else if (act === "day") {
+    st.day = parseInt(b.dataset.d || b.dataset.v, 10); save(); renderSchedule(); renderPhotoGift();
+    if (st.page !== "page-schedule") switchPage("page-schedule");
+    requestAnimationFrame(()=>{
+      const detail = document.getElementById("day-detail");
+      const hdr = document.querySelector("header");
+      const bar = document.getElementById("day-chips-top");
+      const off = (hdr ? hdr.offsetHeight : 76) + (bar ? bar.offsetHeight + 8 : 58);
+      if (detail) window.scrollTo({ top: detail.getBoundingClientRect().top + window.scrollY - off, behavior: "smooth" });
+    });
+  }
   else if (act === "go-hero") { goHeroSlide(parseInt(b.dataset.i, 10)); }
   else if (act === "slide-hero") { goHeroSlide(st.heroIdx + parseInt(b.dataset.dir, 10)); }
   else if (act === "toggle-auto") { toggleAutoPlay(); }
@@ -4493,6 +4531,7 @@ function renderAll(){
   renderBudget();
   renderSub();
   applyExitFilter();
+  syncHeaderHeight();
   switchPage(st.page || "page-schedule");
 }
 document.getElementById("city-sel")?.addEventListener("change", ()=>{ renderCachedWeather(); renderPrayer(); });
