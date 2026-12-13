@@ -2981,3 +2981,153 @@ renderAll();
   btn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 })();
 
+
+/* ===== Paket Power: pencarian, sekarang, satu tangan, pengingat, ekspor, kompas, frasa, jurnal, hemat baterai, kunci Hari-H ===== */
+(function(){
+  const $=id=>document.getElementById(id);
+  const parseT=t=>{const m=String(t||"").match(/(\d{1,2})[.:](\d{2})/);return m?+m[1]*60+ +m[2]:null;};
+  const fmtMin=m=>String(Math.floor(m/60)).padStart(2,"0")+"."+String(m%60).padStart(2,"0");
+  const jstNow=()=>new Date(Date.now()+9*3600*1000);
+  const tripDay=()=>{const n=jstNow();const idx=Math.floor((Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate())-Date.UTC(2026,11,27))/86400000);return idx+1;};
+  const nowMin=()=>{const n=jstNow();return n.getUTCHours()*60+n.getUTCMinutes();};
+  const dayObj=d=>DAYS.find(x=>x.d===d)||DAYS[0];
+  function nextSlot(){
+    const td=tripDay(), nm=nowMin();
+    if(td<1) return {day:1,slot:dayObj(1).slots[0],label:"Berangkat "+dayObj(1).dt};
+    if(td>10) return {day:10,slot:null,label:"Perjalanan selesai"};
+    const day=dayObj(td);
+    const cur=day.slots.find(s=>{const a=parseT(s.t),b=parseT(String(s.t).split("-")[1]);return a!==null&&b!==null&&nm>=a&&nm<b;});
+    const nxt=day.slots.find(s=>parseT(s.t)!==null&&parseT(s.t)>nm);
+    return {day:td,cur,nxt,slot:nxt||cur,label:cur?"Sedang berjalan":(nxt?"Berikutnya":"Hari ini selesai")};
+  }
+  // --- UI injection ---
+  const quick=$("quick-card");
+  if(quick){
+    const div=document.createElement("div");
+    div.innerHTML=`
+      <div style="display:flex;gap:7px;margin-top:9px;">
+        <input type="search" id="global-search" placeholder="🔎 Cari: onsen, Zojoji, ¥800, sumpit…" style="flex:1;min-width:0;padding:9px;border:1.5px solid var(--ink);border-radius:3px;background:var(--paper);">
+        <button type="button" class="btn btn-sm btn-hanko" id="now-btn">今 Sekarang</button>
+      </div>
+      <div id="search-results" style="margin-top:7px;"></div>
+      <div id="now-card" style="margin-top:9px;"></div>
+      <div class="quick-grid" style="margin-top:9px;">
+        <button type="button" class="quick-btn" data-power="export"><span class="quick-jp">共有</span><span class="quick-id">Ekspor Hari Ini</span></button>
+        <button type="button" class="quick-btn" data-power="compass"><span class="quick-jp">方位</span><span class="quick-id">Kompas Stasiun</span></button>
+        <button type="button" class="quick-btn" data-power="phrase"><span class="quick-jp">言葉</span><span class="quick-id">Frasa Besar</span></button>
+        <button type="button" class="quick-btn" data-power="journal"><span class="quick-jp">記録</span><span class="quick-id">Jurnal</span></button>
+        <button type="button" class="quick-btn" data-power="battery"><span class="quick-jp">節電</span><span class="quick-id">Hemat Baterai</span></button>
+        <button type="button" class="quick-btn" data-power="lock"><span class="quick-jp">当日</span><span class="quick-id">Kunci Hari-H</span></button>
+        <button type="button" class="quick-btn" data-power="prevday"><span class="quick-jp">前日</span><span class="quick-id">Hari Sebelumnya</span></button>
+        <button type="button" class="quick-btn" data-power="nextday"><span class="quick-jp">翌日</span><span class="quick-id">Hari Berikutnya</span></button>
+      </div>
+      <div id="power-panel" style="margin-top:9px;"></div>`;
+    quick.appendChild(div);
+  }
+  const panel=()=>$("power-panel");
+  function renderNow(){
+    const el=$("now-card"); if(!el) return;
+    const r=nextSlot(); const s=r.slot;
+    if(!s){el.innerHTML=`<div class="note-box"><strong>今 ${esc(r.label)}</strong></div>`;return;}
+    const start=parseT(s.t); const diff=start!==null?start-nowMin():null;
+    el.innerHTML=`<div class="note-box" style="border-left-color:var(--shu,#C73E2E);">
+      <strong>今 ${esc(r.label)} · D${String(r.day).padStart(2,"0")} ${esc(s.t)}</strong>
+      ${diff!==null&&diff>0?`<span class="tag tag-red">${diff} menit lagi</span>`:""}
+      <div style="font-weight:700;margin-top:3px;">${esc(s.n)}</div>
+      <div style="font-size:12px;color:var(--sumi);">${esc(s.d||"")}</div>
+      <div class="row" style="margin-top:7px;">
+        <button type="button" class="btn btn-sm" data-act="ext" data-t="${esc(s.n)}" data-u="${esc(safeUrl(s.m))}">Peta</button>
+        <button type="button" class="btn btn-sm btn-hanko" data-power="train">Kereta</button>
+      </div></div>`;
+  }
+  renderNow(); setInterval(renderNow,60000);
+  $("now-btn")?.addEventListener("click",()=>{const r=nextSlot();st.day=r.day;save();renderSchedule();renderNow();document.getElementById("now-card")?.scrollIntoView({behavior:"smooth",block:"center"});});
+  // --- Search ---
+  const index=[];
+  DAYS.forEach(d=>d.slots.forEach(s=>index.push({kind:"Jadwal D"+d.d,title:s.n,sub:d.dt+" · "+s.t,text:(s.n+" "+s.d+" "+s.bt+" "+d.ti).toLowerCase(),day:d.d})));
+  (typeof FOODS_FULL!=="undefined"?FOODS_FULL:[]).forEach(f=>index.push({kind:"Kuliner",title:f.n,sub:f.area+" · "+f.p,text:(f.n+" "+f.d+" "+f.tag).toLowerCase(),page:"page-food"}));
+  $("global-search")?.addEventListener("input",e=>{
+    const q=e.target.value.trim().toLowerCase(); const box=$("search-results");
+    if(q.length<2){box.innerHTML="";return;}
+    const hits=index.filter(x=>x.text.includes(q)||x.title.toLowerCase().includes(q)).slice(0,8);
+    box.innerHTML=hits.length?hits.map((h,i)=>`<button type="button" class="btn btn-sm" style="display:block;width:100%;text-align:left;margin-bottom:5px;" data-hit="${index.indexOf(h)}"><strong>${esc(h.kind)}</strong> · ${esc(h.title)} <span style="color:var(--sumi);">${esc(h.sub)}</span></button>`).join(""):`<div style="font-size:12px;color:var(--sumi);">Tidak ditemukan. Coba kata lain.</div>`;
+    box.querySelectorAll("[data-hit]").forEach(b=>b.addEventListener("click",()=>{
+      const h=index[+b.dataset.hit];
+      if(h.day){st.day=h.day;save();renderSchedule();document.getElementById("day-detail")?.scrollIntoView({behavior:"smooth"});}
+      else if(h.page) switchPage(h.page);
+    }));
+  });
+  // --- Journal ---
+  const JKEY="jwfg_journal";
+  const getJ=()=>{try{return JSON.parse(localStorage.getItem(JKEY)||"[]");}catch(e){return[];}};
+  document.body.addEventListener("change",e=>{
+    const el=e.target.closest('[data-act="done"]'); if(!el) return;
+    const j=getJ(); const slot=DAYS.flatMap(d=>d.slots.map(s=>({...s,day:d.d}))).find(s=>s.id===el.dataset.id);
+    j.push({at:new Date().toISOString(),id:el.dataset.id,name:slot?slot.n:el.dataset.id,day:slot?slot.day:st.day,done:el.checked});
+    try{localStorage.setItem(JKEY,JSON.stringify(j.slice(-200)));}catch(err){}
+  });
+  // --- Reminder banner ---
+  let reminded={};
+  setInterval(()=>{
+    const r=nextSlot(); if(!r.nxt) return;
+    const diff=parseT(r.nxt.t)-nowMin();
+    if(diff>0&&diff<=30&&!reminded[r.nxt.id]){reminded[r.nxt.id]=1;toast("⏰ "+diff+" menit lagi: "+r.nxt.n); if(navigator.vibrate)navigator.vibrate([120,60,120]);}
+  },60000);
+  // --- Power actions ---
+  const STATIONS={ "石下 Ishige":[36.11,139.97],"浅草 Asakusa":[35.71,139.80],"浜松町 Hamamatsucho":[35.66,139.76],"東京 Tokyo":[35.68,139.77],"上野 Ueno":[35.71,139.78],"成田空港 Narita":[35.77,140.39],"小田原 Odawara":[35.26,139.15],"大洗 Oarai":[36.31,140.57] };
+  function bearing(a,b,c,d){const r=x=>x*Math.PI/180;const y=Math.sin(r(d-b))*Math.cos(r(c));const x=Math.cos(r(a))*Math.sin(r(c))-Math.sin(r(a))*Math.cos(r(c))*Math.cos(r(d-b));return (Math.atan2(y,x)*180/Math.PI+360)%360;}
+  function dist(a,b,c,d){const R=6371,r=x=>x*Math.PI/180;const h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+  const dirs=["Utara","Timur Laut","Timur","Tenggara","Selatan","Barat Daya","Barat","Barat Laut"];
+  document.body.addEventListener("click",e=>{
+    const b=e.target.closest("[data-power]"); if(!b) return;
+    const act=b.dataset.power;
+    if(act==="train"){switchPage("page-map");setTimeout(()=>document.getElementById("train-card")?.scrollIntoView({behavior:"smooth"}),120);}
+    else if(act==="prevday"||act==="nextday"){st.day=Math.min(10,Math.max(1,st.day+(act==="nextday"?1:-1)));save();renderSchedule();document.getElementById("day-detail")?.scrollIntoView({behavior:"smooth"});}
+    else if(act==="export"){
+      const d=dayObj(st.day);
+      const txt="JAPAN WINTER · D"+d.d+" "+d.dt+" "+d.w+"\n"+d.ti+"\nMenginap: "+d.stay+"\n\n"+d.slots.map(s=>s.t+"  "+s.n+"\n  "+s.d).join("\n\n");
+      if(navigator.share){navigator.share({title:"Jadwal D"+d.d,text:txt}).catch(()=>{});}
+      else if(typeof saveTextFile==="function"){saveTextFile("jadwal-hari-"+d.d+".txt","text/plain",txt);toast("Jadwal hari ini diekspor");}
+    }
+    else if(act==="compass"){
+      panel().innerHTML=`<div class="note-box"><strong>方位 Kompas Stasiun</strong><div style="font-size:12px;color:var(--sumi);">Mengambil GPS…</div></div>`;
+      if(!navigator.geolocation){panel().innerHTML=`<div class="note-box">GPS tidak tersedia di perangkat ini.</div>`;return;}
+      navigator.geolocation.getCurrentPosition(pos=>{
+        const la=pos.coords.latitude,lo=pos.coords.longitude;
+        const rows=Object.entries(STATIONS).map(([n,[a,b]])=>({n,km:dist(la,lo,a,b),br:bearing(la,lo,a,b)})).sort((x,y)=>x.km-y.km);
+        panel().innerHTML=`<div class="note-box"><strong>方位 Kompas Stasiun</strong>`+rows.map(r=>`<div style="display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed var(--rule);"><span>${esc(r.n)}</span><strong>${r.km.toFixed(1)} km · ${dirs[Math.round(r.br/45)%8]} ${Math.round(r.br)}°</strong></div>`).join("")+`<div style="font-size:11px;color:var(--sumi);margin-top:5px;">Jarak lurus dari GPS, bukan rute kereta.</div></div>`;
+      },()=>{panel().innerHTML=`<div class="note-box">Izin lokasi ditolak. Aktifkan GPS untuk kompas stasiun.</div>`;},{timeout:8000});
+    }
+    else if(act==="phrase"){
+      const phrases=[["豚肉は入っていますか？","Butaniku wa haitte imasu ka?","Apakah mengandung daging babi?"],["駅はどこですか？","Eki wa doko desu ka?","Stasiun di mana?"],["ありがとうございます","Arigatō gozaimasu","Terima kasih banyak"],["助けてください","Tasukete kudasai","Tolong bantu saya"],["いくらですか？","Ikura desu ka?","Berapa harganya?"],["トイレはどこですか？","Toire wa doko desu ka?","Toilet di mana?"]];
+      panel().innerHTML=`<div class="note-box"><strong>言葉 Frasa Besar</strong><div style="font-size:11px;color:var(--sumi);">Ketuk frasa untuk memperbesar dan mendengar.</div>`+
+        phrases.map(p=>`<button type="button" class="btn" style="display:block;width:100%;text-align:left;margin-top:6px;" data-phrase="${esc(p[0])}"><span style="font-size:20px;font-weight:800;">${esc(p[0])}</span><br><span style="font-size:12px;color:var(--sumi);">${esc(p[1])} · ${esc(p[2])}</span></button>`).join("")+`</div>`;
+      panel().querySelectorAll("[data-phrase]").forEach(x=>x.addEventListener("click",()=>{
+        panel().innerHTML=`<div class="note-box" style="text-align:center;padding:28px 12px;"><div style="font-size:42px;font-weight:800;line-height:1.3;">${esc(x.dataset.phrase)}</div></div>`;
+        try{const u=new SpeechSynthesisUtterance(x.dataset.phrase);u.lang="ja-JP";speechSynthesis.speak(u);}catch(err){}
+      }));
+    }
+    else if(act==="journal"){
+      const j=getJ().slice(-20).reverse();
+      panel().innerHTML=`<div class="note-box"><strong>記録 Jurnal Perjalanan</strong>`+(j.length?j.map(x=>`<div style="padding:4px 0;border-bottom:1px dashed var(--rule);font-size:12px;">${x.done?"✅":"↩️"} D${x.day} · ${esc(x.name)}<br><span style="color:var(--sumi);">${new Date(x.at).toLocaleString("id-ID")}</span></div>`).join(""):`<div style="font-size:12px;color:var(--sumi);">Belum ada catatan. Centang slot yang selesai, jurnal terisi otomatis.</div>`)+`</div>`;
+    }
+    else if(act==="battery"){
+      const on=document.body.classList.toggle("battery-saver");
+      try{localStorage.setItem("jwfg_battery",on?"1":"0");}catch(err){}
+      toast(on?"節電 Mode hemat baterai aktif":"Mode hemat baterai mati");
+    }
+    else if(act==="lock"){
+      const r=nextSlot(); const s=r.slot;
+      const ov=document.createElement("div");
+      ov.style.cssText="position:fixed;inset:0;z-index:200;background:#121210;color:#FAF7F0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer;";
+      ov.innerHTML=`<div style="font-size:15px;letter-spacing:.3em;">当日モード</div>
+        <div style="font-size:64px;font-weight:800;margin:14px 0;">${s?esc(s.t):"—"}</div>
+        <div style="font-size:26px;font-weight:700;line-height:1.4;">${s?esc(s.n):esc(r.label)}</div>
+        <div style="font-size:15px;opacity:.75;margin-top:14px;">D${String(r.day).padStart(2,"0")} · ${esc(r.label)} · ketuk untuk keluar</div>`;
+      ov.addEventListener("click",()=>ov.remove());
+      document.body.appendChild(ov);
+      if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
+    }
+  });
+  try{if(localStorage.getItem("jwfg_battery")==="1")document.body.classList.add("battery-saver");}catch(e){}
+})();

@@ -1143,3 +1143,6 @@
   #back-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
   #back-top:active { transform: translate(1px,1px); }
 
+  body.battery-saver { background:#121210 !important; }
+  body.battery-saver * { animation:none !important; transition:none !important; box-shadow:none !important; }
+  body.battery-saver .jp-masthead, body.battery-saver .kakejiku-shell, body.battery-saver .enso-bar { display:none !important; }
