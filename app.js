@@ -3131,3 +3131,113 @@ renderAll();
   });
   try{if(localStorage.getItem("jwfg_battery")==="1")document.body.classList.add("battery-saver");}catch(e){}
 })();
+
+/* ===== Online: sinkronisasi Google Drive (Apps Script), Firebase REST, Google Calendar ===== */
+(function(){
+  const $=id=>document.getElementById(id);
+  const CFG="jwfg_sync_cfg";
+  const cfg=()=>{try{return JSON.parse(localStorage.getItem(CFG)||"{}");}catch(e){return{};}};
+  const setCfg=c=>{try{localStorage.setItem(CFG,JSON.stringify(c));}catch(e){}};
+  function payload(){
+    return { app:"japan-winter-guide", version:1, savedAt:new Date().toISOString(),
+      state: JSON.parse(localStorage.getItem(SKEY)||"null"),
+      journal: JSON.parse(localStorage.getItem("jwfg_journal")||"[]"),
+      simple: localStorage.getItem("jwfg_simple"), battery: localStorage.getItem("jwfg_battery") };
+  }
+  function applyPayload(p){
+    if(!p||p.app!=="japan-winter-guide") throw new Error("Format data tidak dikenal");
+    if(p.state) localStorage.setItem(SKEY,JSON.stringify(p.state));
+    if(Array.isArray(p.journal)) localStorage.setItem("jwfg_journal",JSON.stringify(p.journal));
+    if(p.simple) localStorage.setItem("jwfg_simple",p.simple);
+    if(p.battery) localStorage.setItem("jwfg_battery",p.battery);
+  }
+  const status=m=>{const el=$("sync-status"); if(el) el.textContent=m; toast(m);};
+  async function drivePush(){
+    const c=cfg(); if(!c.driveUrl) return status("Isi URL Apps Script dulu");
+    status("Mengirim ke Google Drive…");
+    const r=await fetch(c.driveUrl,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({token:c.token||"",action:"push",data:payload()})});
+    const j=await r.json(); if(!j.ok) throw new Error(j.error||"Drive menolak");
+    status("✅ Tersinkron ke Google Drive "+new Date().toLocaleTimeString("id-ID"));
+  }
+  async function drivePull(){
+    const c=cfg(); if(!c.driveUrl) return status("Isi URL Apps Script dulu");
+    status("Mengambil dari Google Drive…");
+    const r=await fetch(c.driveUrl+"?token="+encodeURIComponent(c.token||"")+"&action=pull");
+    const j=await r.json(); if(!j.ok) throw new Error(j.error||"Drive menolak");
+    applyPayload(j.data); status("✅ Data Drive diterapkan, memuat ulang…"); setTimeout(()=>location.reload(),700);
+  }
+  async function fbPush(){
+    const c=cfg(); if(!c.fbUrl) return status("Isi URL Firebase dulu");
+    status("Mengirim ke Firebase…");
+    const url=c.fbUrl.replace(/\/$/,"")+"/japan-winter-guide.json"+(c.fbSecret?"?auth="+encodeURIComponent(c.fbSecret):"");
+    const r=await fetch(url,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload())});
+    if(!r.ok) throw new Error("Firebase HTTP "+r.status);
+    status("✅ Tersinkron ke Firebase "+new Date().toLocaleTimeString("id-ID"));
+  }
+  async function fbPull(){
+    const c=cfg(); if(!c.fbUrl) return status("Isi URL Firebase dulu");
+    status("Mengambil dari Firebase…");
+    const url=c.fbUrl.replace(/\/$/,"")+"/japan-winter-guide.json"+(c.fbSecret?"?auth="+encodeURIComponent(c.fbSecret):"");
+    const r=await fetch(url); if(!r.ok) throw new Error("Firebase HTTP "+r.status);
+    applyPayload(await r.json()); status("✅ Data Firebase diterapkan, memuat ulang…"); setTimeout(()=>location.reload(),700);
+  }
+  const wrap=fn=>async()=>{try{await fn();}catch(e){status("⚠️ "+e.message);}};
+  // UI
+  const quick=$("quick-card");
+  if(quick){
+    const c=cfg();
+    const div=document.createElement("div");
+    div.innerHTML=`
+      <div class="note-box" style="margin-top:10px;">
+        <strong>☁️ Online &amp; Sinkronisasi</strong>
+        <div style="font-size:11.5px;color:var(--sumi);margin:4px 0 8px;">Data centang, pengeluaran, jurnal, dan checklist bisa hidup di Google Drive atau Firebase, bukan hanya di HP ini. Panduan pasang ada di file SYNC-GUIDE.md di repo.</div>
+        <input type="url" id="sync-drive-url" placeholder="URL Google Apps Script (…/exec)" value="${esc(c.driveUrl||"")}" style="width:100%;padding:8px;margin-bottom:6px;border:1.5px solid var(--ink);border-radius:3px;">
+        <input type="text" id="sync-token" placeholder="Token rahasia buatanmu" value="${esc(c.token||"")}" style="width:100%;padding:8px;margin-bottom:6px;border:1.5px solid var(--ink);border-radius:3px;">
+        <div class="row" style="margin-bottom:8px;">
+          <button type="button" class="btn btn-sm btn-hanko" id="drive-push">⬆️ Kirim ke Drive</button>
+          <button type="button" class="btn btn-sm" id="drive-pull">⬇️ Ambil dari Drive</button>
+        </div>
+        <input type="url" id="sync-fb-url" placeholder="URL Firebase Realtime Database" value="${esc(c.fbUrl||"")}" style="width:100%;padding:8px;margin-bottom:6px;border:1.5px solid var(--ink);border-radius:3px;">
+        <div class="row" style="margin-bottom:8px;">
+          <button type="button" class="btn btn-sm btn-hanko" id="fb-push">⬆️ Kirim ke Firebase</button>
+          <button type="button" class="btn btn-sm" id="fb-pull">⬇️ Ambil dari Firebase</button>
+        </div>
+        <div class="row">
+          <button type="button" class="btn btn-sm" id="cal-ics">📅 Unduh Kalender (.ics)</button>
+          <button type="button" class="btn btn-sm" id="cal-google">📅 Tambah Hari Ini ke Google Calendar</button>
+        </div>
+        <div id="sync-status" style="font-size:11.5px;color:var(--sumi);margin-top:7px;">${navigator.onLine?"Online":"Offline, sinkron saat internet kembali"}</div>
+      </div>`;
+    quick.appendChild(div);
+    const saveCfg=()=>setCfg({driveUrl:$("sync-drive-url").value.trim(),token:$("sync-token").value.trim(),fbUrl:$("sync-fb-url").value.trim()});
+    ["sync-drive-url","sync-token","sync-fb-url"].forEach(id=>$(id)?.addEventListener("change",saveCfg));
+    $("drive-push")?.addEventListener("click",()=>{saveCfg();wrap(drivePush)();});
+    $("drive-pull")?.addEventListener("click",()=>{saveCfg();wrap(drivePull)();});
+    $("fb-push")?.addEventListener("click",()=>{saveCfg();wrap(fbPush)();});
+    $("fb-pull")?.addEventListener("click",()=>{saveCfg();wrap(fbPull)();});
+    $("cal-ics")?.addEventListener("click",()=>{
+      const escI=s=>String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+      let ics="BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Japan Winter Guide//ID\r\n";
+      DAYS.forEach(d=>{
+        const parts=d.dt.split(" "); const y=parts[1]==="Des"?2026:2027; const mo=parts[1]==="Des"?"12":"01"; const dd=String(parseInt(parts[0],10)).padStart(2,"0");
+        d.slots.forEach(s=>{
+          const m=String(s.t).match(/(\d{1,2})[.:](\d{2})\s*-\s*(\d{1,2})[.:](\d{2})/); if(!m) return;
+          const f=(h,mi)=>y+mo+dd+"T"+String(h).padStart(2,"0")+mi+"00";
+          ics+="BEGIN:VEVENT\r\nUID:"+s.id+"@japan-winter\r\nDTSTAMP:"+f(m[1],m[2])+"\r\nDTSTART;TZID=Asia/Tokyo:"+f(m[1],m[2])+"\r\nDTEND;TZID=Asia/Tokyo:"+f(m[3],m[4])+"\r\nSUMMARY:"+escI("D"+d.d+" "+s.n)+"\r\nDESCRIPTION:"+escI(s.d||"")+"\r\nEND:VEVENT\r\n";
+        });
+      });
+      ics+="END:VCALENDAR\r\n";
+      if(typeof saveTextFile==="function"){saveTextFile("japan-winter-2026.ics","text/calendar",ics);toast("File kalender diunduh, impor ke Google Calendar");}
+    });
+    $("cal-google")?.addEventListener("click",()=>{
+      const d=DAYS.find(x=>x.d===st.day)||DAYS[0];
+      const parts=d.dt.split(" "); const y=parts[1]==="Des"?2026:2027; const mo=parts[1]==="Des"?"12":"01"; const dd=String(parseInt(parts[0],10)).padStart(2,"0");
+      const url="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Japan Winter D"+d.d+" · "+d.ti)+"&dates="+y+mo+dd+"T080000/"+y+mo+dd+"T220000&ctz=Asia/Tokyo&details="+encodeURIComponent(d.slots.map(s=>s.t+" "+s.n).join("\n"));
+      window.open(url,"_blank");
+    });
+  }
+  // Auto-push Drive tiap 5 menit bila terkonfigurasi dan online
+  setInterval(()=>{const c=cfg(); if(c.driveUrl&&navigator.onLine) drivePush().catch(()=>{});},5*60*1000);
+  window.addEventListener("online",()=>status("Online kembali"));
+  window.addEventListener("offline",()=>status("Offline, data aman di HP"));
+})();
