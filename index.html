@@ -213,6 +213,16 @@
     margin: 10px 0 12px;
   }
   #day-detail { scroll-margin-top: calc(var(--hdr-h, 76px) + 58px); }
+  .quick-card { padding:10px; margin:10px 0 12px; }
+  .quick-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:7px; }
+  .quick-btn { background:var(--paper); border:1.5px solid var(--ink); border-radius:3px; padding:9px 2px 7px; cursor:pointer; text-align:center; box-shadow:2px 2px 0 rgba(28,27,24,.10); }
+  .quick-btn:active { transform:translate(1px,1px); box-shadow:1px 1px 0 rgba(28,27,24,.10); }
+  .quick-jp { display:block; font-family:var(--serif); font-size:19px; font-weight:800; line-height:1.1; color:var(--shu,#C73E2E); }
+  .quick-id { display:block; font-size:10.5px; font-weight:700; margin-top:3px; }
+  body.simple-mode .jp-masthead, body.simple-mode .enso-bar, body.simple-mode .kakejiku-shell,
+  body.simple-mode #conflict-card, body.simple-mode #photo-gift-card, body.simple-mode .q-grid,
+  body.simple-mode .install-bar { display:none !important; }
+  body.simple-mode .card { box-shadow:2px 2px 0 rgba(28,27,24,.08); }
   .day-chip {
     flex: 0 0 auto;
     background: var(--paper);
@@ -1180,6 +1190,24 @@
       </div>
     </div>
 
+    
+    <div class="card quick-card" id="quick-card">
+      <div class="card-hd" style="margin-bottom:8px;">
+        <span class="card-lbl">近道 · Akses Cepat</span>
+        <button type="button" class="btn btn-sm" data-act="toggle-simple" id="simple-btn">Mode Simpel</button>
+      </div>
+      <div class="quick-grid">
+        <button type="button" class="quick-btn" data-act="quick" data-q="today"><span class="quick-jp">今日</span><span class="quick-id">Hari Ini</span></button>
+        <button type="button" class="quick-btn" data-act="quick" data-q="schedule"><span class="quick-jp">日程</span><span class="quick-id">Jadwal</span></button>
+        <button type="button" class="quick-btn" data-act="quick" data-q="train"><span class="quick-jp">列車</span><span class="quick-id">Kereta</span></button>
+        <button type="button" class="quick-btn" data-act="quick" data-q="map"><span class="quick-jp">地図</span><span class="quick-id">Peta</span></button>
+        <button type="button" class="quick-btn" data-act="quick" data-q="food"><span class="quick-jp">食</span><span class="quick-id">Kuliner</span></button>
+        <button type="button" class="quick-btn" data-act="quick" data-q="budget"><span class="quick-jp">予算</span><span class="quick-id">Dana</span></button>
+        <button type="button" class="quick-btn" data-act="quick" data-q="prep"><span class="quick-jp">準備</span><span class="quick-id">Checklist</span></button>
+        <button type="button" class="quick-btn" data-act="quick" data-q="emg"><span class="quick-jp">緊急</span><span class="quick-id">Darurat</span></button>
+      </div>
+    </div>
+
     <section class="jp-masthead" id="jp-masthead" aria-label="冬の関東を、静かに歩く">
       <div>
         <div class="jp-mast-kicker" id="jp-mast-kicker">令和八年―九年 · 関東冬紀行</div>
@@ -1286,7 +1314,7 @@
 
 
     <div class="card">
-      <div class="card-hd"><span class="card-lbl">乗換案内 · Jadwal Kereta Presisi (Live)</span></div>
+      <div class="card-hd" id="train-card"><span class="card-lbl">乗換案内 · Jadwal Kereta Presisi (Live)</span></div>
       <div style="font-size:11.5px;color:var(--sumi);margin-bottom:9px;line-height:1.55;">
         Jadwal presisi tidak ditanam statis di HTML karena berubah saat libur Tahun Baru, gangguan, dan revisi diagram.
         Pilih rute + tanggal/jam, lalu tombol di bawah membuka pencarian <strong>sudah terisi</strong> di aplikasi resmi transit.
@@ -4088,6 +4116,36 @@ document.body.addEventListener("click", e=>{
   else if (act === "map-zoom") { const dir = parseInt(b.dataset.dir, 10); if (dir === 0) { window._mapZoom = 1; window._mapPan = {x:0,y:0}; } else { window._mapZoom = Math.min(2.4, Math.max(0.8, (window._mapZoom || 1) + dir * 0.25)); } const swL = document.getElementById("st-swipe")?.scrollLeft || 0; renderMap(); const swZ = document.getElementById("st-swipe"); if (swZ) swZ.scrollLeft = swL; }
   else if (act === "go-st") { goStationSlide(parseInt(b.dataset.i, 10)); }
   else if (act === "route-open") { openRouteApp(b.dataset.app); }
+  else if (act === "toggle-simple") {
+    const on = document.body.classList.toggle("simple-mode");
+    try { localStorage.setItem("jwfg_simple", on ? "1" : "0"); } catch(e){}
+    const sb = document.getElementById("simple-btn"); if (sb) sb.textContent = on ? "Mode Lengkap" : "Mode Simpel";
+    toast(on ? "Mode Simpel aktif: hanya yang penting" : "Mode Lengkap aktif");
+    window.scrollTo({ top:0, behavior:"smooth" });
+  }
+  else if (act === "quick") {
+    const q = b.dataset.q;
+    const goDetail = () => requestAnimationFrame(()=>{
+      const detail = document.getElementById("day-detail");
+      const hdr = document.querySelector("header");
+      const bar = document.getElementById("day-chips-top");
+      const off = (hdr ? hdr.offsetHeight : 76) + (bar ? bar.offsetHeight + 8 : 58);
+      if (detail) window.scrollTo({ top: detail.getBoundingClientRect().top + window.scrollY - off, behavior:"smooth" });
+    });
+    if (q === "today") {
+      const now = new Date(Date.now() + 9*3600*1000);
+      const start = Date.UTC(2026,11,27);
+      const idx = Math.floor((Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()) - start)/86400000);
+      st.day = Math.min(10, Math.max(1, idx+1)); save(); renderSchedule(); renderPhotoGift(); goDetail();
+    }
+    else if (q === "schedule") goDetail();
+    else if (q === "train") { switchPage("page-map"); setTimeout(()=>document.getElementById("train-card")?.scrollIntoView({behavior:"smooth",block:"start"}),120); }
+    else if (q === "map") switchPage("page-map");
+    else if (q === "food") switchPage("page-food");
+    else if (q === "budget") switchPage("page-budget");
+    else if (q === "prep") document.getElementById("prep-card")?.scrollIntoView({behavior:"smooth",block:"start"});
+    else if (q === "emg") openEmergency();
+  }
   else if (act === "route-swap") { initRoutePlanner(); const f=document.getElementById("route-from"), t=document.getElementById("route-to"); if (f && t) { const v=f.value; f.value=t.value; t.value=v; } }
   else if (act === "route-preset") { initRoutePlanner(); const pr=ROUTE_PRESETS[parseInt(b.dataset.i,10)]; if (pr) { document.getElementById("route-from").value=pr[0]; document.getElementById("route-to").value=pr[1]; document.getElementById("route-when").value=pr[2]; toast("Rute preset dimuat"); } }
   else if (act === "share-app") { shareTripApp(b.dataset.app); }
@@ -4635,6 +4693,7 @@ function renderAll(){
   renderSub();
   applyExitFilter();
   syncHeaderHeight();
+  try { if (localStorage.getItem("jwfg_simple")==="1") { document.body.classList.add("simple-mode"); const sb=document.getElementById("simple-btn"); if(sb) sb.textContent="Mode Lengkap"; } } catch(e){}
   switchPage(st.page || "page-schedule");
 }
 document.getElementById("city-sel")?.addEventListener("change", ()=>{ renderCachedWeather(); renderPrayer(); });
