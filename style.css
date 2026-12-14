@@ -1159,3 +1159,6 @@ body{background:transparent}
 #quick-card .quick-btn{flex:0 0 76px;scroll-snap-align:start;border-radius:20px!important;padding:14px 4px!important}
 #quick-card .quick-btn svg{width:26px;height:26px;display:block;margin:0 auto 5px}
 .swipe-hint{text-align:center;font-size:11px;opacity:.65;margin-top:2px;letter-spacing:.12em}
+
+#fs-btn{position:fixed;right:14px;bottom:86px;z-index:9999;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(15,23,42,.72);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+#fs-btn svg{width:22px;height:22px}

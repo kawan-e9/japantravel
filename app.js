@@ -3235,3 +3235,13 @@ renderAll();
   hint.textContent="— geser kanan kiri —";
   document.querySelector("#quick-card .quick-grid")?.after(hint);
 })();
+
+
+(function(){
+  const btn=document.createElement("button");btn.id="fs-btn";btn.type="button";btn.title="Layar penuh";
+  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  document.body.appendChild(btn);
+  function fsOn(){const el=document.documentElement;const req=el.requestFullscreen||el.webkitRequestFullscreen;if(req&&!document.fullscreenElement)req.call(el).catch(()=>{});}
+  btn.addEventListener("click",e=>{e.stopPropagation();if(document.fullscreenElement)document.exitFullscreen();else fsOn();});
+  document.addEventListener("pointerdown",function once(){fsOn();document.removeEventListener("pointerdown",once);},{once:true});
+})();
