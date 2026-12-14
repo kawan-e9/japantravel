@@ -3165,3 +3165,73 @@ renderAll();
     document.getElementById("day-detail")?.scrollIntoView({behavior:"smooth"});
   });
 })();
+
+/* ===== Langit hidup: cuaca asli + jam, ikon SVG, geser kartu ===== */
+(function(){
+  const sky=document.createElement("div"); sky.id="sky";
+  sky.innerHTML='<div class="orb" id="sky-orb"></div><canvas id="sky-cv"></canvas>';
+  document.body.prepend(sky);
+  const cv=document.getElementById("sky-cv"),ctx=cv.getContext("2d");
+  let mode="clear",parts=[];
+  function size(){cv.width=innerWidth;cv.height=innerHeight;}
+  size(); addEventListener("resize",size);
+  function seed(){parts=[];const n=mode==="snow"?130:mode==="rain"?170:mode==="cloud"?26:70;
+    for(let i=0;i<n;i++)parts.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2.4+.7,s:Math.random()*1.6+.5,o:Math.random()*.7+.25});}
+  function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for(const p of parts){
+      if(mode==="rain"){ctx.strokeStyle=`rgba(190,215,240,${p.o})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-3,p.y+16);ctx.stroke();p.y+=9*p.s;p.x-=1.2;}
+      else if(mode==="snow"){ctx.fillStyle=`rgba(255,255,255,${p.o+.2})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r+1,0,7);ctx.fill();p.y+=p.s;p.x+=Math.sin(p.y/40)*.6;}
+      else if(mode==="cloud"){ctx.fillStyle=`rgba(255,255,255,${p.o*.35})`;ctx.beginPath();ctx.ellipse(p.x,p.y,70*p.r,20*p.r,0,0,7);ctx.fill();p.x+=p.s*.25;}
+      else{const night=document.body.dataset.sky==="night";ctx.fillStyle=night?`rgba(255,246,200,${p.o})`:`rgba(255,255,255,${p.o*.5})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r*.8,0,7);ctx.fill();p.y-=p.s*.12;}
+      if(p.y>cv.height+20){p.y=-20;p.x=Math.random()*cv.width;}
+      if(p.y<-20)p.y=cv.height+10;
+      if(p.x>cv.width+90)p.x=-90;
+    }
+    requestAnimationFrame(draw);
+  }
+  function apply(code){
+    const h=new Date().getHours();
+    const phase=h>=5&&h<8?"dawn":h>=8&&h<16?"day":h>=16&&h<19?"dusk":"night";
+    document.body.dataset.sky=phase;
+    mode=[71,73,75,77,85,86].includes(code)?"snow":[51,53,55,61,63,65,80,81,82,95,96,99].includes(code)?"rain":[2,3,45,48].includes(code)?"cloud":"clear";
+    const bg={dawn:"linear-gradient(180deg,#f6c9a8,#f9e8d8 55%,#fdf6ec)",day:"linear-gradient(180deg,#a8d4f0,#dff1fb 55%,#fdf8ee)",dusk:"linear-gradient(180deg,#e8907c,#f6c39a 55%,#fdf0e2)",night:"linear-gradient(180deg,#16233d,#2b3d5c 55%,#3d4a63)"};
+    sky.style.background=mode==="rain"?"linear-gradient(180deg,#5d6f82,#93a5b5 60%,#c3ccd2)":mode==="snow"?"linear-gradient(180deg,#b9c9d9,#e6eef5 60%,#fbfcfe)":bg[phase];
+    const orb=document.getElementById("sky-orb");
+    const t=Math.min(1,Math.max(0,(h-6)/12));
+    orb.style.left=(8+t*76)+"%"; orb.style.top=(phase==="night"?9:26-Math.sin(t*Math.PI)*16)+"%";
+    orb.style.background=phase==="night"?"radial-gradient(circle at 38% 38%,#fdf6d8,#e8ddae)":"radial-gradient(circle at 40% 40%,#fff3b0,#f7b731)";
+    orb.style.boxShadow=phase==="night"?"0 0 40px 10px rgba(250,240,190,.45)":"0 0 60px 22px rgba(247,183,49,.5)";
+    orb.style.opacity=mode==="rain"||mode==="cloud"?.25:1;
+    seed();
+  }
+  apply(0); draw();
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=35.68&longitude=139.69&current=weather_code")
+    .then(r=>r.json()).then(d=>apply(d.current?.weather_code??0)).catch(()=>{});
+  setInterval(()=>apply(mode==="snow"?71:mode==="rain"?61:mode==="cloud"?3:0),600000);
+
+  /* Ikon SVG mengganti emoji/kanji besar tombol cepat */
+  const ICONS={
+    "Hari Ini":'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
+    "Jadwal":'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M4 10h16M8 3v4M16 3v4"/>',
+    "Kereta":'<rect x="5" y="3" width="14" height="14" rx="4"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/>',
+    "Peta":'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/>',
+    "Kuliner":'<path d="M4 11h16a8 8 0 0 1-16 0zM8 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>',
+    "Dana":'<circle cx="12" cy="12" r="9"/><path d="M8 7l4 5 4-5M12 12v6M9 15h6"/>',
+    "Checklist":'<rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 12l2 2 4-4"/>',
+    "Darurat":'<path d="M12 3l9 16H3zM12 10v4M12 17v.5"/>',
+    "Ekspor Hari Ini":'<path d="M12 15V4M7 8l5-5 5 5M5 15v5h14v-5"/>',
+    "Kompas Stasiun":'<circle cx="12" cy="12" r="9"/><path d="M15 9l-2 5-4 1 2-5z"/>',
+    "Frasa Besar":'<path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5"/>',
+    "Jurnal":'<path d="M6 3h13v18H6zM9 8h7M9 12h7"/>'
+  };
+  document.querySelectorAll("#quick-card .quick-btn").forEach(b=>{
+    const label=b.textContent.trim().replace(/\s+/g," ");
+    const key=Object.keys(ICONS).find(k=>label.includes(k));
+    if(!key)return;
+    b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${ICONS[key]}</svg><span>${key}</span>`;
+  });
+  const hint=document.createElement("div"); hint.className="swipe-hint";
+  hint.textContent="— geser kanan kiri —";
+  document.querySelector("#quick-card .quick-grid")?.after(hint);
+})();
