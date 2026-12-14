@@ -3243,5 +3243,5 @@ renderAll();
   document.body.appendChild(btn);
   function fsOn(){const el=document.documentElement;const req=el.requestFullscreen||el.webkitRequestFullscreen;if(req&&!document.fullscreenElement)req.call(el).catch(()=>{});}
   btn.addEventListener("click",e=>{e.stopPropagation();if(document.fullscreenElement)document.exitFullscreen();else fsOn();});
-  document.addEventListener("pointerdown",function once(){fsOn();document.removeEventListener("pointerdown",once);},{once:true});
+  
 })();
