@@ -3248,10 +3248,9 @@ renderAll();
 
 
 (function(){
-  const heads=[...document.querySelectorAll("h1,h2")];
+  const heads=[document.getElementById("jp-masthead")||document.querySelector("h1")].filter(Boolean);
   if(!heads.length)return;
   let card=heads[0];
-  for(let i=0;i<6&&card.parentElement;i++){card=card.parentElement;if(card.getBoundingClientRect().height>220)break;}
   if(getComputedStyle(card).position==="static")card.style.position="relative";
   const box=document.createElement("div");box.id="hero-weather";
   box.innerHTML='<canvas id="hero-cv"></canvas>';
