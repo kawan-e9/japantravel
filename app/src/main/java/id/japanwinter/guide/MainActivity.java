@@ -59,7 +59,7 @@ public class MainActivity extends Activity {
                 settings.setAllowFileAccess(true);
         settings.setAllowFileAccessFromFileURLs(false);
         settings.setAllowUniversalAccessFromFileURLs(false);
-        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) settings.setSafeBrowsingEnabled(true);
         webView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
         settings.setAllowContentAccess(true);
@@ -71,7 +71,7 @@ public class MainActivity extends Activity {
         settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setJavaScriptCanOpenWindowsAutomatically(true);
         settings.setSupportMultipleWindows(true);
-        settings.setUserAgentString(settings.getUserAgentString() + " JapanTravelApp/3.1");
+        settings.setUserAgentString(settings.getUserAgentString() + " JapanTravelApp/3.3");
 
         webView.addJavascriptInterface(new Bridge(), "AndroidBridge");
 
@@ -148,6 +148,13 @@ public class MainActivity extends Activity {
         if ("file".equals(scheme) || "data".equals(scheme) || "blob".equals(scheme)
                 || "about".equals(scheme)) {
             return false; // app itself
+        }
+        // Simulator Tokyo Subway yang disematkan (iframe) di tab Peta:
+        // biarkan dimuat di dalam WebView supaya bisa dimainkan tanpa keluar aplikasi.
+        String host = uri.getHost() == null ? "" : uri.getHost().toLowerCase();
+        if ("https".equals(scheme)
+                && host.equals("tokyo-subway-sim-13r.virtualreality602693.chatgpt.site")) {
+            return false;
         }
         openExternal(uri.toString());
         return true;

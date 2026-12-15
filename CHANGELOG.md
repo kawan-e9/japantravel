@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.3 — 15 Desember 2026
+- Simulator Tokyo Subway (unofficial fan project) disematkan langsung (iframe) di kartu JR vs Tokyo Metro vs Toei Subway tab Peta, dengan tombol fallback layar penuh
+- APK Japan Travel v3.3: iframe simulator dimuat di dalam WebView
+
 ## 3.2 — 15 Desember 2026
 - Tautan simulator Tokyo Subway (unofficial fan project) di kartu JR vs Tokyo Metro vs Toei Subway tab Peta
 - APK Japan Travel v3.2 berisi index terbaru
