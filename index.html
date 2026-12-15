@@ -48,7 +48,7 @@
   <section id="page-schedule" class="page active">
     <div class="install-bar" id="install-bar">
       <div style="flex:1;min-width:180px;">
-        <strong style="color:var(--ink);">Mode Aplikasi (Layar Penuh)</strong>
+        <strong style="font-weight:900;">Mode Aplikasi (Layar Penuh)</strong>
         <div style="color:var(--sumi);" id="install-hint">Buka lewat tautan GitHub Pages (https://...) lalu pasang ke layar utama agar tampil penuh tanpa bar browser.</div>
       </div>
       <div class="row">
@@ -180,6 +180,45 @@
     </div>
 
 
+    <div class="card" id="tokyo-transport-card">
+      <div class="card-hd"><span class="card-lbl">東京の鉄道 · JR vs Tokyo Metro vs Toei Subway</span></div>
+      <div style="font-size:11.5px;color:var(--sumi);margin-bottom:9px;line-height:1.55;">
+        Di Tokyo ada <strong>tiga operator besar</strong> yang jalurnya saling bersilangan tapi tiket dan gerbangnya beda.
+        Kuncinya bukan hafal semua jalur — cukup tahu kereta yang kamu naiki milik siapa.
+      </div>
+      <div style="display:grid;gap:8px;font-size:12px;line-height:1.55;color:var(--sumi);">
+        <div style="border-left:4px solid #80C241;padding:7px 10px;background:rgba(128,194,65,.08);border-radius:0 10px 10px 0;">
+          <strong style="font-weight:900;">JR East</strong> — kereta permukaan &amp; antarkota. Jalur ikoniknya
+          <strong>Yamanote</strong> (lingkar hijau), juga Chuo, Keihin-Tohoku, dan <strong>shinkansen</strong>.
+          Ini tulang punggung perjalananmu: Hamamatsucho di Yamanote, dan Tokyo→Odawara 3 Jan naik shinkansen JR.
+        </div>
+        <div style="border-left:4px solid #00A7DB;padding:7px 10px;background:rgba(0,167,219,.08);border-radius:0 10px 10px 0;">
+          <strong style="font-weight:900;">Tokyo Metro</strong> — subway bawah tanah, 9 jalur.
+          Yang paling terkenal <strong>Ginza</strong> (oranye, jalur tertua) dan Marunouchi (merah);
+          Asakusa–Ginza–Shibuya satu garis lurus di Ginza Line, enak buat rute 30 Des &amp; 1 Jan.
+        </div>
+        <div style="border-left:4px solid #E85298;padding:7px 10px;background:rgba(232,82,152,.08);border-radius:0 10px 10px 0;">
+          <strong style="font-weight:900;">Toei Subway</strong> — subway milik pemerintah kota Tokyo, 4 jalur:
+          <strong>Asakusa</strong>, Mita, Shinjuku, dan <strong>Oedo</strong> (lingkar besar bawah tanah).
+          Asakusa Line nyambung langsung ke Keisei arah Narita dan ke Haneda, jadi sering kepakai dari bandara.
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--sumi);margin-top:10px;line-height:1.6;">
+        <strong style="font-weight:900;">Yang wajib diingat:</strong>
+        <ul style="margin:4px 0 0 16px;padding:0;">
+          <li><strong>Suica / PASMO berlaku di ketiganya</strong> — satu kartu tap untuk JR, Metro, dan Toei. Welcome Suica-mu sudah cukup, tidak perlu beli tiket kertas tiap pindah operator.</li>
+          <li><strong>Tokyo Subway Ticket 24/48/72 jam hanya untuk Metro + Toei, TIDAK termasuk JR.</strong> Yamanote dan shinkansen tidak bisa pakai tiket ini. Buat itinerary-mu yang banyak JR, tiket ini biasanya tidak balik modal — Suica saja lebih fleksibel.</li>
+          <li><strong>Tarif beda operator</strong> — pindah JR→Metro dihitung dua tarif terpisah, bukan satu tarif tembus. Rute yang kelihatan pendek bisa lebih mahal kalau ganti operator.</li>
+          <li><strong>Nama stasiun sama, gerbang beda</strong> — Asakusa, Shinjuku, Tokyo, Ueno punya area JR, Metro, dan Toei yang terpisah, kadang jalan kaki 5–10 menit di bawah tanah. Ikuti warna dan logo operator di papan petunjuk, bukan cuma nama stasiunnya.</li>
+        </ul>
+      </div>
+      <div style="font-size:11.5px;color:var(--sumi);margin-top:9px;line-height:1.55;">
+        Kaitannya dengan rencanamu: <strong>Hamamatsucho</strong> = JR Yamanote + Toei Oedo (Daimon), jadi dari basecamp 1–4 Jan dua-duanya dekat.
+        <strong>Asakusa</strong> dilayani Metro Ginza + Toei Asakusa. <strong>Gotoku-ji</strong> bukan ketiganya — itu Tokyu Setagaya Line dari Sangenjaya, tetap bisa tap Suica.
+        <strong>Odawara</strong> 3 Jan murni JR shinkansen, di luar jangkauan tiket subway.
+      </div>
+    </div>
+
     <div class="card">
       <div class="card-hd" id="train-card"><span class="card-lbl">乗換案内 · Jadwal Kereta Presisi (Live)</span></div>
       <div style="font-size:11.5px;color:var(--sumi);margin-bottom:9px;line-height:1.55;">
@@ -283,12 +322,12 @@
     <div class="card">
       <div class="card-hd"><span class="card-lbl">ロッカー・トイレ · Loker Koin &amp; Toilet Stasiun</span></div>
       <div style="font-size:12.5px;line-height:1.65;color:var(--sumi);">
-        <strong style="color:var(--ink);">Tokyo:</strong> loker besar di Marunouchi/Gransta &amp; Yaesu; toilet dekat gerbang Marunouchi.<br>
-        <strong style="color:var(--ink);">Hamamatsucho:</strong> loker di dalam gerbang JR; titip ransel utama di 9h saat Sambutan Kaisar.<br>
-        <strong style="color:var(--ink);">Ueno:</strong> loker ecute &amp; gerbang Park; toilet di concourse utama.<br>
-        <strong style="color:var(--ink);">Kamakura:</strong> loker JR Kamakura sisi timur; toilet stasiun &amp; dekat Hachimangu.<br>
-        <strong style="color:var(--ink);">Narita T2/3:</strong> loker &amp; shower di terminal; shuttle ART HOTEL halte 26 (T2).<br>
-        <strong style="color:var(--ink);">Ishige/Toride:</strong> loker terbatas, jangan andalkan untuk koper besar.<br>
+        <strong style="font-weight:900;">Tokyo:</strong> loker besar di Marunouchi/Gransta &amp; Yaesu; toilet dekat gerbang Marunouchi.<br>
+        <strong style="font-weight:900;">Hamamatsucho:</strong> loker di dalam gerbang JR; titip ransel utama di 9h saat Sambutan Kaisar.<br>
+        <strong style="font-weight:900;">Ueno:</strong> loker ecute &amp; gerbang Park; toilet di concourse utama.<br>
+        <strong style="font-weight:900;">Kamakura:</strong> loker JR Kamakura sisi timur; toilet stasiun &amp; dekat Hachimangu.<br>
+        <strong style="font-weight:900;">Narita T2/3:</strong> loker &amp; shower di terminal; shuttle ART HOTEL halte 26 (T2).<br>
+        <strong style="font-weight:900;">Ishige/Toride:</strong> loker terbatas, jangan andalkan untuk koper besar.<br>
         Tarif loker umumnya ¥400–¥700/hari menurut ukuran; siapkan koin ¥100 dan Suica.
       </div>
     </div>
