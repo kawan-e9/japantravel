@@ -148,6 +148,110 @@
   </section>
 
   <section id="page-map" class="page">
+    <div class="card" id="itinerary-map-card">
+      <div class="card-hd"><span class="card-lbl">🗺️ Peta Itinerary Interaktif · Ke Mana Saja Perjalananmu</span></div>
+      <div style="font-size:11.5px;color:var(--sumi);margin-bottom:8px;line-height:1.55;">Geser untuk menggeser peta, cubit/scroll atau tombol +/− untuk zoom, ketuk titik berwarna untuk detail hari &amp; rutenya. Peta skematik gaya peta jalur kereta, jalan offline.</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;" id="imap-days"></div>
+      <div style="position:relative;border-radius:14px;overflow:hidden;background:#0b1220;">
+        <svg id="imap-svg" viewBox="0 0 800 560" style="width:100%;height:auto;display:block;touch-action:none;cursor:grab;" role="img" aria-label="Peta interaktif itinerary Jepang">
+          <g id="imap-world"></g>
+        </svg>
+        <div style="position:absolute;right:10px;top:10px;display:grid;gap:6px;">
+          <button type="button" class="btn btn-sm" id="imap-zoom-in" aria-label="Perbesar peta">＋</button>
+          <button type="button" class="btn btn-sm" id="imap-zoom-out" aria-label="Perkecil peta">−</button>
+          <button type="button" class="btn btn-sm" id="imap-reset" aria-label="Atur ulang peta">⌂</button>
+        </div>
+      </div>
+      <div id="imap-detail" style="font-size:12px;color:var(--sumi);margin-top:9px;line-height:1.6;"></div>
+      <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-sm btn-matcha" data-act="tab" data-p="page-schedule">Lihat itinerary per hari →</button>
+        <a class="btn btn-sm" href="https://tokyo-subway-sim-13r.virtualreality602693.chatgpt.site/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;">Simulator Tokyo Subway (unofficial) ↗</a>
+      </div>
+    </div>
+    <script>
+    (function(){
+      var PTS=[
+        {id:'narita',n:'Narita (NRT)',lat:35.772,lon:140.392,c:'#e85298',d:'27 Des & 4–5 Jan',t:'Mendarat ZE603 27 Des 17.45, malam terakhir ART HOTEL Narita 4 Jan, pulang YP732 5 Jan 12.30. Asakusa Line/Keisei nyambung ke Tokyo.'},
+        {id:'ishige',n:'Ishige, Jōsō',lat:36.083,lon:139.984,c:'#80c241',d:'27–31 Des',t:'Basecamp rumah kawan 4 malam. Kinu/Toyoda Castle, masak, Kinunoyu. Kereta Kantetsu dari Toride.'},
+        {id:'oarai',n:'Oarai',lat:36.313,lon:140.575,c:'#00a7db',d:'29 Des',t:'Trip pantai Ibaraki: Oarai Isosaki Jinja & pasar ikan. Pulang lagi ke Ishige malamnya.'},
+        {id:'asakusa',n:'Asakusa',lat:35.711,lon:139.796,c:'#f39700',d:'30 Des & 1 Jan',t:'Senso-ji, Nakamise, Toyosu/Tsukiji. Metro Ginza + Toei Asakusa — gerbangnya beda, ikuti warna operator.'},
+        {id:'ginza',n:'Ginza / Shinbashi',lat:35.671,lon:139.765,c:'#f39700',d:'1–2 Jan',t:'Buffet solo Shinbashi-ya 1 Jan, cadangan Shabu-Yo Ginza 2 Jan. Ginza Line lurus ke Asakusa.'},
+        {id:'hamamatsucho',n:'Hamamatsucho',lat:35.655,lon:139.757,c:'#80c241',d:'1–4 Jan',t:'Basecamp Tokyo 9h nine hours. JR Yamanote + Toei Oedo (Daimon). Zojoji & Shiba Park jalan kaki.'},
+        {id:'sengakuji',n:'Sengakuji',lat:35.638,lon:139.737,c:'#9b7ebd',d:'1 Jan',t:'Rute tenang Tahun Baru: makam 47 Ronin, lanjut Zojoji sebelum ramai.'},
+        {id:'gotokuji',n:'Gotoku-ji',lat:35.653,lon:139.647,c:'#e60012',d:'1 Jan',t:'Kuil kucing maneki. Tokyu Setagaya Line dari Sangenjaya — bukan JR/Metro/Toei, tetap tap Suica.'},
+        {id:'tokyo',n:'Tokyo / Istana Kekaisaran',lat:35.685,lon:139.752,c:'#b6362b',d:'2–3 Jan',t:'Ippan Sanga 2 Jan gerbang Seimon 09.30–14.10. 3 Jan shinkansen Tokyo→Odawara dari sini.'},
+        {id:'odawara',n:'Odawara',lat:35.256,lon:139.155,c:'#0072bc',d:'3 Jan',t:'Shinkansen Kodama/Hikari ±35 menit (Nozomi tidak berhenti). Lanjut bus/Tozan ke Hakone.'},
+        {id:'hakone',n:'Hakone (Tenzan)',lat:35.232,lon:139.103,c:'#009944',d:'3 Jan',t:'Onsen tenang Tenzan Tojigo ¥1.450 tunai, tato dilarang. Pulang ke Tokyo ±16.30.'}
+      ];
+      var ROUTE=['narita','ishige','oarai','ishige','asakusa','hamamatsucho','sengakuji','gotokuji','tokyo','odawara','hakone','tokyo','narita'];
+      function X(lon){return (lon-138.85)*430;} function Y(lat){return (36.55-lat)*430;}
+      var byId={}; PTS.forEach(function(p){byId[p.id]=p;});
+      var world=document.getElementById('imap-world'); if(!world) return;
+      var s='';
+      // latar skematik: laut + daratan
+      s+='<rect x="-600" y="-400" width="2000" height="1400" fill="#0e2a3a"/>';
+      s+='<path d="M120,560 L180,300 L300,180 L430,90 L620,40 L800,120 L800,560 Z" fill="#16283c"/>';
+      s+='<text x="640" y="500" fill="#3d6b8a" font-size="17" font-style="italic">Samudra Pasifik</text>';
+      s+='<text x="330" y="70" fill="#5b7d99" font-size="15">IBARAKI</text><text x="470" y="300" fill="#5b7d99" font-size="15">TOKYO</text><text x="150" y="470" fill="#5b7d99" font-size="15">HAKONE</text>';
+      // Yamanote loop skematik
+      var cx=X(139.755),cy=Y(35.675);
+      s+='<ellipse cx="'+cx+'" cy="'+cy+'" rx="46" ry="58" fill="none" stroke="#80c241" stroke-width="5" opacity="0.85"/>';
+      s+='<text x="'+(cx+52)+'" y="'+(cy-40)+'" fill="#80c241" font-size="13" font-weight="700">Yamanote</text>';
+      // Ginza line Asakusa-Ginza-Shinbashi
+      s+='<polyline points="'+X(139.796)+','+Y(35.711)+' '+X(139.765)+','+Y(35.671)+' '+X(139.758)+','+Y(35.666)+'" fill="none" stroke="#f39700" stroke-width="5" stroke-linecap="round"/>';
+      // rute itinerary
+      var rp=ROUTE.map(function(id){var p=byId[id];return X(p.lon)+','+Y(p.lat);}).join(' ');
+      s+='<polyline points="'+rp+'" fill="none" stroke="#ffd23f" stroke-width="3.5" stroke-dasharray="9 7" stroke-linecap="round" opacity="0.95"/>';
+      PTS.forEach(function(p){
+        s+='<g class="imap-pt" data-id="'+p.id+'" style="cursor:pointer;">'
+          +'<circle cx="'+X(p.lon)+'" cy="'+Y(p.lat)+'" r="17" fill="transparent"/>'
+          +'<circle cx="'+X(p.lon)+'" cy="'+Y(p.lat)+'" r="9" fill="'+p.c+'" stroke="#fff" stroke-width="3"/>'
+          +'<text x="'+(X(p.lon)+13)+'" y="'+(Y(p.lat)+5)+'" fill="#fff" font-size="14.5" font-weight="700" style="paint-order:stroke;stroke:#0b1220;stroke-width:3.5;">'+p.n+'</text></g>';
+      });
+      world.innerHTML=s;
+      var detail=document.getElementById('imap-detail');
+      function show(p){
+        detail.innerHTML='<strong style="font-weight:900;">'+p.n+'</strong> · '+p.d+'<br>'+p.t;
+        world.querySelectorAll('.imap-pt circle:nth-child(2)').forEach(function(c){c.setAttribute('r','9');});
+        var g=world.querySelector('[data-id="'+p.id+'"] circle:nth-child(2)');
+        if(g) g.setAttribute('r','13');
+      }
+      world.querySelectorAll('.imap-pt').forEach(function(g){
+        g.addEventListener('click',function(){show(byId[g.getAttribute('data-id')]);});
+      });
+      var days=document.getElementById('imap-days');
+      PTS.forEach(function(p){
+        var b=document.createElement('button'); b.type='button'; b.className='btn btn-sm';
+        b.textContent=p.n.split(' (')[0]; b.addEventListener('click',function(){show(p);center(p);});
+        days.appendChild(b);
+      });
+      // pan & zoom
+      var svg=document.getElementById('imap-svg'),scale=1,tx=0,ty=0,drag=null,pinch=null;
+      function apply(){world.setAttribute('transform','translate('+tx+','+ty+') scale('+scale+')');}
+      function center(p){scale=Math.max(scale,1.7);tx=400-X(p.lon)*scale;ty=280-Y(p.lat)*scale;apply();}
+      function zoom(f,cx,cy){var ns=Math.min(4,Math.max(0.7,scale*f));tx=cx-(cx-tx)*(ns/scale);ty=cy-(cy-ty)*(ns/scale);scale=ns;apply();}
+      document.getElementById('imap-zoom-in').addEventListener('click',function(){zoom(1.35,400,280);});
+      document.getElementById('imap-zoom-out').addEventListener('click',function(){zoom(0.74,400,280);});
+      document.getElementById('imap-reset').addEventListener('click',function(){scale=1;tx=0;ty=0;apply();});
+      function pos(e){var r=svg.getBoundingClientRect();return{x:(e.clientX-r.left)/r.width*800,y:(e.clientY-r.top)/r.height*560};}
+      svg.addEventListener('pointerdown',function(e){svg.setPointerCapture(e.pointerId);
+        if(pinch&&pinch.id!==e.pointerId){pinch={a:pinch.a,b:pos(e),id2:e.pointerId,d:0};return;}
+        drag={id:e.pointerId,p:pos(e),tx:tx,ty:ty};pinch={a:pos(e),id:e.pointerId};});
+      svg.addEventListener('pointermove',function(e){
+        if(pinch&&pinch.b){var a=pinch.a,b=(e.pointerId===pinch.id2)?pos(e):pinch.b;
+          if(e.pointerId!==pinch.id2)a=pos(e);
+          var d=Math.hypot(a.x-b.x,a.y-b.y);
+          if(pinch.d)zoom(d/pinch.d,(a.x+b.x)/2,(a.y+b.y)/2);
+          pinch.d=d;return;}
+        if(!drag||e.pointerId!==drag.id)return;var p=pos(e);
+        tx=drag.tx+(p.x-drag.p.x);ty=drag.ty+(p.y-drag.p.y);apply();});
+      function end(e){if(drag&&e.pointerId===drag.id)drag=null;pinch=null;}
+      svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+      svg.addEventListener('wheel',function(e){e.preventDefault();var p=pos(e);zoom(e.deltaY<0?1.15:0.87,p.x,p.y);},{passive:false});
+      show(byId.hamamatsucho);
+    })();
+    </script>
+
     <div class="card">
       <div class="card-hd">
         <span class="card-lbl">路線図 · Peta Jalur Kereta Interaktif</span>

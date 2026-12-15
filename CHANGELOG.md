@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.4 — 15 Desember 2026
+- Peta Itinerary Interaktif di tab Peta: titik Ishige, Oarai, Asakusa, Ginza/Shinbashi, Hamamatsucho, Sengakuji, Gotoku-ji, Tokyo/Istana, Odawara, Hakone, Narita — bisa digeser, zoom, ketuk untuk detail hari/rute, terhubung tab Jadwal
+- APK Japan Travel v3.4 berisi peta interaktif (jalan offline)
+
 ## 3.3 — 15 Desember 2026
 - Simulator Tokyo Subway (unofficial fan project) disematkan langsung (iframe) di kartu JR vs Tokyo Metro vs Toei Subway tab Peta, dengan tombol fallback layar penuh
 - APK Japan Travel v3.3: iframe simulator dimuat di dalam WebView

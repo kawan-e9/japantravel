@@ -71,7 +71,7 @@ public class MainActivity extends Activity {
         settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setJavaScriptCanOpenWindowsAutomatically(true);
         settings.setSupportMultipleWindows(true);
-        settings.setUserAgentString(settings.getUserAgentString() + " JapanTravelApp/3.3");
+        settings.setUserAgentString(settings.getUserAgentString() + " JapanTravelApp/3.4");
 
         webView.addJavascriptInterface(new Bridge(), "AndroidBridge");
 
