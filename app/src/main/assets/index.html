@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>冬旅案内 · JAPAN WINTER GUIDE (27 Des 2026 - 5 Jan 2027)</title>
+<link rel="stylesheet" href="./style.css?v=20261214-palace">
+
+<meta name="theme-color" content="#F3EFE6" id="meta-theme-color">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="冬旅案内 · JP Winter">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23F3EFE6'/%3E%3Ccircle cx='32' cy='30' r='20' fill='%23B6362B'/%3E%3Cpolygon points='12,48 26,28 38,28 52,48' fill='%231C1B18'/%3E%3Cpolygon points='26,28 38,28 41,33 35,31 32,34 29,31 23,33' fill='%23FAF7F0'/%3E%3Crect x='15' y='17' width='34' height='4' fill='%23FAF7F0'/%3E%3Crect x='18' y='23' width='28' height='3' fill='%23FAF7F0'/%3E%3Crect x='22' y='20' width='3.5' height='28' fill='%23FAF7F0'/%3E%3Crect x='38.5' y='20' width='3.5' height='28' fill='%23FAF7F0'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" id="apple-icon-link" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23F3EFE6'/%3E%3Ccircle cx='32' cy='30' r='20' fill='%23B6362B'/%3E%3Cpolygon points='12,48 26,28 38,28 52,48' fill='%231C1B18'/%3E%3C/svg%3E">
+
+</head>
+<body>
+
+<div class="toast" id="toast">Tersimpan</div>
+
+<div class="ext-strip" id="ext-strip">
+  <div class="ext-box">
+    <div style="min-width:0;flex:1;">
+      <div style="font-size:11.5px;font-weight:800;color:var(--matcha);" id="ext-title">Tautan Eksternal</div>
+      <div style="font-size:10.5px;color:var(--sumi);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="ext-url"></div>
+    </div>
+    <div class="row">
+      <a class="btn btn-sm btn-matcha" id="ext-link" href="#" target="_blank" rel="noopener noreferrer">Buka →</a>
+      <button type="button" class="btn btn-sm" data-act="copy-ext">Salin</button>
+      <button type="button" class="btn btn-sm" data-act="close-ext">✕</button>
+    </div>
+  </div>
+</div>
+
+<header>
+  <div class="hd-in">
+    <div>
+      <div class="jp-eyebrow"><span class="hanko-seal">冬旅</span> 関東・東京・箱根 · 27 DES 2026 - 5 JAN 2027</div>
+      <div class="hd-title" style="display:flex;align-items:center;gap:6px;"><svg viewBox="0 0 32 32" width="20" height="20" style="flex-shrink:0;" aria-hidden="true"><circle cx="16" cy="15" r="13" fill="#B6362B"/><polygon points="5,26 13,14 19,14 27,26" fill="#1C1B18"/><polygon points="13,14 19,14 21,17 16,16 11,17" fill="#FAF7F0"/><rect x="7" y="8" width="18" height="2.4" fill="#FAF7F0"/><rect x="9" y="11.5" width="14" height="1.8" fill="#FAF7F0"/><rect x="11" y="10" width="2" height="16" fill="#FAF7F0"/><rect x="19" y="10" width="2" height="16" fill="#FAF7F0"/></svg><span>JAPAN WINTER FIELD GUIDE</span></div>
+      <div class="hd-sub">One-Bag · 10 Hari · Jam Lokal JST (UTC+9)</div>
+    </div>
+    <button type="button" class="btn btn-sm btn-hanko" data-act="sos" data-k="pork">JP / SOS</button>
+  </div>
+</header>
+
+<main>
+  <section id="page-schedule" class="page active">
+    <div class="install-bar" id="install-bar">
+      <div style="flex:1;min-width:180px;">
+        <strong style="font-weight:900;">Mode Aplikasi (Layar Penuh)</strong>
+        <div style="color:var(--sumi);" id="install-hint">Buka lewat tautan GitHub Pages (https://...) lalu pasang ke layar utama agar tampil penuh tanpa bar browser.</div>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-sm" data-act="toggle-fullscreen">Fullscreen</button>
+        <button type="button" class="btn btn-sm btn-hanko" id="btn-install-app" data-act="install-pwa">Instal App</button>
+      </div>
+    </div>
+
+    
+    <div class="card quick-card" id="quick-card">
+      <div class="card-hd" style="margin-bottom:8px;">
+        <span class="card-lbl">近道 · Akses Cepat</span>
+        <button type="button" class="btn btn-sm" data-act="toggle-simple" id="simple-btn">Mode Simpel</button>
+      </div>
+      <div class="quick-grid">
+        <button type="button" class="quick-btn" data-act="quick" data-q="today"><span class="quick-jp">今日</span><span class="quick-id">Hari Ini</span></button>
+        <button type="button" class="quick-btn" data-act="quick" data-q="schedule"><span class="quick-jp">日程</span><span class="quick-id">Jadwal</span></button>
+        <button type="button" class="quick-btn" data-act="quick" data-q="train"><span class="quick-jp">列車</span><span class="quick-id">Kereta</span></button>
+        <button type="button" class="quick-btn" data-act="quick" data-q="map"><span class="quick-jp">地図</span><span class="quick-id">Peta</span></button>
+        <button type="button" class="quick-btn" data-act="quick" data-q="food"><span class="quick-jp">食</span><span class="quick-id">Kuliner</span></button>
+        <button type="button" class="quick-btn" data-act="quick" data-q="budget"><span class="quick-jp">予算</span><span class="quick-id">Dana</span></button>
+        <button type="button" class="quick-btn" data-act="quick" data-q="prep"><span class="quick-jp">準備</span><span class="quick-id">Checklist</span></button>
+        <button type="button" class="quick-btn" data-act="quick" data-q="emg"><span class="quick-jp">緊急</span><span class="quick-id">Darurat</span></button>
+      </div>
+    </div>
+
+    <section class="jp-masthead" id="jp-masthead" aria-label="冬の関東を、静かに歩く">
+      <div>
+        <div class="jp-mast-kicker" id="jp-mast-kicker">令和八年―九年 · 関東冬紀行</div>
+        <h1 class="jp-headline" id="jp-headline"><ruby>冬<rt>ふゆ</rt></ruby>の<ruby>関東<rt>かんとう</rt></ruby>を、<br><ruby>静<rt>しず</rt></ruby>かに<ruby>歩<rt>ある</rt></ruby>く。</h1>
+        <p class="jp-mast-sub"><span id="jp-mast-sub-jp" style="display:inline;margin:0;font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--matcha);">常総・東京・箱根 — 十日間の旅程</span>
+          <span id="jp-mast-sub-id">Berjalan tenang menyusuri Kanto di musim dingin. Jōsō, Tokyo, Hakone — sepuluh hari, satu ransel, tanpa terburu-buru.</span>
+        </p>
+        <div class="jp-mast-meta" id="jp-mast-meta"><span>十二月二十七日</span><i></i><span>一月五日</span><i></i><span>十日間</span></div>
+      </div>
+      <div class="jp-mast-side" aria-hidden="true">
+        <span class="jp-vertical" id="jp-vertical">冬旅案内</span>
+        <span class="jp-hanko-big">冬<br>旅</span>
+      </div>
+    </section>
+    <div class="enso-bar">
+      <span class="enso-mark"><span class="zen-ico"><svg viewBox="0 0 24 24" style="stroke:var(--hanko);fill:none;stroke-width:2;"><path d="M18.5 6.5A8.5 8.5 0 1 0 20.4 13"/></svg></span> 禅旅 · ZEN FIELD NOTE</span>
+      <span>静謐 · 簡素 · 計画</span>
+    </div>
+    <div class="live-clock-strip">
+      <div>
+        <span class="tag tag-ok">JST / KST (UTC+9)</span>
+        <strong style="margin-left:5px;">Waktu Lokal:</strong>
+        <span class="clock-num" id="jst-clock">--:--:--</span>
+      </div>
+      <div style="font-size:11.5px;color:var(--sumi);" id="next-trip-milestone">
+        Berangkat 27 Des 2026 · ZE603 (15:20)
+      </div>
+    </div>
+
+    <div class="days-swipe days-sticky" id="day-chips-top" aria-label="Pilih hari jadwal"></div>
+
+    <div class="kakejiku-shell">
+      <div class="swipe-track" id="hero-track"></div>
+      <div class="ctrl-row">
+        <div class="nav-arrows">
+          <button type="button" class="round-btn" id="auto-btn" data-act="toggle-auto" title="Putar/Jeda">▶</button>
+          <button type="button" class="round-btn" data-act="slide-hero" data-dir="-1" title="Geser Kiri">&lt;</button>
+          <button type="button" class="round-btn" data-act="slide-hero" data-dir="1" title="Geser Kanan">&gt;</button>
+        </div>
+        <div class="dots-wrap" id="hero-dots"></div>
+      </div>
+    </div>
+
+    <div class="card" id="harih-card" style="border-top-color:var(--shu);"></div>
+
+    <div class="card" id="conflict-card"></div>
+    <div class="card" id="prep-card"></div>
+    <div class="card" id="photo-gift-card"></div>
+
+    <div class="q-grid">
+      <button type="button" class="q-btn" data-act="sos" data-k="pork">
+        <span class="q-ico"><span class="zen-ico"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 19h8M7 7l5-3 5 3"/></svg></span></span>
+        <div><div class="q-t">Kartu Tanpa Babi</div><div class="q-s">Kaldu, lard &amp; menu</div></div>
+      </button>
+      <button type="button" class="q-btn" data-act="sub" data-s="exits">
+        <span class="q-ico"><span class="zen-ico"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span></span>
+        <div><div class="q-t">10 Exit &amp; Asakusa</div><div class="q-s">Stasiun, HP 2nd &amp; Narita</div></div>
+      </button>
+      <button type="button" class="q-btn" data-act="tab" data-p="page-map">
+        <span class="q-ico"><span class="zen-ico"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 12h12M9 17l-2 4M15 17l2 4"/></svg></span></span>
+        <div><div class="q-t">Peta &amp; Alamat</div><div class="q-s">Geser &amp; ketuk titik</div></div>
+      </button>
+      <button type="button" class="q-btn" data-act="tab" data-p="page-budget">
+        <span class="q-ico"><span class="zen-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 8l3.5 4.5L15.5 8M12 12.5V17M8.5 13h7M8.5 15h7"/></svg></span></span>
+        <div><div class="q-t">Anggaran &amp; Suica</div><div class="q-s" id="q-suica-sub">Saldo ¥3,000</div></div>
+      </button>
+    </div>
+
+    <div class="days-swipe" id="day-chips"></div>
+    <div id="day-detail"></div>
+  </section>
+
+  <section id="page-map" class="page">
+    <div class="card">
+      <div class="card-hd">
+        <span class="card-lbl">路線図 · Peta Jalur Kereta Interaktif</span>
+        <div class="row">
+          <button type="button" class="btn btn-sm btn-matcha" id="c-ibaraki" data-act="corr" data-c="ibaraki">Jōsō &amp; Oarai</button>
+          <button type="button" class="btn btn-sm" id="c-tokyo" data-act="corr" data-c="tokyo">Tokyo</button>
+          <button type="button" class="btn btn-sm" id="c-kamakura" data-act="corr" data-c="kamakura">Kamakura</button>
+        </div>
+      </div>
+
+      <div class="map-box" id="map-wrap"></div>
+      <div class="st-swipe" id="st-swipe"></div>
+
+      <div class="ctrl-row">
+        <div class="nav-arrows">
+          <button type="button" class="round-btn" data-act="slide-st" data-dir="-1">&lt;</button>
+          <button type="button" class="round-btn" data-act="slide-st" data-dir="1">&gt;</button>
+        </div>
+        <div class="dots-wrap" id="st-dots"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span class="card-lbl">Estimasi Tarif &amp; Potong Saldo Suica</span></div>
+      <div class="row" style="margin-bottom:8px;">
+        <select id="rt-sel" style="flex:1;"></select>
+        <button type="button" class="btn btn-sm btn-matcha" data-act="deduct-rt">Potong Suica</button>
+      </div>
+      <div id="rt-info" style="font-size:12px;color:var(--sumi);"></div>
+    </div>
+
+
+    <div class="card" id="tokyo-transport-card">
+      <div class="card-hd"><span class="card-lbl">東京の鉄道 · JR vs Tokyo Metro vs Toei Subway</span></div>
+      <div style="font-size:11.5px;color:var(--sumi);margin-bottom:9px;line-height:1.55;">
+        Di Tokyo ada <strong>tiga operator besar</strong> yang jalurnya saling bersilangan tapi tiket dan gerbangnya beda.
+        Kuncinya bukan hafal semua jalur — cukup tahu kereta yang kamu naiki milik siapa.
+      </div>
+      <div style="display:grid;gap:8px;font-size:12px;line-height:1.55;color:var(--sumi);">
+        <div style="border-left:4px solid #80C241;padding:7px 10px;background:rgba(128,194,65,.08);border-radius:0 10px 10px 0;">
+          <strong style="font-weight:900;">JR East</strong> — kereta permukaan &amp; antarkota. Jalur ikoniknya
+          <strong>Yamanote</strong> (lingkar hijau), juga Chuo, Keihin-Tohoku, dan <strong>shinkansen</strong>.
+          Ini tulang punggung perjalananmu: Hamamatsucho di Yamanote, dan Tokyo→Odawara 3 Jan naik shinkansen JR.
+        </div>
+        <div style="border-left:4px solid #00A7DB;padding:7px 10px;background:rgba(0,167,219,.08);border-radius:0 10px 10px 0;">
+          <strong style="font-weight:900;">Tokyo Metro</strong> — subway bawah tanah, 9 jalur.
+          Yang paling terkenal <strong>Ginza</strong> (oranye, jalur tertua) dan Marunouchi (merah);
+          Asakusa–Ginza–Shibuya satu garis lurus di Ginza Line, enak buat rute 30 Des &amp; 1 Jan.
+        </div>
+        <div style="border-left:4px solid #E85298;padding:7px 10px;background:rgba(232,82,152,.08);border-radius:0 10px 10px 0;">
+          <strong style="font-weight:900;">Toei Subway</strong> — subway milik pemerintah kota Tokyo, 4 jalur:
+          <strong>Asakusa</strong>, Mita, Shinjuku, dan <strong>Oedo</strong> (lingkar besar bawah tanah).
+          Asakusa Line nyambung langsung ke Keisei arah Narita dan ke Haneda, jadi sering kepakai dari bandara.
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--sumi);margin-top:10px;line-height:1.6;">
+        <strong style="font-weight:900;">Yang wajib diingat:</strong>
+        <ul style="margin:4px 0 0 16px;padding:0;">
+          <li><strong>Suica / PASMO berlaku di ketiganya</strong> — satu kartu tap untuk JR, Metro, dan Toei. Welcome Suica-mu sudah cukup, tidak perlu beli tiket kertas tiap pindah operator.</li>
+          <li><strong>Tokyo Subway Ticket 24/48/72 jam hanya untuk Metro + Toei, TIDAK termasuk JR.</strong> Yamanote dan shinkansen tidak bisa pakai tiket ini. Buat itinerary-mu yang banyak JR, tiket ini biasanya tidak balik modal — Suica saja lebih fleksibel.</li>
+          <li><strong>Tarif beda operator</strong> — pindah JR→Metro dihitung dua tarif terpisah, bukan satu tarif tembus. Rute yang kelihatan pendek bisa lebih mahal kalau ganti operator.</li>
+          <li><strong>Nama stasiun sama, gerbang beda</strong> — Asakusa, Shinjuku, Tokyo, Ueno punya area JR, Metro, dan Toei yang terpisah, kadang jalan kaki 5–10 menit di bawah tanah. Ikuti warna dan logo operator di papan petunjuk, bukan cuma nama stasiunnya.</li>
+        </ul>
+      </div>
+      <div style="font-size:11.5px;color:var(--sumi);margin-top:9px;line-height:1.55;">
+        Kaitannya dengan rencanamu: <strong>Hamamatsucho</strong> = JR Yamanote + Toei Oedo (Daimon), jadi dari basecamp 1–4 Jan dua-duanya dekat.
+        <strong>Asakusa</strong> dilayani Metro Ginza + Toei Asakusa. <strong>Gotoku-ji</strong> bukan ketiganya — itu Tokyu Setagaya Line dari Sangenjaya, tetap bisa tap Suica.
+        <strong>Odawara</strong> 3 Jan murni JR shinkansen, di luar jangkauan tiket subway.
+      </div>
+      <div style="margin-top:10px;">
+        <a class="btn btn-sm btn-matcha" href="https://tokyo-subway-sim-13r.virtualreality602693.chatgpt.site/" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;">🚇 Coba Simulator Tokyo Subway (unofficial fan project) →</a>
+        <div style="font-size:11px;color:var(--sumi);margin-top:5px;line-height:1.5;">Peta interaktif buat latihan baca jalur &amp; stasiun sebelum berangkat — proyek penggemar tidak resmi, bukan situs Tokyo Metro/Toei/JR. Jadwal aslinya tetap cek di aplikasi transit resmi.</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd" id="train-card"><span class="card-lbl">乗換案内 · Jadwal Kereta Presisi (Live)</span></div>
+      <div style="font-size:11.5px;color:var(--sumi);margin-bottom:9px;line-height:1.55;">
+        Jadwal presisi tidak ditanam statis di HTML karena berubah saat libur Tahun Baru, gangguan, dan revisi diagram.
+        Pilih rute + tanggal/jam, lalu tombol di bawah membuka pencarian <strong>sudah terisi</strong> di aplikasi resmi transit.
+        Hasil di sana adalah jadwal presisi hari itu (jam, peron, transfer, tarif).
+      </div>
+      <div class="row" style="margin-bottom:8px;">
+        <select id="route-from" style="flex:1;min-width:0;" aria-label="Stasiun asal"></select>
+        <span style="font-weight:900;color:var(--hanko);">→</span>
+        <select id="route-to" style="flex:1;min-width:0;" aria-label="Stasiun tujuan"></select>
+      </div>
+      <div class="row" style="margin-bottom:8px;">
+        <input type="datetime-local" id="route-when" value="2026-12-27T18:30" style="flex:1;min-width:0;">
+        <button type="button" class="btn btn-sm" data-act="route-swap">⇄ Tukar</button>
+      </div>
+      <div class="row" style="margin-bottom:9px;">
+        <button type="button" class="btn btn-sm" data-act="route-preset" data-i="0">成田→石下 27 Des</button>
+        <button type="button" class="btn btn-sm" data-act="route-preset" data-i="1">石下→大洗 29 Des</button>
+        <button type="button" class="btn btn-sm" data-act="route-preset" data-i="2">石下→浅草 30 Des</button>
+        <button type="button" class="btn btn-sm" data-act="route-preset" data-i="3">東京→小田原 3 Jan</button>
+        <button type="button" class="btn btn-sm" data-act="route-preset" data-i="4">上野→成田 4 Jan</button>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-sm btn-matcha" data-act="route-open" data-app="yahoo">Yahoo! 乗換案内</button>
+        <button type="button" class="btn btn-sm btn-kincha" data-act="route-open" data-app="google">Google Maps Transit</button>
+        <button type="button" class="btn btn-sm" data-act="route-open" data-app="jorudan">ジョルダン Jorudan</button>
+        <button type="button" class="btn btn-sm" data-act="route-open" data-app="navitime">NAVITIME</button>
+      </div>
+      <div style="font-size:11px;color:var(--sumi);margin-top:9px;line-height:1.55;">
+        時刻表 resmi Kantetsu Ishige (revisi 14 Mar 2026):
+        <button type="button" class="btn btn-sm" data-act="ext" data-t="時刻表 石下駅 Kantetsu" data-u="https://www.kantetsu.co.jp/train/files/ishige.pdf">PDF 石下駅</button>
+        <button type="button" class="btn btn-sm" data-act="ext" data-t="時刻表 石下 駅探" data-u="https://ekitan.com/timetable/railway/line-station/268-15/d1">駅探 Ekitan</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span class="card-lbl">連携 · Sambungkan ke Aplikasi Lain</span></div>
+      <div style="font-size:11.5px;color:var(--sumi);margin-bottom:9px;line-height:1.55;">
+        HTML ini bisa membuka aplikasi lain lewat tautan resmi dan membagikan ringkasan perjalanan.
+        Yang tidak bisa: login/posting otomatis ke Facebook/Instagram atau sinkron booking Trip.com tanpa akun/API resmi mereka.
+        Untuk sosmed, teks/caption disalin dulu lalu aplikasinya dibuka, kamu tinggal tempel.
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-sm btn-matcha" data-act="share-app" data-app="share">Bagikan…</button>
+        <button type="button" class="btn btn-sm" data-act="share-app" data-app="facebook">Facebook</button>
+        <button type="button" class="btn btn-sm" data-act="share-app" data-app="instagram">Instagram</button>
+        <button type="button" class="btn btn-sm" data-act="share-app" data-app="trip">Trip.com</button>
+        <button type="button" class="btn btn-sm" data-act="share-app" data-app="gmaps">Google Maps</button>
+        <button type="button" class="btn btn-sm" data-act="share-app" data-app="gtranslate">Google Translate</button>
+      </div>
+    </div>
+
+
+    <div class="card">
+      <div class="card-hd"><span class="card-lbl">終電ガード · Penjaga Kereta Terakhir</span></div>
+      <div style="font-size:11.5px;color:var(--sumi);margin-bottom:8px;">Cek kereta terakhir malam ini (JST) pulang ke basecamp, pencarian Yahoo sudah terisi mode 終電.</div>
+      <div class="row" style="margin-bottom:8px;">
+        <select id="last-from" style="flex:1;min-width:0;" aria-label="Dari stasiun"></select>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-sm btn-hanko" data-act="last-train" data-to="石下">終電 → 石下 Ishige</button>
+        <button type="button" class="btn btn-sm btn-matcha" data-act="last-train" data-to="浜松町">終電 → 浜松町 Hamamatsucho</button>
+        <button type="button" class="btn btn-sm" data-act="last-train" data-to="成田空港第2・第3ビル">終電 → 成田空港</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span class="card-lbl">天気・礼拝 · Cuaca, Sholat &amp; Kiblat</span>
+        <button type="button" class="btn btn-sm btn-matcha" data-act="weather-refresh">↻ Cuaca Live</button>
+      </div>
+      <div class="row" style="margin-bottom:8px;">
+        <select id="city-sel" style="flex:1;min-width:0;" aria-label="Kota">
+          <option value="joso">常総 Jōsō / Ishige</option>
+          <option value="tokyo" selected>東京 Tokyo / Hamamatsucho</option>
+          <option value="kamakura">鎌倉 Kamakura</option>
+          <option value="narita">成田 Narita</option>
+          <option value="oarai">大洗 Oarai</option>
+        </select>
+      </div>
+      <div id="weather-box" style="font-size:12.5px;color:var(--sumi);line-height:1.6;">Ketuk Cuaca Live saat online. Data terakhir tersimpan untuk offline.</div>
+      <div class="compass-wrap" style="margin-top:12px;">
+        <div class="compass"><span class="n-mark">北 N</span><div class="needle" id="qibla-needle"></div></div>
+        <div style="flex:1;min-width:190px;">
+          <div id="prayer-box" style="font-size:12.5px;line-height:1.65;"></div>
+          <button type="button" class="btn btn-sm" data-act="compass-on" style="margin-top:7px;">Aktifkan Kompas HP</button>
+          <div style="font-size:10.5px;color:var(--sumi);margin-top:5px;">Jarum merah menunjuk kiblat relatif utara. Waktu sholat perkiraan metode sudut Subuh 18° / Isya 17°.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span class="card-lbl">駅スタンプ・御朱印 · Stamp &amp; Goshuin Tracker</span>
+        <span class="tag tag-gold" id="stamp-count"></span>
+      </div>
+      <div style="font-size:11.5px;color:var(--sumi);margin-bottom:9px;">Ketuk untuk menandai sudah dapat stempel/goshuin. Tersimpan di HP.</div>
+      <div class="stamp-grid" id="stamp-grid"></div>
+    </div>
+
+
+    <div class="card">
+      <div class="card-hd"><span class="card-lbl">ロッカー・トイレ · Loker Koin &amp; Toilet Stasiun</span></div>
+      <div style="font-size:12.5px;line-height:1.65;color:var(--sumi);">
+        <strong style="font-weight:900;">Tokyo:</strong> loker besar di Marunouchi/Gransta &amp; Yaesu; toilet dekat gerbang Marunouchi.<br>
+        <strong style="font-weight:900;">Hamamatsucho:</strong> loker di dalam gerbang JR; titip ransel utama di 9h saat Sambutan Kaisar.<br>
+        <strong style="font-weight:900;">Ueno:</strong> loker ecute &amp; gerbang Park; toilet di concourse utama.<br>
+        <strong style="font-weight:900;">Kamakura:</strong> loker JR Kamakura sisi timur; toilet stasiun &amp; dekat Hachimangu.<br>
+        <strong style="font-weight:900;">Narita T2/3:</strong> loker &amp; shower di terminal; shuttle ART HOTEL halte 26 (T2).<br>
+        <strong style="font-weight:900;">Ishige/Toride:</strong> loker terbatas, jangan andalkan untuk koper besar.<br>
+        Tarif loker umumnya ¥400–¥700/hari menurut ukuran; siapkan koin ¥100 dan Suica.
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span class="card-lbl">Catatan Jadwal Lapangan &amp; Pengingat</span></div>
+      <div style="font-size:11.5px;color:var(--sumi);margin-bottom:7px;">
+        Jadwal kereta/bus resmi real-time mengikuti papan stasiun &amp; aplikasi transit langsung (Navitime/Yahoo). Catat jam kereta/bus yang kamu cek di lapangan di bawah ini:
+      </div>
+      <div class="row">
+        <input type="text" id="st-live-note" placeholder="Contoh: Kereta Jōso jam 21:14 peron 2 / Shuttle T2 jam 08:30" style="flex:1;">
+        <button type="button" class="btn btn-sm btn-matcha" data-act="save-st-note">Simpan</button>
+      </div>
+      <div id="st-live-saved" style="margin-top:6px;font-size:11.5px;color:var(--kincha);font-weight:700;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd"><span class="card-lbl">Pencarian Sekitar 1-Klik</span></div>
+      <div class="row">
+        <button type="button" class="btn btn-sm" data-act="ext" data-t="Stasiun Terdekat" data-u="https://www.google.com/maps/search/train+station+near+me">Stasiun</button>
+        <button type="button" class="btn btn-sm" data-act="ext" data-t="Konbini / Supermarket" data-u="https://www.google.com/maps/search/7-Eleven+or+Lawson+or+Supermarket+near+me">Konbini</button>
+        <button type="button" class="btn btn-sm" data-act="ext" data-t="Coin Locker" data-u="https://www.google.com/maps/search/Coin+Locker+near+me">Loker</button>
+        <button type="button" class="btn btn-sm" data-act="ext" data-t="Toilet Umum" data-u="https://www.google.com/maps/search/Public+Toilet+near+me">Toilet</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="page-food" class="page">
+    <div class="card">
+      <div class="card-hd">
+        <span class="card-lbl">Radar Kemasan Tanpa Babi &amp; Lard (Kana &amp; Kanji)</span>
+        <button type="button" class="btn btn-sm btn-hanko" data-act="sos" data-k="pork">Kartu Tanya JP</button>
+      </div>
+      <p style="font-size:12px;color:var(--sumi);margin-bottom:8px;">
+        Bebas babi, kaldu tulang babi, lard, &amp; gelatin babi. Ayam, sapi, ikan, telur, mirin, &amp; sake boleh. Sertifikat halal bukan syarat utama—periksa bahan &amp; kuah.
+      </p>
+      <div class="k-grid">
+        <div class="k-cell"><div class="k-jp danger">豚 / 豚肉</div><div style="font-size:11.5px;font-weight:700;">Buta / Butaniku</div><div style="font-size:11px;color:var(--sumi);">Daging babi</div></div>
+        <div class="k-cell"><div class="k-jp danger">ポーク</div><div style="font-size:11.5px;font-weight:700;">Pōku (Katakana)</div><div style="font-size:11px;color:var(--sumi);">Pork / Ekstrak</div></div>
+        <div class="k-cell"><div class="k-jp danger">ラード</div><div style="font-size:11.5px;font-weight:700;">Rādo (Katakana)</div><div style="font-size:11px;color:var(--sumi);">Lemak babi / Lard</div></div>
+        <div class="k-cell"><div class="k-jp danger">豚骨</div><div style="font-size:11.5px;font-weight:700;">Tonkotsu</div><div style="font-size:11px;color:var(--sumi);">Kaldu tulang babi</div></div>
+        <div class="k-cell"><div class="k-jp danger">ゼラチン</div><div style="font-size:11.5px;font-weight:700;">Zerachin (Katakana)</div><div style="font-size:11px;color:var(--sumi);">Gelatin babi</div></div>
+        <div class="k-cell"><div class="k-jp danger">ハム・ベーコン</div><div style="font-size:11.5px;font-weight:700;">Hamu / Bēkon</div><div style="font-size:11px;color:var(--sumi);">Ham &amp; Bacon</div></div>
+        <div class="k-cell"><div class="k-jp danger">ショートニング</div><div style="font-size:11.5px;font-weight:700;">Shōtoningu</div><div style="font-size:11px;color:var(--sumi);">Shortening</div></div>
+        <div class="k-cell"><div class="k-jp" style="color:var(--matcha);">鶏・牛・魚</div><div style="font-size:11.5px;font-weight:700;">Tori / Gyū / Sakana</div><div style="font-size:11px;color:var(--sumi);">Ayam/Sapi/Ikan</div></div>
+      </div>
+    </div>
+
+
+    <div class="card">
+      <div class="card-hd">
+        <span class="card-lbl">10 Rantai Restoran Jepang · Referensi Turis</span>
+        <span class="tag tag-gold">Murah &amp; Mudah Ditemukan</span>
+      </div>
+      <p style="font-size:12px;color:var(--sumi);margin-bottom:8px;">
+        Referensi dari poster "10 Japanese Restaurant Chains Tourists Should Know About". Harga perkiraan menu dasar.
+        Tetap cek bahan: hindari 豚・ラード・ゼラチン・豚骨, terutama saus kari, hamburg campuran, dan tonjiru.
+      </p>
+      
+        <div class="food-item">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+            <div style="flex:1 1 200px;">
+              <strong>1. Sukiya すき家</strong> · <strong style="color:var(--kincha);font-size:11.5px;">¥450–1.000</strong>
+              <div style="font-size:12px;color:var(--sumi);margin-top:2px;">Gyudon sapi, paling banyak cabangnya, buka lama. <em>Pilih gyudon sapi; hindari butadon 豚丼 dan menu babi.</em></div>
+            </div>
+            <button type="button" class="btn btn-sm" data-act="ext" data-t="Sukiya すき家" data-u="https://www.google.com/maps/search/Sukiya+Tokyo">Peta</button>
+          </div>
+        </div>
+        <div class="food-item">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+            <div style="flex:1 1 200px;">
+              <strong>2. Matsuya 松屋</strong> · <strong style="color:var(--kincha);font-size:11.5px;">¥500–1.100</strong>
+              <div style="font-size:12px;color:var(--sumi);margin-top:2px;">Set menu sapi, tiket mesin, sup miso sering termasuk. <em>Pilih beef set; cek tonjiru 豚汁 (sup babi).</em></div>
+            </div>
+            <button type="button" class="btn btn-sm" data-act="ext" data-t="Matsuya 松屋" data-u="https://www.google.com/maps/search/Matsuya+Tokyo">Peta</button>
+          </div>
+        </div>
+        <div class="food-item">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+            <div style="flex:1 1 200px;">
+              <strong>3. Yoshinoya 吉野家</strong> · <strong style="color:var(--kincha);font-size:11.5px;">¥498–1.000</strong>
+              <div style="font-size:12px;color:var(--sumi);margin-top:2px;">Gyudon klasik sejak lama, cepat dan murah. <em>Gyudon sapi dasar aman dipilih; hindari butadon dan tonjiru.</em></div>
+            </div>
+            <button type="button" class="btn btn-sm" data-act="ext" data-t="Yoshinoya 吉野家" data-u="https://www.google.com/maps/search/Yoshinoya+Tokyo">Peta</button>
+          </div>
+        </div>
+        <div class="food-item">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+            <div style="flex:1 1 200px;">
+              <strong>4. Sushiro スシロー</strong> · <strong style="color:var(--kincha);font-size:11.5px;">¥120–360/piring</strong>
+              <div style="font-size:12px;color:var(--sumi);margin-top:2px;">Sushi conveyor belt, segar dan terjangkau. <em>Ikan dan telur pilihan utama; cek menu daging dan saus.</em></div>
+            </div>
+            <button type="button" class="btn btn-sm" data-act="ext" data-t="Sushiro スシロー" data-u="https://www.google.com/maps/search/Sushiro+Tokyo">Peta</button>
+          </div>
+        </div>
+        <div class="food-item">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+            <div style="flex:1 1 200px;">
+              <strong>5. Kura Sushi くら寿司</strong> · <strong style="color:var(--kincha);font-size:11.5px;">¥125–370/piring</strong>
+              <div style="font-size:12px;color:var(--sumi);margin-top:2px;">Sushi conveyor dengan permainan piring Bikkura Pon. <em>Utamakan ikan; cek bahan menu daging/olahan.</em></div>
+            </div>
+            <button type="button" class="btn btn-sm" data-act="ext" data-t="Kura Sushi くら寿司" data-u="https://www.google.com/maps/search/Kura+Sushi+Tokyo">Peta</button>
+          </div>
+        </div>
+        <div class="food-item">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+            <div style="flex:1 1 200px;">
+              <strong>6. CoCo Ichibanya</strong> · <strong style="color:var(--kincha);font-size:11.5px;">¥800–1.500</strong>
+              <div style="font-size:12px;color:var(--sumi);margin-top:2px;">Kari yang bisa diatur level pedas dan topping. <em>Waspada: saus kari umumnya mengandung ekstrak daging, tanyakan bahan sebelum pesan.</em></div>
+            </div>
+            <button type="button" class="btn btn-sm" data-act="ext" data-t="CoCo Ichibanya" data-u="https://www.google.com/maps/search/CoCo+Ichibanya+Tokyo">Peta</button>
+          </div>
+        </div>
+        <div class="food-item">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+            <div style="flex:1 1 200px;">
+              <strong>7. Marugame Seimen 丸亀製麺</strong> · <strong style="color:var(--kincha);font-size:11.5px;">¥400–1.000</strong>
+              <div style="font-size:12px;color:var(--sumi);margin-top:2px;">Udon segar dan tempura, antrean cepat. <em>Pilih tempura udang/sayur; kuah dashi dan topping daging dicek.</em></div>
+            </div>
+            <button type="button" class="btn btn-sm" data-act="ext" data-t="Marugame Seimen 丸亀製麺" data-u="https://www.google.com/maps/search/Marugame+Seimen+Tokyo">Peta</button>
+          </div>
+        </div>
+        <div class="food-item">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+            <div style="flex:1 1 200px;">
+              <strong>8. Saizeriya サイゼリヤ</strong> · <strong style="color:var(--kincha);font-size:11.5px;">¥300–1.000</strong>
+              <div style="font-size:12px;color:var(--sumi);margin-top:2px;">Italia murah: pasta, pizza, doria, drink bar. <em>Banyak menu ham/bacon/sosis babi, baca menu bergambar baik-baik.</em></div>
+            </div>
+            <button type="button" class="btn btn-sm" data-act="ext" data-t="Saizeriya サイゼリヤ" data-u="https://www.google.com/maps/search/Saizeriya+Tokyo">Peta</button>
+          </div>
+        </div>
+        <div class="food-item">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+            <div style="flex:1 1 200px;">
+              <strong>9. Gusto ガスト</strong> · <strong style="color:var(--kincha);font-size:11.5px;">¥600–1.500</strong>
+              <div style="font-size:12px;color:var(--sumi);margin-top:2px;">Family restaurant, menu Jepang dan Barat, drink bar. <em>Hamburg sering campuran sapi-babi, tanyakan atau pilih ayam/ikan.</em></div>
+            </div>
+            <button type="button" class="btn btn-sm" data-act="ext" data-t="Gusto ガスト" data-u="https://www.google.com/maps/search/Gusto+Tokyo">Peta</button>
+          </div>
+        </div>
+        <div class="food-item">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+            <div style="flex:1 1 200px;">
+              <strong>10. Yayoiken やよい軒</strong> · <strong style="color:var(--kincha);font-size:11.5px;">¥700–1.300</strong>
+              <div style="font-size:12px;color:var(--sumi);margin-top:2px;">Teishoku set menu, nasi bisa tambah, miso soup. <em>Set ikan bakar pilihan paling jelas; cek menu daging.</em></div>
+            </div>
+            <button type="button" class="btn btn-sm" data-act="ext" data-t="Yayoiken やよい軒" data-u="https://www.google.com/maps/search/Yayoiken+Tokyo">Peta</button>
+          </div>
+        </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">
+        <span class="card-lbl">Direktori Kuliner Rute &amp; Kanto</span>
+        <select id="food-area" style="width:auto;padding:5px 8px;font-size:11.5px;">
+          <option value="all">Semua Area</option>
+          <option value="Ueno">Ueno &amp; Okachimachi</option>
+          <option value="Asakusa">Asakusa</option>
+          <option value="Shinjuku">Shinjuku</option>
+          <option value="Shibuya">Shibuya</option>
+          <option value="Ginza">Ginza &amp; Shiba</option>
+          <option value="Kanagawa">Kamakura &amp; Yokohama</option>
+          <option value="Narita">Narita &amp; Chiba</option>
+          <option value="Joso">Jōsō &amp; Oarai</option>
+        </select>
+      </div>
+      <div id="food-list"></div>
+    </div>
+  </section>
+
+  <section id="page-budget" class="page">
+    <div class="card">
+      <div class="card-hd">
+        <span class="card-lbl">Pencatat Pengeluaran Harian (¥)</span>
+        <span class="tag tag-ok" id="b-pill">¥0 / ¥68,950</span>
+      </div>
+      <div class="row" style="margin-bottom:7px;">
+        <select id="e-day" style="flex:1 1 120px;"></select>
+        <select id="e-cat" style="flex:1 1 100px;">
+          <option value="Makan">Makan</option>
+          <option value="Transport">Transport</option>
+          <option value="Atraksi">Atraksi</option>
+          <option value="Belanja">Belanja</option>
+        </select>
+      </div>
+      <div class="row" style="margin-bottom:8px;">
+        <input type="number" id="e-amt" placeholder="Nominal ¥" style="flex:1;" min="1" inputmode="numeric">
+        <input type="text" id="e-note" placeholder="Catatan" style="flex:1;">
+        <button type="button" class="btn btn-kincha" data-act="add-exp">+ Catat</button>
+      </div>
+      <div class="row" style="margin-bottom:8px;"><label style="font-size:12px;font-weight:700;">📷 Foto struk (opsional):</label><input type="file" id="e-receipt" accept="image/*" style="flex:1;min-width:0;"></div>
+      <div id="e-list" style="font-size:12px;"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">
+        <span class="card-lbl">Welcome Suica (28 Hari · Tanpa Deposit)</span>
+        <strong id="suica-val" style="font-size:18px;color:var(--matcha);">¥3,000</strong>
+      </div>
+      <div class="row">
+        <button type="button" class="btn btn-sm" data-act="suica" data-d="-270">-¥270 (Bus Kuil)</button>
+        <button type="button" class="btn btn-sm" data-act="suica" data-d="-300">-¥300 (Daibutsu)</button>
+        <button type="button" class="btn btn-sm" data-act="suica" data-d="-500">-¥500</button>
+        <button type="button" class="btn btn-sm btn-matcha" data-act="suica" data-d="1000">+¥1,000</button>
+        <button type="button" class="btn btn-sm" data-act="suica-rst">Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-hd">
+        <span class="card-lbl">Konverter Kurs (8.5 / 9.0 / 10.0) &amp; Tax-Free</span>
+        <div class="row">
+          <button type="button" class="btn btn-sm" data-act="fx" data-r="8.5">8.5</button>
+          <button type="button" class="btn btn-sm btn-kincha" data-act="fx" data-r="9.0">9.0</button>
+          <button type="button" class="btn btn-sm" data-act="fx" data-r="10.0">10.0</button>
+        </div>
+      </div>
+      <div class="row" style="margin-bottom:8px;">
+        <input type="number" id="fx-in" value="68950" style="flex:1;" min="0" inputmode="numeric">
+        <strong>JPY</strong>
+      </div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;background:var(--washi);padding:9px;border-radius:9px;border:1px solid var(--rule);">
+        <div><div style="font-size:10.5px;color:var(--sumi);">Won</div><strong id="fx-krw" style="font-size:15px;">KRW 620,550</strong></div>
+        <div><div style="font-size:10.5px;color:var(--sumi);">Rupiah (~Rp105)</div><strong id="fx-idr" style="font-size:15px;">Rp 7.176.750</strong></div>
+        <div><div style="font-size:10.5px;color:var(--sumi);">Tax-Free (≥¥5.000)</div><strong id="fx-tf" style="color:var(--matcha);">✅ Memenuhi</strong></div>
+      </div>
+      <div id="budget-breakdown" style="margin-top:9px;font-size:11.5px;color:var(--sumi);line-height:1.55;"></div>
+    </div>
+  </section>
+
+  <section id="page-more" class="page">
+    <div class="card">
+      <div class="card-hd">
+        <span class="card-lbl" id="more-title">Detail Tambahan</span>
+        <button type="button" class="btn btn-sm" data-act="open-sheet">☰ Menu Lain</button>
+      </div>
+      <div id="more-body" style="font-size:12.5px;"></div>
+    </div>
+  </section>
+</main>
+
+<div class="sheet-bg" id="sheet-bg">
+  <div class="sheet-card">
+    <div class="card-hd">
+      <span class="card-lbl">Menu Lengkap Lapangan</span>
+      <button type="button" class="btn btn-sm" data-act="close-sheet">✕</button>
+    </div>
+    <div class="more-grid">
+      <button type="button" class="more-tile" data-act="sub" data-s="exits"><span class="zen-ico"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span><span>10 Exit, Asakusa &amp; HP 2nd</span></button>
+      <button type="button" class="more-tile" data-act="sub" data-s="kana"><span class="zen-ico"><svg viewBox="0 0 24 24"><path d="M4 7h10M9 4c-.5 6-2.5 11-5 14M13 11h7M17 8v9c0 1.5-1 2.2-2.5 2"/></svg></span><span>Panduan Kana &amp; Istilah</span></button>
+      <button type="button" class="more-tile" data-act="sub" data-s="alternatives"><span class="zen-ico"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></span><span>Alternatif Tokyo (28)</span></button>
+      <button type="button" class="more-tile" data-act="sub" data-s="logistics"><span class="zen-ico"><svg viewBox="0 0 24 24"><path d="M4 20V6l8-3 8 3v14"/><path d="M9 20v-5h6v5"/></svg></span><span>Hotel, Shuttle &amp; Suica (29)</span></button>
+      <button type="button" class="more-tile" data-act="sub" data-s="onebag"><span class="zen-ico"><svg viewBox="0 0 24 24"><path d="M6 8h12l1.5 12h-15L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><span>One-Bag &amp; Berat (34)</span></button>
+      <button type="button" class="more-tile" data-act="sub" data-s="planb"><span class="zen-ico"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 10-12h-7l1-8z"/></svg></span><span>Plan B IF 01-IF 10 (32-33)</span></button>
+      <button type="button" class="more-tile" data-act="sub" data-s="backup"><span class="zen-ico"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span>Backup / Restore JSON</span></button>
+      <button type="button" class="more-tile" data-act="sub" data-s="sources"><span class="zen-ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2V5z"/><path d="M8 7h6"/></svg></span><span>56 Sumber Resmi (36-38)</span></button>
+    </div>
+    <div class="row">
+      <button type="button" class="btn btn-sm" style="flex:1;" data-act="theme" id="theme-btn">Mode Gelap · Sumi</button>
+      <button type="button" class="btn btn-sm" style="flex:1;" data-act="ics">Unduh .ics</button>
+      <button type="button" class="btn btn-sm btn-hanko" style="flex:1;" data-act="sos" data-k="hotel">Kartu Hotel</button>
+    </div>
+  </div>
+</div>
+
+<div class="dock-wrap">
+  <nav class="pill-dock" aria-label="Navigasi Utama">
+    <button type="button" class="dock-item active" data-act="tab" data-p="page-schedule"><span class="d-ico"><span class="zen-ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span></span><span class="d-lbl">Jadwal</span></button>
+    <button type="button" class="dock-item" data-act="tab" data-p="page-map"><span class="d-ico"><span class="zen-ico"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 12h12M9 17l-2 4M15 17l2 4"/></svg></span></span><span class="d-lbl">Peta</span></button>
+    <button type="button" class="dock-item" data-act="tab" data-p="page-food"><span class="d-ico"><span class="zen-ico"><svg viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 19h8M7 7l5-3 5 3"/></svg></span></span><span class="d-lbl">Kuliner</span></button>
+    <button type="button" class="dock-item" data-act="tab" data-p="page-budget"><span class="d-ico"><span class="zen-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 8l3.5 4.5L15.5 8M12 12.5V17M8.5 13h7M8.5 15h7"/></svg></span></span><span class="d-lbl">Dana</span></button>
+    <button type="button" class="dock-more" id="dock-more" data-act="toggle-sheet" aria-label="Menu Lainnya">•••</button>
+  </nav>
+</div>
+
+
+<div class="modal-bg" id="emg-bg">
+  <div class="modal-box">
+    <div class="card-hd">
+      <strong style="font-size:14px;">緊急 · Kartu Darurat</strong>
+      <button type="button" class="btn btn-sm" data-act="close-emg">✕</button>
+    </div>
+    <p class="emg-big">助けてください。<br>私はインドネシア人旅行者です。</p><button type="button" class="btn btn-sm btn-matcha" data-act="speak-txt" data-txt="助けてください。私はインドネシア人旅行者です。">🔊 Dengar</button>
+    <p style="color:var(--sumi);">Tolong saya. Saya wisatawan dari Indonesia.</p>
+    <p class="emg-big">豚肉とラードは食べられません。</p><button type="button" class="btn btn-sm btn-matcha" data-act="speak-txt" data-txt="豚肉とラードは食べられません。">🔊 Dengar</button>
+    <p style="color:var(--sumi);">Saya tidak bisa makan daging babi dan lard.</p>
+    <p class="emg-big">最寄りの駅はどこですか。</p><button type="button" class="btn btn-sm btn-matcha" data-act="speak-txt" data-txt="最寄りの駅はどこですか。">🔊 Dengar</button>
+    <p style="color:var(--sumi);">Stasiun terdekat di mana?</p>
+    <div class="row" style="margin-top:12px;">
+      <button type="button" class="btn btn-hanko" data-act="call-emg" data-n="110">警察 110 Polisi</button>
+      <button type="button" class="btn btn-hanko" data-act="call-emg" data-n="119">救急 119 Ambulans</button>
+      <button type="button" class="btn" data-act="ext" data-t="Japan Visitor Hotline" data-u="https://www.japan.travel/en/plan/emergency-contacts/">Visitor Hotline</button>
+    </div>
+    <div id="emg-stay" style="margin-top:12px;font-size:12.5px;line-height:1.6;"></div>
+  </div>
+</div>
+
+
+<div class="modal-bg" id="img-bg">
+  <div class="modal-box" style="max-width:640px;">
+    <div class="card-hd"><strong id="img-title" style="font-size:14px;">Gambar</strong>
+      <button type="button" class="btn btn-sm" data-act="close-img">✕</button></div>
+    <img id="img-view" alt="Gambar" style="width:100%;height:auto;border:1.5px solid var(--ink);">
+  </div>
+</div>
+
+<div class="modal-bg" id="sos-bg">
+  <div class="modal-box">
+    <div class="card-hd">
+      <strong style="font-size:13.5px;">Pocket Notes · Kartu Bahasa Jepang</strong>
+      <button type="button" class="btn btn-sm" data-act="close-sos">✕</button>
+    </div>
+    <div class="row" style="margin-bottom:8px;">
+      <button type="button" class="btn btn-sm" data-act="fc" data-k="pork">Tanpa Babi &amp; Lard</button>
+      <button type="button" class="btn btn-sm" data-act="fc" data-k="hotel">Hotel, Sarapan &amp; Biyu</button>
+      <button type="button" class="btn btn-sm" data-act="fc" data-k="train">Kereta &amp; Shuttle</button>
+      <button type="button" class="btn btn-sm" data-act="fc" data-k="lost">Koban / Hilang</button>
+    </div>
+    <div class="jp-card" id="fc-jp" data-act="speak-fc" style="cursor:pointer;" title="Ketuk untuk memutar audio bahasa Jepang"></div>
+    <div style="font-size:12px;color:var(--sumi);margin-bottom:8px;" id="fc-ro"></div>
+    <div style="font-size:12px;background:var(--matcha-bg);padding:9px;border-radius:9px;" id="fc-id"></div>
+    <div class="row" style="margin-top:9px;">
+      <button type="button" class="btn btn-sm btn-hanko" data-act="speak-fc">Dengar Audio JP</button>
+      <button type="button" class="btn btn-sm btn-matcha" data-act="copy-fc">Salin Teks Jepang</button>
+      <span style="font-size:11px;color:var(--sumi);">Darurat: <code>110</code> / <code>119</code></span>
+    </div>
+  </div>
+</div>
+
+<script src="./app.js?v=20261214-palace" defer></script>
+</body>
+</html>

@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.2 — 15 Desember 2026
+- Tautan simulator Tokyo Subway (unofficial fan project) di kartu JR vs Tokyo Metro vs Toei Subway tab Peta
+- APK Japan Travel v3.2 berisi index terbaru
+
 ## 3.1 — 15 Desember 2026
 - APK Japan Travel dibangun dari index terbaru (info JR vs Tokyo Metro vs Toei Subway)
 - Widget hitung mundur keberangkatan 27 Desember 2026 (2x2, bisa di-resize)

@@ -36,8 +36,8 @@ echo "== aapt2 link =="
   --java "$BUILD/gen" \
   --min-sdk-version 26 \
   --target-sdk-version 35 \
-  --version-code 6 \
-  --version-name "3.1" \
+  --version-code 7 \
+  --version-name "3.2" \
   --auto-add-overlay
 
 echo "== javac =="
@@ -67,7 +67,7 @@ echo "== zipalign =="
 
 echo "== signing (debug key yang sama dengan aplikasi Muse lain) =="
 KEYSTORE="$TOOLCHAIN/out/debug.keystore"
-FINAL="$OUT_DIR/Japan-Travel-v3.1.apk"
+FINAL="$OUT_DIR/Japan-Travel-v3.2.apk"
 "$BT/apksigner" sign \
   --ks "$KEYSTORE" \
   --ks-key-alias androiddebugkey \
