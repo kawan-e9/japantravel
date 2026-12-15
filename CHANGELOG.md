@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.1 — 15 Desember 2026
+- APK Japan Travel dibangun dari index terbaru (info JR vs Tokyo Metro vs Toei Subway)
+- Widget hitung mundur keberangkatan 27 Desember 2026 (2x2, bisa di-resize)
+- targetSdk 35, WebView hardware-accelerated dan diperketat
+- build-apk.sh untuk build APK lokal tanpa Gradle
+
 ## 3.0 — 14 Desember 2026
 - Struktur proyek Android lengkap di repo (Gradle, manifest, MainActivity)
 - GitHub Actions: build APK otomatis dan pemeriksa web

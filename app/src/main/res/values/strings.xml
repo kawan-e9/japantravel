@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">冬旅案内 · Japan Winter</string>
+    <string name="app_name">Japan Travel · 冬旅案内</string>
+    <string name="widget_description">Hitung mundur keberangkatan Jepang 27 Desember 2026</string>
 </resources>
