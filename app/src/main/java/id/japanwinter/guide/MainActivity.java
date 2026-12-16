@@ -34,6 +34,7 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import java.io.File;
@@ -62,11 +63,13 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         webView = new WebView(this);
-        // v3.6: targetSdk 35 edge-to-edge membuat WebView menggambar di balik
-        // status bar/punch hole; header sticky web lalu mentok bertumpuk.
-        // Terapkan inset sistem sebagai padding WebView agar area web mulai
-        // di bawah status bar dan berakhir di atas navigation bar.
-        webView.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+        // v3.8: padding inset langsung pada WebView (v3.6) tidak menggeser
+        // konten web, header sticky tetap bertumpuk status bar/punch hole.
+        // Inset sistem diterapkan pada container native: WebView di-layout
+        // di dalam area aman, di bawah status bar dan di atas navigation bar.
+        FrameLayout root = new FrameLayout(this);
+        root.setBackgroundColor(Color.parseColor("#F3EFE6"));
+        root.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
             @Override
             public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
                 v.setPadding(insets.getSystemWindowInsetLeft(),
@@ -76,8 +79,12 @@ public class MainActivity extends Activity {
                 return insets.consumeSystemWindowInsets();
             }
         });
-        webView.setBackgroundColor(Color.parseColor("#EAF1F5"));
-        setContentView(webView);
+        webView.setBackgroundColor(Color.parseColor("#F3EFE6"));
+        root.addView(webView, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT));
+        setContentView(root);
+        root.requestApplyInsets();
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);

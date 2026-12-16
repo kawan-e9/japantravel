@@ -2263,7 +2263,7 @@ function renderTheme(){
   const b = document.getElementById("theme-btn");
   if (b) b.textContent = st.light ? "Mode Malam · Sumi" : "Mode Siang · Washi";
   const mt = document.getElementById("meta-theme-color");
-  if (mt) mt.setAttribute("content", st.light ? "#EAF1F5" : "#101820");
+  if (mt) mt.setAttribute("content", st.light ? "#F3EFE6" : "#121210");
   try { if (window.AndroidBridge && window.AndroidBridge.setDarkMode) window.AndroidBridge.setDarkMode(!st.light); } catch(e){}
 }
 
@@ -3168,8 +3168,50 @@ renderAll();
   });
 })();
 
-/* ===== Ikon SVG tombol cepat (v3.6: latar langit animasi ramai dihapus) ===== */
+/* ===== Langit hidup: cuaca asli + jam, ikon SVG, geser kartu ===== */
 (function(){
+  const sky=document.createElement("div"); sky.id="sky";
+  sky.innerHTML='<div class="orb" id="sky-orb"></div><canvas id="sky-cv"></canvas>';
+  document.body.prepend(sky);
+  const cv=document.getElementById("sky-cv"),ctx=cv.getContext("2d");
+  let mode="clear",parts=[];
+  function size(){cv.width=innerWidth;cv.height=innerHeight;}
+  size(); addEventListener("resize",size);
+  function seed(){parts=[];const n=mode==="snow"?130:mode==="rain"?170:mode==="cloud"?26:70;
+    for(let i=0;i<n;i++)parts.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2.4+.7,s:Math.random()*1.6+.5,o:Math.random()*.7+.25});}
+  function draw(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for(const p of parts){
+      if(mode==="rain"){ctx.strokeStyle=`rgba(190,215,240,${p.o})`;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-3,p.y+16);ctx.stroke();p.y+=9*p.s;p.x-=1.2;}
+      else if(mode==="snow"){ctx.fillStyle=`rgba(255,255,255,${p.o+.2})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r+1,0,7);ctx.fill();p.y+=p.s;p.x+=Math.sin(p.y/40)*.6;}
+      else if(mode==="cloud"){ctx.fillStyle=`rgba(255,255,255,${p.o*.35})`;ctx.beginPath();ctx.ellipse(p.x,p.y,70*p.r,20*p.r,0,0,7);ctx.fill();p.x+=p.s*.25;}
+      else{const night=document.body.dataset.sky==="night";ctx.fillStyle=night?`rgba(255,246,200,${p.o})`:`rgba(255,255,255,${p.o*.5})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r*.8,0,7);ctx.fill();p.y-=p.s*.12;}
+      if(p.y>cv.height+20){p.y=-20;p.x=Math.random()*cv.width;}
+      if(p.y<-20)p.y=cv.height+10;
+      if(p.x>cv.width+90)p.x=-90;
+    }
+    requestAnimationFrame(draw);
+  }
+  function apply(code){
+    const h=new Date().getHours();
+    const phase=h>=5&&h<8?"dawn":h>=8&&h<16?"day":h>=16&&h<19?"dusk":"night";
+    document.body.dataset.sky=phase;
+    mode=[71,73,75,77,85,86].includes(code)?"snow":[51,53,55,61,63,65,80,81,82,95,96,99].includes(code)?"rain":[2,3,45,48].includes(code)?"cloud":"clear";
+    const bg={dawn:"linear-gradient(180deg,#f6c9a8,#f9e8d8 55%,#fdf6ec)",day:"linear-gradient(180deg,#a8d4f0,#dff1fb 55%,#fdf8ee)",dusk:"linear-gradient(180deg,#e8907c,#f6c39a 55%,#fdf0e2)",night:"linear-gradient(180deg,#16233d,#2b3d5c 55%,#3d4a63)"};
+    sky.style.background=mode==="rain"?"linear-gradient(180deg,#5d6f82,#93a5b5 60%,#c3ccd2)":mode==="snow"?"linear-gradient(180deg,#b9c9d9,#e6eef5 60%,#fbfcfe)":bg[phase];
+    const orb=document.getElementById("sky-orb");
+    const t=Math.min(1,Math.max(0,(h-6)/12));
+    orb.style.left=(8+t*76)+"%"; orb.style.top=(phase==="night"?9:26-Math.sin(t*Math.PI)*16)+"%";
+    orb.style.background=phase==="night"?"radial-gradient(circle at 38% 38%,#fdf6d8,#e8ddae)":"radial-gradient(circle at 40% 40%,#fff3b0,#f7b731)";
+    orb.style.boxShadow=phase==="night"?"0 0 40px 10px rgba(250,240,190,.45)":"0 0 60px 22px rgba(247,183,49,.5)";
+    orb.style.opacity=mode==="rain"||mode==="cloud"?.25:1;
+    seed();
+  }
+  apply(0); draw();
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=35.68&longitude=139.69&current=weather_code")
+    .then(r=>r.json()).then(d=>apply(d.current?.weather_code??0)).catch(()=>{});
+  setInterval(()=>apply(mode==="snow"?71:mode==="rain"?61:mode==="cloud"?3:0),600000);
+
   /* Ikon SVG mengganti emoji/kanji besar tombol cepat */
   const ICONS={
     "Hari Ini":'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
@@ -3206,7 +3248,54 @@ renderAll();
 
 
 
-/* v3.6: animasi cuaca di kartu masthead dihapus, diganti siluet Fuji statis di CSS. */
+(function(){
+  const heads=[document.getElementById("jp-masthead")||document.querySelector("h1,h2")].filter(Boolean);
+  if(!heads.length)return;
+  let card=heads[0];
+  if(!document.getElementById("jp-masthead"))for(let i=0;i<6&&card.parentElement;i++){card=card.parentElement;if(card.getBoundingClientRect().height>220)break;}
+  if(getComputedStyle(card).position==="static")card.style.position="relative";
+  const old=document.getElementById("hero-weather");if(old)old.remove();
+  const box=document.createElement("div");box.id="hero-weather";box.innerHTML='<canvas id="hero-cv"></canvas>';
+  card.prepend(box);
+  [...card.children].forEach(c=>{if(c!==box){c.style.position="relative";c.style.zIndex="1";}});
+  const cv=document.getElementById("hero-cv"),x=cv.getContext("2d");
+  let mode="clear",t=0;
+  const m=new Date().getMonth()+1;
+  const musim=m>=3&&m<=5?"semi":m>=6&&m<=8?"panas":m>=9&&m<=11?"gugur":"dingin";
+  const drops=Array.from({length:80},()=>({x:Math.random(),y:Math.random(),s:Math.random()*4+4}));
+  const fall=Array.from({length:22},()=>({x:Math.random(),y:Math.random(),s:Math.random()*.0016+.0008,a:Math.random()*6}));
+  function size(){cv.width=card.clientWidth;cv.height=card.clientHeight;}size();addEventListener("resize",size);
+  function flower(px,py,r,col){x.fillStyle=col;for(let i=0;i<5;i++){const a=i/5*6.28;x.beginPath();x.arc(px+Math.cos(a)*r*.6,py+Math.sin(a)*r*.6,r*.55,0,7);x.fill();}x.fillStyle="#fff3c4";x.beginPath();x.arc(px,py,r*.3,0,7);x.fill();}
+  function cloud(cx,cy,s,alpha){x.fillStyle="rgba(255,255,255,"+alpha+")";x.beginPath();
+    x.ellipse(cx,cy,54*s,21*s,0,0,7);x.ellipse(cx+36*s,cy+6*s,40*s,17*s,0,0,7);
+    x.ellipse(cx-38*s,cy+7*s,38*s,16*s,0,0,7);x.ellipse(cx+8*s,cy-13*s,36*s,18*s,0,0,7);x.fill();}
+  function draw(){t++;const W=cv.width,H=cv.height;if(!W||!H){requestAnimationFrame(draw);return;}
+    const hr=new Date().getHours(),night=hr<6||hr>=19,dusk=hr>=16&&hr<19;
+    const skies=mode==="rain"?["#4a6076","#93a9bc"]:mode==="snow"?["#7e97ad","#dbe7f0"]:mode==="cloud"?["#7e97ad","#cfdde8"]:night?["#0d1830","#2a3d66"]:dusk?["#7a6bb5","#f2a65a"]:["#2f9be8","#a8ddf7"];
+    const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,skies[0]);g.addColorStop(1,skies[1]);
+    x.fillStyle=g;x.fillRect(0,0,W,H);
+    const sx=W*.86,sy=H*.18;
+    const glow=x.createRadialGradient(sx,sy,4,sx,sy,H*.34);
+    glow.addColorStop(0,night?"rgba(253,246,216,.8)":"rgba(255,225,130,.95)");glow.addColorStop(1,"rgba(255,225,130,0)");
+    x.fillStyle=glow;x.beginPath();x.arc(sx,sy,H*.34,0,7);x.fill();
+    x.fillStyle=night?"#fdf6d8":"#ffd94d";x.beginPath();x.arc(sx,sy,H*.09,0,7);x.fill();
+    if(night){x.fillStyle=skies[0];x.beginPath();x.arc(sx+H*.035,sy-H*.025,H*.075,0,7);x.fill();
+      for(let i=0;i<60;i++){x.fillStyle="rgba(255,255,255,"+(.3+.7*Math.abs(Math.sin(t/26+i)))+")";x.fillRect((i*97)%W,(i*53)%(H*.6),2,2);}}
+    cloud(((t*.5)%(W+240))-120,H*.2,Math.max(.5,W/640),.95);
+    cloud(((t*.34+W*.55)%(W+240))-120,H*.36,Math.max(.4,W/820),.82);
+    if(mode==="cloud"||mode==="rain")cloud(((t*.42+W*.3)%(W+240))-120,H*.48,Math.max(.45,W/720),.75);
+    if(mode==="rain"){x.strokeStyle="rgba(220,238,255,.85)";x.lineWidth=2.2;x.lineCap="round";
+      for(const d of drops){const dx=d.x*W,dy=d.y*H;x.beginPath();x.moveTo(dx,dy);x.lineTo(dx-3,dy+15);x.stroke();d.y+=d.s*.004;if(d.y>1.04){d.y=-.04;d.x=Math.random();}}}
+    if(mode==="snow"){x.fillStyle="rgba(255,255,255,.92)";
+      for(const d of drops){x.beginPath();x.arc(d.x*W,d.y*H,2.6,0,7);x.fill();d.y+=d.s*.0016;d.x+=Math.sin(d.y*30)*.0006;if(d.y>1.04){d.y=-.04;d.x=Math.random();}}}
+    requestAnimationFrame(draw);
+  }
+  draw();
+  function apply(code){mode=[71,73,75,77,85,86].includes(code)?"snow":[51,53,55,61,63,65,80,81,82,95,96,99].includes(code)?"rain":[2,3,45,48].includes(code)?"cloud":"clear";}
+  function cuaca(lat,lon){fetch("https://api.open-meteo.com/v1/forecast?latitude="+lat+"&longitude="+lon+"&current=weather_code").then(r=>r.json()).then(d=>apply((d.current&&d.current.weather_code)||0)).catch(()=>{});}
+  if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>cuaca(p.coords.latitude.toFixed(3),p.coords.longitude.toFixed(3)),()=>cuaca(36.94,127.69),{timeout:6000,maximumAge:600000});
+  else cuaca(36.94,127.69);
+})();
 
 /* ===== v3.7: pengingat itinerary native 30 menit sebelum slot =====
    Di dalam APK, daftar slot mendatang dikirim ke AndroidBridge agar alarm

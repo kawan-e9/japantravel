@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.8 — 16 Desember 2026
+- UI v3.6 ditolak pengguna (terasa template AI, tidak Jepang): kembalikan field guide asli v3.5 persis — washi, stempel hanko, tipografi editorial serif, langit hidup dan cuaca masthead. Lapisan UI generik v3.6 dibuang seluruhnya; izin dan pengingat native v3.7 dipertahankan
+- Header sticky diperbaiki sungguhan: padding inset pada WebView (v3.6) tidak menggeser konten web sehingga header bertumpuk status bar/punch hole; sekarang inset sistem diterapkan pada container native FrameLayout, WebView di-layout di area aman. CSS header memakai safe-area untuk browser/PWA
+- APK Japan Travel v3.8 (versionCode 13), kunci tetap Muse yang sama, langsung ditimpa tanpa uninstall
+
 ## 3.7 — 16 Desember 2026
 - Izin optimal jujur (pola Bus Radar) di atas v3.6: hanya izin yang benar dipakai fitur. Lokasi (fine+coarse) untuk Kompas Stasiun GPS — sebelumnya geolocation WebView belum diaktifkan sehingga fitur itu selalu gagal di APK; sekarang diminta saat fitur dipakai
 - Pengingat itinerary 30 menit jadi notifikasi native sungguhan (sebelumnya hanya toast+getar saat aplikasi terbuka): POST_NOTIFICATIONS + SCHEDULE_EXACT_ALARM + RECEIVE_BOOT_COMPLETED + VIBRATE, alarm dipasang ulang sesudah restart/ganti jam/update, widget hitung mundur ikut disegarkan. Tanpa izin alarm exact, alarm inexact tetap dipasang dan bisa terlambat beberapa menit
