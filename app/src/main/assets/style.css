@@ -1234,3 +1234,44 @@ nav.pill-dock button.dock-more{
   letter-spacing:1px;
 }
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));}
+
+/* ===== v3.9 · efek khas Jepang, ringan =====
+   Pintu shoji terbuka saat aplikasi dibuka, sapuan shoji halus saat
+   pindah tab, asap onsen tipis dan siluet shinkansen di masthead.
+   Semua dekoratif, pointer-events none, hormati reduced-motion. */
+.shoji-gate{position:fixed;inset:0;z-index:200;pointer-events:none;display:flex}
+.shoji-panel{flex:1;background:
+  repeating-linear-gradient(to right, transparent 0 54px, rgba(90,64,40,.55) 54px 58px),
+  repeating-linear-gradient(to bottom, transparent 0 54px, rgba(90,64,40,.55) 54px 58px),
+  linear-gradient(180deg,#F7F2E4,#EFE7D3);
+  border-right:6px solid #5A4028;
+  transition:transform .95s cubic-bezier(.7,0,.2,1);}
+.shoji-right{border-right:none;border-left:6px solid #5A4028}
+.shoji-gate.open .shoji-left{transform:translateX(-102%)}
+.shoji-gate.open .shoji-right{transform:translateX(102%)}
+.shoji-seal{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+  font-family:var(--serif);font-weight:900;letter-spacing:.3em;color:#FAF7F0;
+  background:var(--hanko);padding:10px 8px 10px 14px;border-radius:3px;
+  transition:opacity .35s ease;}
+.shoji-gate.open .shoji-seal{opacity:0}
+.shoji-gate.wipe .shoji-panel{transition-duration:.38s}
+.shoji-gate.wipe:not(.open) .shoji-left{transform:translateX(-38%)}
+.shoji-gate.wipe:not(.open) .shoji-right{transform:translateX(38%)}
+.onsen-steam{position:absolute;right:64px;bottom:26px;width:54px;height:74px;pointer-events:none;z-index:1}
+.onsen-steam i{position:absolute;bottom:0;width:10px;height:44px;border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(250,247,240,.75), rgba(250,247,240,0) 70%);
+  filter:blur(3px);opacity:0;animation:onsen-rise 5.5s ease-in-out infinite}
+.onsen-steam i:nth-child(1){left:4px}
+.onsen-steam i:nth-child(2){left:22px;animation-delay:1.8s;height:56px}
+.onsen-steam i:nth-child(3){left:40px;animation-delay:3.6s}
+@keyframes onsen-rise{0%{transform:translateY(8px) scaleX(1);opacity:0}
+  30%{opacity:.55}100%{transform:translateY(-30px) scaleX(1.7);opacity:0}}
+.shinkansen-sil{position:absolute;left:0;bottom:4px;width:230px;height:26px;
+  fill:var(--sumi);opacity:.16;pointer-events:none;z-index:1;
+  animation:shinkansen-pass 26s linear infinite}
+@keyframes shinkansen-pass{0%{transform:translateX(-110%)}55%{transform:translateX(190%)}100%{transform:translateX(190%)}}
+body.battery-saver .onsen-steam,body.battery-saver .shinkansen-sil,body.battery-saver .shoji-gate{display:none !important}
+@media (prefers-reduced-motion: reduce){
+  .shoji-gate{display:none !important}
+  .onsen-steam i,.shinkansen-sil{animation:none !important}
+}

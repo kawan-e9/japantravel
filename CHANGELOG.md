@@ -2,6 +2,7 @@
 
 ## 3.9 — 16 Desember 2026
 - Header masthead tidak lagi sticky atas permintaan pengguna: ikut tergeser hilang saat scroll ke bawah, ruang baca jadi lega. Pemilih hari tetap sticky ramping di atas (safe-area) agar ganti hari tetap mudah diakses
+- Efek khas Jepang ringan: pintu shoji terbuka saat aplikasi dibuka, sapuan shoji halus saat pindah tab, asap onsen tipis dan siluet shinkansen melintas pelan di masthead; hormati reduced-motion dan mode hemat baterai
 - Navigasi bawah dirombak ringkas: satu baris ikon+label (kanji ganda dibuang), garis atas matcha tipis, dock ramping safe-area aman, gaya washi field guide dipertahankan
 - Offset scroll ke detail hari disesuaikan (hanya tinggi pemilih hari, header tidak lagi dihitung). UI washi field guide v3.5 dipertahankan persis
 - APK Japan Travel v3.9 (versionCode 14), kunci tetap Muse yang sama, langsung ditimpa tanpa uninstall
