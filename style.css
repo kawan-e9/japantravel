@@ -1235,9 +1235,10 @@ nav.pill-dock button.dock-more{
 }
 body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));}
 
-/* ===== v3.9 · efek khas Jepang, ringan =====
-   Pintu shoji terbuka saat aplikasi dibuka, sapuan shoji halus saat
-   pindah tab, asap onsen tipis dan siluet shinkansen di masthead.
+/* ===== v3.10 · efek khas Jepang, ringan =====
+   Pintu shoji/ryokan terbuka hanya saat aplikasi dibuka (v3.10:
+   sapuan shoji pindah tab dihapus atas permintaan pengguna), asap
+   onsen tipis dan siluet shinkansen di masthead tetap.
    Semua dekoratif, pointer-events none, hormati reduced-motion. */
 .shoji-gate{position:fixed;inset:0;z-index:200;pointer-events:none;display:flex}
 .shoji-panel{flex:1;background:
@@ -1254,9 +1255,6 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));}
   background:var(--hanko);padding:10px 8px 10px 14px;border-radius:3px;
   transition:opacity .35s ease;}
 .shoji-gate.open .shoji-seal{opacity:0}
-.shoji-gate.wipe .shoji-panel{transition-duration:.38s}
-.shoji-gate.wipe:not(.open) .shoji-left{transform:translateX(-38%)}
-.shoji-gate.wipe:not(.open) .shoji-right{transform:translateX(38%)}
 .onsen-steam{position:absolute;right:64px;bottom:26px;width:54px;height:74px;pointer-events:none;z-index:1}
 .onsen-steam i{position:absolute;bottom:0;width:10px;height:44px;border-radius:50%;
   background:radial-gradient(ellipse at center, rgba(250,247,240,.75), rgba(250,247,240,0) 70%);

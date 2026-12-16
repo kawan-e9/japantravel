@@ -2275,18 +2275,9 @@ window.addEventListener("resize", syncHeaderHeight);
 window.addEventListener("orientationchange", () => setTimeout(syncHeaderHeight, 60));
 if (window.ResizeObserver) new ResizeObserver(syncHeaderHeight).observe(document.querySelector("header"));
 
-let _shojiBusy=false;
-function shojiWipe(){
-  const g=document.getElementById("shoji-gate");
-  if(!g||_shojiBusy||document.body.classList.contains("battery-saver")) return;
-  if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  _shojiBusy=true;
-  g.style.display="flex"; g.classList.add("wipe"); g.classList.remove("open");
-  requestAnimationFrame(()=>requestAnimationFrame(()=>g.classList.add("open")));
-  setTimeout(()=>{g.style.display="none";g.classList.remove("wipe");_shojiBusy=false;},460);
-}
 function switchPage(p){
-  if(document.getElementById(p)&&st.page!==p) shojiWipe();
+  /* v3.10: pindah tab/tombol tanpa efek shoji — pintu ryokan hanya
+     terbuka sekali saat aplikasi dibuka (lihat listener load di bawah) */
   if (!document.getElementById(p)) p = "page-schedule";
   st.page = p;
   document.querySelectorAll("section.page").forEach(el=> el.classList.remove("active"));
@@ -3333,7 +3324,7 @@ renderAll();
   }catch(e){}
 })();
 
-/* v3.9: pintu shoji terbuka saat aplikasi dibuka */
+/* v3.10: pintu shoji/ryokan terbuka hanya saat aplikasi dibuka, tidak di tombol/pindah tab */
 window.addEventListener("load",()=>{
   const g=document.getElementById("shoji-gate");
   if(!g) return;

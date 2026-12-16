@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.10 — 16 Desember 2026
+- Efek pintu ryokan/shoji cukup di awal aplikasi saja atas permintaan pengguna: sapuan shoji saat pindah tab/tombol dihapus (`shojiWipe()` dan CSS `.wipe` dibuang), pindah tab sekarang langsung tanpa gerbang. Pembuka shoji saat aplikasi dibuka, asap onsen halus, siluet shinkansen halus, UI washi field guide v3.5, header ikut scroll, dan navigasi bawah ringkas dipertahankan
+- APK Japan Travel v3.10 (versionCode 15), kunci tetap Muse yang sama dengan v3.5–v3.9, langsung ditimpa tanpa uninstall
+
 ## 3.9 — 16 Desember 2026
 - Header masthead tidak lagi sticky atas permintaan pengguna: ikut tergeser hilang saat scroll ke bawah, ruang baca jadi lega. Pemilih hari tetap sticky ramping di atas (safe-area) agar ganti hari tetap mudah diakses
 - Efek khas Jepang ringan: pintu shoji terbuka saat aplikasi dibuka, sapuan shoji halus saat pindah tab, asap onsen tipis dan siluet shinkansen melintas pelan di masthead; hormati reduced-motion dan mode hemat baterai
