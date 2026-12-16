@@ -1177,3 +1177,60 @@ header{
 }
 html{scroll-padding-top:calc(var(--hdr-h,76px) + 8px);}
 .days-sticky{top:var(--hdr-h,76px);}
+
+/* ===== v3.9 · header ikut scroll, ruang lega =====
+   Header masthead tidak lagi sticky: ikut tergeser hilang saat scroll
+   ke bawah. Pemilih hari tetap sticky ramping di atas (safe-area)
+   agar ganti hari tetap mudah tanpa memakan ruang. UI washi v3.5 utuh. */
+header{
+  position:static;
+  top:auto;
+}
+.days-sticky{
+  top:env(safe-area-inset-top,0px);
+}
+html{scroll-padding-top:64px;}
+#day-detail{scroll-margin-top:64px;}
+
+/* ===== v3.9 · dock bawah ringkas =====
+   Satu baris ikon+label saja (kanji ::before dibuang), garis atas
+   matcha tipis, tinggi ramping, safe-area bawah aman. Washi utuh. */
+.dock-wrap{
+  bottom:calc(8px + env(safe-area-inset-bottom,0px));
+  left:10px; right:10px;
+}
+nav.pill-dock{
+  border:1.5px solid var(--ink);
+  border-top:3px solid var(--matcha);
+  border-radius:4px;
+  background:var(--paper);
+  box-shadow:0 6px 18px rgba(28,27,24,.18);
+  padding:4px 6px;
+  gap:2px;
+  max-width:480px;
+}
+nav.pill-dock button.dock-item{
+  padding:5px 4px 4px;
+  border-radius:3px;
+  gap:2px;
+  font-size:10.5px;
+  line-height:1.15;
+  min-height:48px;
+  justify-content:center;
+}
+nav.pill-dock button.dock-item .d-lbl::before{content:none !important; display:none !important;}
+nav.pill-dock button.dock-item .zen-ico{width:20px; height:20px;}
+nav.pill-dock button.dock-item.active{
+  background:var(--tatami);
+  color:var(--hanko);
+  box-shadow:inset 0 3px 0 var(--hanko);
+}
+nav.pill-dock button.dock-more{
+  width:40px; height:40px;
+  border-radius:3px;
+  border:1px solid var(--rule);
+  background:transparent;
+  font-size:14px;
+  letter-spacing:1px;
+}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));}

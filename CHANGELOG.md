@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.9 — 16 Desember 2026
+- Header masthead tidak lagi sticky atas permintaan pengguna: ikut tergeser hilang saat scroll ke bawah, ruang baca jadi lega. Pemilih hari tetap sticky ramping di atas (safe-area) agar ganti hari tetap mudah diakses
+- Navigasi bawah dirombak ringkas: satu baris ikon+label (kanji ganda dibuang), garis atas matcha tipis, dock ramping safe-area aman, gaya washi field guide dipertahankan
+- Offset scroll ke detail hari disesuaikan (hanya tinggi pemilih hari, header tidak lagi dihitung). UI washi field guide v3.5 dipertahankan persis
+- APK Japan Travel v3.9 (versionCode 14), kunci tetap Muse yang sama, langsung ditimpa tanpa uninstall
+
 ## 3.8 — 16 Desember 2026
 - UI v3.6 ditolak pengguna (terasa template AI, tidak Jepang): kembalikan field guide asli v3.5 persis — washi, stempel hanko, tipografi editorial serif, langit hidup dan cuaca masthead. Lapisan UI generik v3.6 dibuang seluruhnya; izin dan pengingat native v3.7 dipertahankan
 - Header sticky diperbaiki sungguhan: padding inset pada WebView (v3.6) tidak menggeser konten web sehingga header bertumpuk status bar/punch hole; sekarang inset sistem diterapkan pada container native FrameLayout, WebView di-layout di area aman. CSS header memakai safe-area untuk browser/PWA

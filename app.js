@@ -2351,9 +2351,8 @@ document.body.addEventListener("click", e=>{
     if (st.page !== "page-schedule") switchPage("page-schedule");
     requestAnimationFrame(()=>{
       const detail = document.getElementById("day-detail");
-      const hdr = document.querySelector("header");
       const bar = document.getElementById("day-chips-top");
-      const off = (hdr ? hdr.offsetHeight : 76) + (bar ? bar.offsetHeight + 8 : 58);
+      const off = bar ? bar.offsetHeight + 8 : 58;
       if (detail) window.scrollTo({ top: detail.getBoundingClientRect().top + window.scrollY - off, behavior: "smooth" });
     });
   }
@@ -2375,9 +2374,8 @@ document.body.addEventListener("click", e=>{
     const q = b.dataset.q;
     const goDetail = () => requestAnimationFrame(()=>{
       const detail = document.getElementById("day-detail");
-      const hdr = document.querySelector("header");
       const bar = document.getElementById("day-chips-top");
-      const off = (hdr ? hdr.offsetHeight : 76) + (bar ? bar.offsetHeight + 8 : 58);
+      const off = bar ? bar.offsetHeight + 8 : 58;
       if (detail) window.scrollTo({ top: detail.getBoundingClientRect().top + window.scrollY - off, behavior:"smooth" });
     });
     if (q === "today") {
