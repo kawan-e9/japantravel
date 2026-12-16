@@ -1,5 +1,5 @@
 /* Japan Winter Field Guide — offline cache (stale-while-revalidate) */
-const CACHE = "japan-winter-guide-v312-efek-jepang";
+const CACHE = "japan-winter-guide-v313-ornamen-jepang";
 const CORE = ["./", "./index.html", "./style.css", "./app.js", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {

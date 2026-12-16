@@ -1347,3 +1347,113 @@ body.battery-saver .yuki-fall{display:none !important}
   .onsen-steam i,.shinkansen-sil,.noren i,.chochin,.jp-masthead::after{animation:none !important}
   .onsen-steam i{opacity:.5}.shinkansen-sil{transform:translateX(60%)}
 }
+
+/* ===== v3.13 · ornamen Jepang tegas, keluar di seluruh aplikasi =====
+   Keluhan pengguna: ornamen v3.12 masih belum keluar, shinkansen juga.
+   Sebab: ornamen hanya di masthead (di bawah kartu akses cepat),
+   kecil di tepi/bawah, shinkansen hanya terlihat 4,5 dari 12 detik.
+   Sekarang: panggung ornamen di header paling atas (langsung terlihat
+   saat aplikasi dibuka, torii + lampion + shinkansen melintas +
+   kanji), masthead jadi panggung besar Fuji/matahari, torii besar,
+   noren & chochin diperbesar, onsen diperbesar, shinkansen BESAR
+   melintas hampir terus (jeda singkat), sakura lebih besar/banyak,
+   seigaiha lebih tinggi, asanoha di latar seluruh aplikasi, hanko
+   dan seigaiha di kartu/dock. Teks tetap di atas (z-index) dan
+   ornamen di area kosong/bawah, tidak menutup isi. */
+body{
+  background-image:
+    radial-gradient(circle at 50% 0, rgba(182,54,43,.10), transparent 340px),
+    repeating-linear-gradient(30deg, rgba(22,50,74,.055) 0 1.5px, transparent 1.5px 34px),
+    repeating-linear-gradient(150deg, rgba(22,50,74,.055) 0 1.5px, transparent 1.5px 34px),
+    repeating-linear-gradient(90deg, rgba(22,50,74,.04) 0 1.5px, transparent 1.5px 34px);
+}
+/* --- panggung header: terlihat seketika --- */
+.jp-header-stage{position:relative;height:58px;margin:8px -2px 2px;overflow:hidden;
+  border-top:2px solid var(--ink);border-bottom:3px double var(--ink);
+  background:
+    radial-gradient(circle at 88% 30%, rgba(182,54,43,.9) 0 17px, rgba(182,54,43,.16) 18px 25px, transparent 26px),
+    linear-gradient(180deg, rgba(22,50,74,.10), rgba(22,50,74,.02) 70%),
+    repeating-linear-gradient(30deg, rgba(22,50,74,.07) 0 1px, transparent 1px 22px);}
+.jp-header-stage::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:4px;
+  background:repeating-linear-gradient(to right,rgba(28,27,24,.75) 0 16px,transparent 16px 27px)}
+.jp-header-torii{position:absolute;left:8px;bottom:6px;width:52px;height:48px;fill:#B6362B;
+  filter:drop-shadow(2px 2px 0 rgba(28,27,24,.18))}
+.jp-header-lantern{position:absolute;left:72px;top:5px;width:30px;height:38px;border-radius:46%;
+  background:radial-gradient(ellipse at 50% 42%,#FFE9B8,#F2B45C 62%,#D98A35);
+  box-shadow:0 0 16px 5px rgba(242,180,92,.65),inset 0 0 0 1.5px rgba(160,90,30,.55);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:900;font-size:15px;color:#7A3B12;
+  transform-origin:top center;animation:chochin-sway 5s ease-in-out infinite alternate}
+.jp-header-shinkansen{position:absolute;left:0;bottom:8px;width:min(430px,88%);height:44px;
+  fill:rgba(22,50,74,.95);filter:drop-shadow(3px 3px 0 rgba(182,54,43,.28));
+  animation:shinkansen-pass 7s linear infinite}
+.jp-header-shinkansen .shink-stripe{fill:#B6362B}
+.jp-header-shinkansen .shink-win{fill:#FAF7F0}
+.jp-header-kanji{position:absolute;right:8px;bottom:12px;font-family:var(--serif);
+  font-weight:900;font-size:11px;letter-spacing:.28em;color:var(--hanko);
+  background:rgba(250,247,240,.82);padding:2px 6px;border:1.5px solid var(--hanko);border-radius:3px}
+/* --- masthead panggung besar --- */
+.jp-masthead{padding:58px 18px 118px;min-height:340px;
+  background:
+    radial-gradient(circle at 82% 24%, rgba(182,54,43,.95) 0 58px, rgba(182,54,43,.16) 59px 78px, transparent 79px),
+    repeating-linear-gradient(30deg, rgba(22,50,74,.06) 0 1.5px, transparent 1.5px 36px),
+    repeating-linear-gradient(150deg, rgba(22,50,74,.06) 0 1.5px, transparent 1.5px 36px),
+    linear-gradient(180deg, var(--paper), var(--washi));
+  border:2px solid var(--ink)}
+.jp-masthead::after{height:42px;opacity:1;background-size:56px 28px,56px 28px;
+  background-position:0 0,28px 14px;animation:seigaiha-flow 7s linear infinite}
+.fuji-sil{position:absolute;right:-18px;bottom:30px;width:min(330px,78%);height:auto;z-index:0;
+  pointer-events:none;opacity:.92}
+.fuji-sun{fill:rgba(182,54,43,.88)}
+.fuji-body{fill:rgba(22,50,74,.82)}
+.fuji-snow{fill:#FAF7F0}
+.noren i{width:46px;height:48px;font-size:18px;border-radius:0 0 4px 4px;
+  box-shadow:inset 0 -6px 0 rgba(250,247,240,.22)}
+.chochin{width:46px;height:66px}
+.chochin span{top:16px;height:48px;font-size:20px;
+  box-shadow:0 0 26px 9px rgba(242,180,92,.7),inset 0 0 0 2px rgba(160,90,30,.55)}
+.chochin-l{left:14px}.chochin-r{right:14px}
+.torii-sil{left:10px;bottom:38px;width:118px;height:109px;fill:#B6362B;z-index:2;
+  filter:drop-shadow(3px 3px 0 rgba(28,27,24,.2))}
+.onsen-basin{right:18px;bottom:44px;width:118px;height:34px;border-width:3.5px;z-index:2}
+.onsen-basin span{font-size:24px;transform:translateY(-14px);padding:2px 6px}
+.onsen-steam{right:26px;bottom:72px;width:108px;height:150px;z-index:2}
+.onsen-steam i{width:26px;height:104px;filter:blur(3px);
+  background:radial-gradient(ellipse at center, rgba(70,110,128,.78), rgba(70,110,128,0) 68%)}
+.onsen-steam i:nth-child(2){left:26px;height:132px}
+.onsen-steam i:nth-child(3){left:50px;height:114px}
+.onsen-steam i:nth-child(4){left:74px;height:140px}
+.onsen-steam i:nth-child(5){left:92px;height:96px}
+.shinkansen-track{bottom:16px;height:5px;
+  background:repeating-linear-gradient(to right,rgba(28,27,24,.85) 0 18px,transparent 18px 30px)}
+.shinkansen-sil{bottom:20px;width:min(560px,96%);height:70px;opacity:1;z-index:3;
+  fill:rgba(22,50,74,.97);filter:drop-shadow(4px 4px 0 rgba(182,54,43,.3));
+  animation:shinkansen-pass 7s linear infinite}
+@keyframes shinkansen-pass{0%{transform:translateX(-112%)}68%{transform:translateX(178%)}100%{transform:translateX(178%)}}
+.sakura-fall i{width:17px;height:14px}
+.sakura-fall i:nth-child(2){width:14px}.sakura-fall i:nth-child(4){width:13px}
+.sakura-fall i:nth-child(6){width:15px}.sakura-fall i:nth-child(7){width:13px}
+.yuki-fall i{width:7px;height:7px}
+.jp-hanko-big{font-size:22px;padding:9px 10px;transform:rotate(-4deg)}
+.jp-vertical{font-size:23px}
+/* --- seluruh aplikasi --- */
+.enso-bar{background:
+  radial-gradient(circle at 50% 100%, transparent 58%, rgba(36,71,54,.35) 59%, rgba(36,71,54,.35) 64%, transparent 65%),
+  var(--paper);background-size:44px 22px,auto;border:1.5px solid var(--ink)}
+.card{border-top:4px solid var(--hanko)}
+.card-lbl{letter-spacing:.2em}
+nav.pill-dock{border-top:5px solid var(--hanko);
+  background:linear-gradient(180deg, rgba(182,54,43,.08), transparent 55%),var(--paper)}
+.day-chip.active{box-shadow:2px 2px 0 rgba(182,54,43,.45)}
+body.battery-saver .jp-header-stage{display:none !important}
+@media (prefers-reduced-motion: reduce){
+  .jp-header-shinkansen{animation:none !important;transform:translateX(38%)}
+  .jp-header-lantern{animation:none !important}
+  .shinkansen-sil{transform:translateX(30%)}
+}
+@media (max-width:430px){
+  .jp-masthead{padding:54px 14px 112px;min-height:330px}
+  .torii-sil{width:96px;height:88px}
+  .onsen-basin{width:96px}.onsen-steam{right:14px}
+  .jp-header-kanji{display:none}
+}

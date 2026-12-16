@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.13 — 16 Desember 2026
+- Ornamen Jepang dibuat tegas dan keluar di seluruh aplikasi atas keluhan pengguna (v3.12 masih belum keluar, shinkansen juga): panggung ornamen baru di header paling atas yang langsung terlihat saat aplikasi dibuka — torii vermillion, lampion chochin menyala, shinkansen besar melintas, kanji 新幹線・温泉・桜 — karena ornamen masthead saja berada di bawah kartu akses cepat
+- Masthead jadi panggung besar: latar Gunung Fuji bersalju + matahari hanko, torii besar, noren dan lampion diperbesar, bak onsen ♨ dan asap diperbesar, shinkansen BESAR pekat indigo bergaris hanko melintas tiap 7 detik dengan jeda singkat (sebelumnya hanya terlihat 4,5 dari 12 detik), sakura/salju lebih besar, seigaiha lebih tinggi, asanoha di latar masthead dan seluruh aplikasi, hanko diperbesar
+- Seluruh aplikasi: latar asanoha, enso-bar bermotif seigaiha, kartu berbingkai hanko, dock bergaris hanko. Teks tetap di atas ornamen (z-index) dan ornamen di area kosong/bawah agar tidak menutup isi; pintu shoji tetap hanya saat aplikasi dibuka; reduced-motion dan hemat baterai dihormati
+- APK Japan Travel v3.13 (versionCode 18), kunci tetap Muse yang sama, langsung ditimpa tanpa uninstall
+
 ## 3.12 — 16 Desember 2026
 - Efek Jepang masthead dibuat kelihatan atas keluhan pengguna (asap onsen putih di washi terang dan shinkansen opacity 0,16 lewat 26 detik sekali memang nyaris tak terlihat): asap onsen biru-abu jelas di atas bak ♨, shinkansen pekat bergaris hanko berjendela lewat tiap 12 detik di atas rel
 - Efek Jepang baru yang elegan: noren 冬旅案内 bergoyang di atas masthead, dua lampion chochin 冬/旅 menyala bergoyang, torii vermillion, kelopak sakura jatuh, salju halus musim dingin, gelombang seigaiha mengalir di dasar masthead
