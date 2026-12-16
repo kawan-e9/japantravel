@@ -3207,3 +3207,30 @@ renderAll();
 
 
 /* v3.6: animasi cuaca di kartu masthead dihapus, diganti siluet Fuji statis di CSS. */
+
+/* ===== v3.7: pengingat itinerary native 30 menit sebelum slot =====
+   Di dalam APK, daftar slot mendatang dikirim ke AndroidBridge agar alarm
+   + notifikasi berbunyi walau aplikasi tertutup. Di browser biasa blok ini
+   diam saja; toast pengingat dalam aplikasi tetap jalan seperti sebelumnya.
+   Jam slot memakai zona waktu HP (Korea/Jepang sama-sama UTC+9). */
+(function(){
+  try{
+    if(!(window.AndroidBridge && window.AndroidBridge.scheduleReminders)) return;
+    const MONTHS={Jan:0,Feb:1,Mar:2,Apr:3,Mei:4,Jun:5,Jul:6,Agu:7,Sep:8,Okt:9,Nov:10,Des:11};
+    const now=Date.now(), out=[];
+    (typeof DAYS!=="undefined"?DAYS:[]).forEach(day=>{
+      const m=String(day.dt||"").match(/(\d+)\s+([A-Za-z]+)\s+(\d{4})/);
+      if(!m || !(m[2] in MONTHS)) return;
+      (day.slots||[]).forEach(slot=>{
+        const t=String(slot.t||"").match(/(\d{1,2})\.(\d{2})/);
+        if(!t) return;
+        const start=new Date(+m[3],MONTHS[m[2]],+m[1],+t[1],+t[2],0,0).getTime();
+        const at=start-30*60000;
+        if(at>now) out.push({id:String(slot.id||slot.n),at:at,
+          title:"⏰ 30 menit lagi: "+slot.n,
+          body:"Hari "+day.d+" · "+day.dt+" · mulai "+String(slot.t).split("-")[0]});
+      });
+    });
+    window.AndroidBridge.scheduleReminders(JSON.stringify(out));
+  }catch(e){}
+})();

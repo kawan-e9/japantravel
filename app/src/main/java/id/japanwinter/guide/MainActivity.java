@@ -2,12 +2,16 @@ package id.japanwinter.guide;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.AlarmManager;
+import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.ContentValues;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
@@ -15,11 +19,14 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Message;
+import android.os.PowerManager;
 import android.provider.MediaStore;
+import android.provider.Settings;
 import android.util.Base64;
 import android.view.View;
 import android.view.WindowInsets;
 import android.view.Window;
+import android.webkit.GeolocationPermissions;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -40,6 +47,10 @@ import java.io.OutputStream;
 public class MainActivity extends Activity {
     private static final int REQ_FILE_CHOOSER = 1001;
     private static final int REQ_WRITE_STORAGE = 1002;
+    private static final int REQ_LOCATION = 2001;
+    private static final int REQ_RUNTIME_PERMS = 2002;
+    private String pendingGeoOrigin;
+    private GeolocationPermissions.Callback pendingGeoCallback;
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
     private String pendingFileName;
@@ -86,7 +97,11 @@ public class MainActivity extends Activity {
         settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setJavaScriptCanOpenWindowsAutomatically(true);
         settings.setSupportMultipleWindows(true);
-        settings.setUserAgentString(settings.getUserAgentString() + " JapanTravelApp/3.6");
+        settings.setUserAgentString(settings.getUserAgentString() + " JapanTravelApp/3.7");
+        // v3.7: Kompas Stasiun memakai navigator.geolocation; tanpa ini
+        // fitur GPS selalu gagal di dalam APK. Izin Android-nya diminta
+        // saat fitur dipakai / lewat panduan izin, bukan diam-diam.
+        settings.setGeolocationEnabled(true);
 
         webView.addJavascriptInterface(new Bridge(), "AndroidBridge");
 
@@ -104,6 +119,20 @@ public class MainActivity extends Activity {
         });
 
         webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public void onGeolocationPermissionsShowPrompt(String origin,
+                    GeolocationPermissions.Callback callback) {
+                if (hasLocationPermission()) {
+                    callback.invoke(origin, true, false);
+                } else {
+                    pendingGeoOrigin = origin;
+                    pendingGeoCallback = callback;
+                    requestPermissions(new String[]{
+                            Manifest.permission.ACCESS_FINE_LOCATION,
+                            Manifest.permission.ACCESS_COARSE_LOCATION}, REQ_LOCATION);
+                }
+            }
+
             @Override
             public boolean onShowFileChooser(WebView view, ValueCallback<Uri[]> callback,
                                              FileChooserParams params) {
@@ -150,10 +179,131 @@ public class MainActivity extends Activity {
         });
 
         applyBarColors(false);
+        maybeShowPermissionGuide();
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState);
         } else {
             webView.loadUrl("file:///android_asset/index.html");
+        }
+    }
+
+
+    private boolean hasLocationPermission() {
+        return checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)
+                        == PackageManager.PERMISSION_GRANTED
+                || checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION)
+                        == PackageManager.PERMISSION_GRANTED;
+    }
+
+    /**
+     * Panduan izin sekali jalan (v3.7, pola Bus Radar): hanya izin yang
+     * benar dipakai fitur aplikasi ini — notifikasi + alarm untuk
+     * pengingat itinerary 30 menit, lokasi untuk Kompas Stasiun, dan
+     * baterai tidak dibatasi agar vivo tidak menunda pengingat/widget.
+     * Ditunda 7 hari bila pengguna memilih "Nanti"; semua fitur lain
+     * tetap jalan tanpa izin-izin ini.
+     */
+    private void maybeShowPermissionGuide() {
+        final boolean notifMissing = Build.VERSION.SDK_INT >= 33
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                        != PackageManager.PERMISSION_GRANTED;
+        final boolean locationMissing = !hasLocationPermission();
+        AlarmManager alarms = (AlarmManager) getSystemService(Context.ALARM_SERVICE);
+        final boolean exactMissing = alarms != null
+                && !ReminderScheduler.exactAllowed(alarms);
+        PowerManager pm = (PowerManager) getSystemService(Context.POWER_SERVICE);
+        final boolean batteryMissing = pm != null
+                && !pm.isIgnoringBatteryOptimizations(getPackageName());
+        if (!notifMissing && !locationMissing && !exactMissing && !batteryMissing) return;
+        final SharedPreferences prefs =
+                getSharedPreferences("permission_guide", Context.MODE_PRIVATE);
+        if (System.currentTimeMillis() < prefs.getLong("snoozeUntil", 0L)) return;
+
+        StringBuilder msg = new StringBuilder(
+                "Agar pengingat itinerary berbunyi 30 menit sebelum jadwal "
+                + "dan Kompas Stasiun bisa memakai GPS, izinkan yang perlu saja:\n");
+        int n = 0;
+        if (notifMissing) msg.append("\n").append(++n)
+                .append(". Notifikasi: pengingat perjalanan di luar aplikasi.");
+        if (locationMissing) msg.append("\n").append(++n)
+                .append(". Lokasi: jarak & arah stasiun dari posisimu (hanya saat fitur dibuka).");
+        if (exactMissing) msg.append("\n").append(++n)
+                .append(". Alarm & pengingat: agar pengingat tepat waktu, tidak ditunda sistem.");
+        if (batteryMissing) msg.append("\n").append(++n)
+                .append(". Baterai: pilih \"Tidak dibatasi\" agar HP (terutama vivo) tidak menunda pengingat/widget.");
+        msg.append("\n\nTanpa izin ini aplikasi tetap jalan; pengingat hanya tampil saat aplikasi terbuka.");
+
+        AlertDialog.Builder b = new AlertDialog.Builder(this)
+                .setTitle("Izin pengingat & kompas stasiun")
+                .setMessage(msg.toString())
+                .setNegativeButton("Nanti", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) {
+                        prefs.edit().putLong("snoozeUntil",
+                                System.currentTimeMillis() + 7L * 24 * 3600_000L).apply();
+                    }
+                });
+        final boolean runtimeMissing = notifMissing || locationMissing;
+        if (runtimeMissing) {
+            b.setPositiveButton("Izinkan notifikasi & lokasi",
+                    new DialogInterface.OnClickListener() {
+                        @Override public void onClick(DialogInterface d, int w) {
+                            java.util.List<String> perms = new java.util.ArrayList<String>();
+                            if (notifMissing) perms.add(Manifest.permission.POST_NOTIFICATIONS);
+                            if (locationMissing) {
+                                perms.add(Manifest.permission.ACCESS_FINE_LOCATION);
+                                perms.add(Manifest.permission.ACCESS_COARSE_LOCATION);
+                            }
+                            requestPermissions(perms.toArray(new String[0]),
+                                    REQ_RUNTIME_PERMS);
+                        }
+                    });
+            if (exactMissing || batteryMissing) {
+                b.setNeutralButton(exactMissing ? "Buka izin alarm" : "Pengaturan baterai",
+                        new DialogInterface.OnClickListener() {
+                            @Override public void onClick(DialogInterface d, int w) {
+                                if (exactMissing) openExactAlarmSettings();
+                                else openBatterySettings();
+                            }
+                        });
+            }
+        } else {
+            if (exactMissing) {
+                b.setPositiveButton("Buka izin alarm", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) {
+                        openExactAlarmSettings();
+                    }
+                });
+            }
+            if (batteryMissing) {
+                b.setNeutralButton("Pengaturan baterai", new DialogInterface.OnClickListener() {
+                    @Override public void onClick(DialogInterface d, int w) {
+                        openBatterySettings();
+                    }
+                });
+            }
+        }
+        // Tampilkan sesudah layar utama siap, jangan menabrak muatan awal.
+        new android.os.Handler(android.os.Looper.getMainLooper())
+                .postDelayed(new Runnable() {
+                    @Override public void run() { if (!isFinishing()) b.show(); }
+                }, 2500);
+    }
+
+    private void openExactAlarmSettings() {
+        try {
+            startActivity(new Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                    Uri.parse("package:" + getPackageName())));
+        } catch (Exception ignored) {}
+    }
+
+    private void openBatterySettings() {
+        try {
+            startActivity(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                    Uri.parse("package:" + getPackageName())));
+        } catch (Exception ignored) {
+            try {
+                startActivity(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS));
+            } catch (Exception ignored2) {}
         }
     }
 
@@ -272,6 +422,11 @@ public class MainActivity extends Activity {
     public void onRequestPermissionsResult(int requestCode, String[] permissions,
                                            int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == REQ_LOCATION && pendingGeoCallback != null) {
+            pendingGeoCallback.invoke(pendingGeoOrigin, hasLocationPermission(), false);
+            pendingGeoOrigin = null;
+            pendingGeoCallback = null;
+        }
         if (requestCode == REQ_WRITE_STORAGE && pendingBytes != null) {
             if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
                 saveToDownloads(pendingFileName, pendingMime, pendingBytes);
@@ -362,6 +517,12 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 toast("Gagal menyimpan file: " + e.getMessage());
             }
+        }
+
+        /** Daftar pengingat itinerary (JSON) dari app.js untuk alarm native. */
+        @JavascriptInterface
+        public void scheduleReminders(String json) {
+            ReminderScheduler.scheduleAll(MainActivity.this, json);
         }
 
         @JavascriptInterface

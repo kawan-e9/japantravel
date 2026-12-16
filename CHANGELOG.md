@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.7 — 16 Desember 2026
+- Izin optimal jujur (pola Bus Radar) di atas v3.6: hanya izin yang benar dipakai fitur. Lokasi (fine+coarse) untuk Kompas Stasiun GPS — sebelumnya geolocation WebView belum diaktifkan sehingga fitur itu selalu gagal di APK; sekarang diminta saat fitur dipakai
+- Pengingat itinerary 30 menit jadi notifikasi native sungguhan (sebelumnya hanya toast+getar saat aplikasi terbuka): POST_NOTIFICATIONS + SCHEDULE_EXACT_ALARM + RECEIVE_BOOT_COMPLETED + VIBRATE, alarm dipasang ulang sesudah restart/ganti jam/update, widget hitung mundur ikut disegarkan. Tanpa izin alarm exact, alarm inexact tetap dipasang dan bisa terlambat beberapa menit
+- Dialog panduan izin sekali jalan (tunda 7 hari bila "Nanti") termasuk baterai "Tidak dibatasi" opsional agar vivo tidak menunda pengingat/widget. Tanpa izin kamera/galeri (pemilih foto sistem cukup), tanpa lokasi latar belakang, tanpa foreground service
+- APK Japan Travel v3.7 (versionCode 12), kunci tetap Muse yang sama dengan v3.5/v3.6, langsung ditimpa tanpa uninstall
+
 ## 3.6 — 16 Desember 2026
 - Perbaiki header sticky yang mentok bertumpuk status bar/punch hole saat scroll: inset sistem Android diterapkan native ke WebView (targetSdk 35 edge-to-edge), viewport-fit=cover, padding safe-area dipindah ke header, tinggi header disinkronkan ulang saat resize/rotasi
 - Background & UI baru musim dingin Jepang yang tenang: gradasi langit salju indigo-putih, aksen vermillion, kartu lembut membulat, masthead siluet Gunung Fuji statis; animasi langit/cuaca ramai di latar dan kartu dihapus agar simpel dan terbaca. Isi itinerary/data tidak berubah
