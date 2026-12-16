@@ -1457,3 +1457,53 @@ body.battery-saver .jp-header-stage{display:none !important}
   .onsen-basin{width:96px}.onsen-steam{right:14px}
   .jp-header-kanji{display:none}
 }
+
+/* ===== v3.14 · ornamen proporsional + wush kembali ke atas =====
+   Umpan balik pengguna v3.13: "udah oke tapi aneh" — shinkansen
+   seperti paus (badan gelap + rasio vertikal teregang), torii/
+   lampion bertumpuk, panggung header sempit. Sekarang shinkansen
+   badan putih bergaris indigo/hanko, hidung panjang meruncing,
+   jendela kabin, bogie, rasio asli dipertahankan (height:auto);
+   panggung header lebih tinggi, torii kiri, lampion kanan atas,
+   kanji kiri atas, matahari kecil — tidak ada yang bertumpuk.
+   Masthead diperkecil proporsinya, Fuji jadi latar samar. */
+.jp-header-stage{height:88px;background:
+  radial-gradient(circle at 93% 18%, rgba(182,54,43,.85) 0 13px, rgba(182,54,43,.14) 14px 20px, transparent 21px),
+  linear-gradient(180deg, rgba(22,50,74,.08), rgba(22,50,74,.02) 72%),
+  repeating-linear-gradient(30deg, rgba(22,50,74,.06) 0 1px, transparent 1px 22px)}
+.jp-header-torii{left:14px;bottom:10px;width:46px;height:42px}
+.jp-header-lantern{left:auto;right:52px;top:7px;width:26px;height:33px;font-size:13px}
+.jp-header-kanji{right:auto;left:70px;top:9px;bottom:auto;font-size:10px}
+.jp-header-shinkansen{width:min(350px,80%);height:auto;bottom:11px;fill:none;
+  filter:drop-shadow(2px 3px 0 rgba(28,27,24,.18))}
+.shink-body{fill:#FAF7F0;stroke:#1C1B18;stroke-width:2}
+.shink-cab{fill:#16324A}
+.shink-win{fill:#16324A !important}
+.shink-stripe{fill:#1D4066 !important}
+.shink-stripe2{fill:#B6362B}
+.shink-bogie{fill:#1C1B18}
+.shinkansen-sil{width:min(430px,92%);height:auto;bottom:18px;fill:none;opacity:1;
+  filter:drop-shadow(2px 3px 0 rgba(28,27,24,.18))}
+.fuji-sil{width:min(250px,62%);opacity:.5;right:-6px;bottom:34px}
+.torii-sil{width:86px;height:79px;left:14px;bottom:40px}
+.chochin{width:38px;height:56px}.chochin span{top:14px;height:42px;font-size:17px}
+.noren i{width:40px;height:42px;font-size:16px}
+.onsen-basin{width:92px;height:28px;right:22px;bottom:46px}
+.onsen-steam{right:34px;width:84px}
+.jp-masthead{padding-bottom:104px;min-height:320px}
+/* wush: efek angin + shinkansen saat tombol kembali ke atas */
+.wush{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden}
+.wush i{position:absolute;left:-30%;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,transparent,rgba(22,50,74,.55),rgba(182,54,43,.7),transparent);
+  animation:wush-line .75s cubic-bezier(.2,.7,.3,1) forwards}
+.wush .wush-train{position:absolute;left:0;bottom:16%;width:min(460px,92%);height:auto;
+  animation:wush-train .85s cubic-bezier(.25,.6,.3,1) forwards}
+.wush .wush-kanji{position:absolute;right:8%;top:18%;font-family:var(--serif);
+  font-weight:900;font-size:30px;letter-spacing:.3em;color:var(--hanko);
+  animation:wush-kanji .85s ease-out forwards}
+@keyframes wush-line{from{transform:translateX(0);opacity:0}25%{opacity:1}
+  to{transform:translateX(175vw);opacity:0}}
+@keyframes wush-train{from{transform:translateX(-115%)}to{transform:translateX(185%)}}
+@keyframes wush-kanji{from{opacity:0;transform:translateY(26px)}35%{opacity:1}
+  to{opacity:0;transform:translateY(-46px)}}
+@media (prefers-reduced-motion: reduce){.wush{display:none}}
