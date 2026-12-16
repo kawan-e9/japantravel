@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.12 — 16 Desember 2026
+- Efek Jepang masthead dibuat kelihatan atas keluhan pengguna (asap onsen putih di washi terang dan shinkansen opacity 0,16 lewat 26 detik sekali memang nyaris tak terlihat): asap onsen biru-abu jelas di atas bak ♨, shinkansen pekat bergaris hanko berjendela lewat tiap 12 detik di atas rel
+- Efek Jepang baru yang elegan: noren 冬旅案内 bergoyang di atas masthead, dua lampion chochin 冬/旅 menyala bergoyang, torii vermillion, kelopak sakura jatuh, salju halus musim dingin, gelombang seigaiha mengalir di dasar masthead
+- Pintu shoji/ryokan tetap hanya saat aplikasi dibuka, tidak di tombol/pindah tab; reduced-motion dan hemat baterai dihormati
+- APK Japan Travel v3.12 (versionCode 17), kunci tetap Muse yang sama, langsung ditimpa tanpa uninstall
+
 ## 3.11 — 16 Desember 2026
 - Polyglot showcase 15 bahasa diterapkan di dalam repo Japan Travel (folder `polyglot/`, kontrak itinerary bersama); aplikasi dan UI washi field guide tidak berubah
 - APK Japan Travel v3.11 (versionCode 16), kunci tetap Muse yang sama, langsung ditimpa tanpa uninstall

@@ -1255,21 +1255,95 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));}
   background:var(--hanko);padding:10px 8px 10px 14px;border-radius:3px;
   transition:opacity .35s ease;}
 .shoji-gate.open .shoji-seal{opacity:0}
-.onsen-steam{position:absolute;right:64px;bottom:26px;width:54px;height:74px;pointer-events:none;z-index:1}
-.onsen-steam i{position:absolute;bottom:0;width:10px;height:44px;border-radius:50%;
-  background:radial-gradient(ellipse at center, rgba(250,247,240,.75), rgba(250,247,240,0) 70%);
-  filter:blur(3px);opacity:0;animation:onsen-rise 5.5s ease-in-out infinite}
-.onsen-steam i:nth-child(1){left:4px}
-.onsen-steam i:nth-child(2){left:22px;animation-delay:1.8s;height:56px}
-.onsen-steam i:nth-child(3){left:40px;animation-delay:3.6s}
-@keyframes onsen-rise{0%{transform:translateY(8px) scaleX(1);opacity:0}
-  30%{opacity:.55}100%{transform:translateY(-30px) scaleX(1.7);opacity:0}}
-.shinkansen-sil{position:absolute;left:0;bottom:4px;width:230px;height:26px;
-  fill:var(--sumi);opacity:.16;pointer-events:none;z-index:1;
-  animation:shinkansen-pass 26s linear infinite}
-@keyframes shinkansen-pass{0%{transform:translateX(-110%)}55%{transform:translateX(190%)}100%{transform:translateX(190%)}}
-body.battery-saver .onsen-steam,body.battery-saver .shinkansen-sil,body.battery-saver .shoji-gate{display:none !important}
+.onsen-steam{position:absolute;right:52px;bottom:40px;width:76px;height:104px;pointer-events:none;z-index:2}
+.onsen-steam i{position:absolute;bottom:0;width:17px;height:66px;border-radius:50%;
+  background:radial-gradient(ellipse at center, rgba(96,128,140,.62), rgba(96,128,140,0) 68%);
+  filter:blur(2.5px);opacity:0;animation:onsen-rise 4.6s ease-in-out infinite}
+.onsen-steam i:nth-child(1){left:2px}
+.onsen-steam i:nth-child(2){left:18px;animation-delay:.9s;height:86px}
+.onsen-steam i:nth-child(3){left:34px;animation-delay:1.8s;height:74px}
+.onsen-steam i:nth-child(4){left:50px;animation-delay:2.7s;height:92px}
+.onsen-steam i:nth-child(5){left:64px;animation-delay:3.6s;height:62px}
+@keyframes onsen-rise{0%{transform:translateY(10px) translateX(0) scaleX(1);opacity:0}
+  28%{opacity:.95}62%{opacity:.75}
+  100%{transform:translateY(-44px) translateX(-7px) scaleX(1.9);opacity:0}}
+.onsen-basin{position:absolute;right:56px;bottom:24px;width:72px;height:20px;z-index:2;pointer-events:none;
+  border:2.5px solid rgba(90,64,40,.75);border-top:none;border-radius:0 0 40px 40px;
+  background:linear-gradient(180deg,rgba(126,176,190,.55),rgba(126,176,190,.18));
+  display:flex;align-items:flex-start;justify-content:center}
+.onsen-basin span{font-size:15px;line-height:1;color:var(--hanko);transform:translateY(-9px);
+  background:rgba(250,247,240,.85);border-radius:50%;padding:1px 3px}
+.shinkansen-track{position:absolute;left:0;right:0;bottom:7px;height:3px;z-index:1;pointer-events:none;
+  background:repeating-linear-gradient(to right,rgba(28,27,24,.5) 0 14px,transparent 14px 24px)}
+.shinkansen-sil{position:absolute;left:0;bottom:9px;width:300px;height:38px;
+  fill:rgba(28,27,24,.78);opacity:.92;pointer-events:none;z-index:2;
+  animation:shinkansen-pass 12s linear infinite}
+.shinkansen-sil .shink-stripe{fill:var(--hanko)}
+.shinkansen-sil .shink-win{fill:rgba(250,247,240,.92)}
+@keyframes shinkansen-pass{0%{transform:translateX(-115%)}38%{transform:translateX(185%)}100%{transform:translateX(185%)}}
+
+/* ===== v3.12 · efek Jepang lebih kelihatan, tetap elegan =====
+   Keluhan pengguna: asap onsen & shinkansen tidak kelihatan.
+   Penyebab: asap putih di washi terang + shinkansen opacity .16
+   lewat 26 detik sekali. Sekarang asap biru-abu jelas di atas bak
+   onsen ♨, shinkansen pekat bergaris hanko lewat tiap 12 detik,
+   ditambah noren, chochin (lampion), torii, kelopak sakura,
+   salju halus, dan seigaiha yang mengalir di dasar masthead.
+   Pintu shoji tetap hanya saat aplikasi dibuka. */
+.jp-masthead{padding-top:44px}
+.jp-masthead::after{height:26px;opacity:.95;animation:seigaiha-flow 9s linear infinite}
+@keyframes seigaiha-flow{from{background-position:0 0,22px 11px}to{background-position:44px 0,66px 11px}}
+.jp-masthead>div:first-child,.jp-mast-side{position:relative;z-index:3}
+.noren{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:4;
+  display:flex;gap:3px;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(28,27,24,.25))}
+.noren i{font-style:normal;font-family:var(--serif);font-weight:900;font-size:13px;color:#FAF7F0;
+  background:linear-gradient(180deg,#1D4066,#16324A);width:34px;height:34px;
+  display:flex;align-items:center;justify-content:center;border-radius:0 0 3px 3px;
+  transform-origin:top center;animation:noren-sway 4.5s ease-in-out infinite alternate}
+.noren i:nth-child(2){animation-delay:.5s}.noren i:nth-child(3){animation-delay:1s}
+.noren i:nth-child(4){animation-delay:1.5s}
+@keyframes noren-sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.chochin{position:absolute;top:0;z-index:4;width:30px;height:42px;pointer-events:none;
+  transform-origin:top center;animation:chochin-sway 5s ease-in-out infinite alternate}
+.chochin::before{content:"";position:absolute;left:50%;top:0;width:2px;height:12px;
+  background:rgba(90,64,40,.8);transform:translateX(-50%)}
+.chochin span{position:absolute;left:0;right:0;top:11px;height:31px;border-radius:46%;
+  background:radial-gradient(ellipse at 50% 42%,#FFE9B8,#F2B45C 62%,#D98A35);
+  box-shadow:0 0 18px 5px rgba(242,180,92,.55),inset 0 0 0 1.5px rgba(160,90,30,.5);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-weight:900;font-size:14px;color:#7A3B12}
+.chochin-l{left:12px}.chochin-r{right:12px;animation-delay:1.4s}
+@keyframes chochin-sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.torii-sil{position:absolute;left:8px;bottom:20px;width:66px;height:61px;z-index:1;
+  fill:rgba(182,54,43,.88);pointer-events:none;filter:drop-shadow(2px 2px 0 rgba(28,27,24,.15))}
+.sakura-fall,.yuki-fall{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.sakura-fall i{position:absolute;top:-16px;width:11px;height:9px;opacity:0;
+  background:radial-gradient(ellipse at 35% 35%,#FBDCE6,#F2A7BC 70%);
+  border-radius:90% 4px 90% 4px;animation:sakura-drop 11s linear infinite}
+.sakura-fall i:nth-child(1){left:12%}.sakura-fall i:nth-child(2){left:28%;animation-delay:2.4s;width:9px}
+.sakura-fall i:nth-child(3){left:44%;animation-delay:4.8s}.sakura-fall i:nth-child(4){left:58%;animation-delay:1.2s;width:8px}
+.sakura-fall i:nth-child(5){left:70%;animation-delay:6.2s}.sakura-fall i:nth-child(6){left:84%;animation-delay:3.6s;width:9px}
+.sakura-fall i:nth-child(7){left:94%;animation-delay:8s;width:8px}
+@keyframes sakura-drop{0%{transform:translate(0,-16px) rotate(0deg);opacity:0}
+  8%{opacity:.95}50%{transform:translate(-34px,150px) rotate(210deg);opacity:.9}
+  92%{opacity:.85}100%{transform:translate(14px,320px) rotate(420deg);opacity:0}}
+.yuki-fall i{position:absolute;top:-8px;width:5px;height:5px;border-radius:50%;opacity:0;
+  background:rgba(255,255,255,.95);box-shadow:0 0 4px rgba(140,170,190,.9);
+  animation:yuki-drop 9s linear infinite}
+.yuki-fall i:nth-child(1){left:6%}.yuki-fall i:nth-child(2){left:16%;animation-delay:1.8s;width:4px;height:4px}
+.yuki-fall i:nth-child(3){left:25%;animation-delay:3.4s}.yuki-fall i:nth-child(4){left:35%;animation-delay:.7s;width:4px;height:4px}
+.yuki-fall i:nth-child(5){left:47%;animation-delay:2.6s}.yuki-fall i:nth-child(6){left:55%;animation-delay:4.5s;width:4px;height:4px}
+.yuki-fall i:nth-child(7){left:64%;animation-delay:1.1s}.yuki-fall i:nth-child(8){left:73%;animation-delay:5.4s;width:4px;height:4px}
+.yuki-fall i:nth-child(9){left:81%;animation-delay:2.1s}.yuki-fall i:nth-child(10){left:89%;animation-delay:6.3s;width:4px;height:4px}
+.yuki-fall i:nth-child(11){left:95%;animation-delay:3.9s}.yuki-fall i:nth-child(12){left:40%;animation-delay:7.2s;width:4px;height:4px}
+@keyframes yuki-drop{0%{transform:translate(0,-8px);opacity:0}10%{opacity:.95}
+  50%{transform:translate(16px,160px);opacity:.9}100%{transform:translate(-10px,330px);opacity:0}}
+body.battery-saver .onsen-steam,body.battery-saver .onsen-basin,body.battery-saver .shinkansen-sil,
+body.battery-saver .shinkansen-track,body.battery-saver .shoji-gate,body.battery-saver .noren,
+body.battery-saver .chochin,body.battery-saver .torii-sil,body.battery-saver .sakura-fall,
+body.battery-saver .yuki-fall{display:none !important}
 @media (prefers-reduced-motion: reduce){
-  .shoji-gate{display:none !important}
-  .onsen-steam i,.shinkansen-sil{animation:none !important}
+  .shoji-gate,.sakura-fall,.yuki-fall{display:none !important}
+  .onsen-steam i,.shinkansen-sil,.noren i,.chochin,.jp-masthead::after{animation:none !important}
+  .onsen-steam i{opacity:.5}.shinkansen-sil{transform:translateX(60%)}
 }
