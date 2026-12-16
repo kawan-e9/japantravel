@@ -147,12 +147,18 @@ atau, dalam mode ketat, dilewati.
 
 ### CI GitHub Actions
 
-Workflow [`.github/workflows/polyglot.yml`](../.github/workflows/polyglot.yml)
-memasang ke-15 toolchain di runner Ubuntu 24.04 (Node, Python, JDK, Kotlin,
-Go, Rust, gcc/g++, .NET, PHP, Swift, Dart, SQLite) lalu menjalankan
-`check.sh`, `build.sh`, dan `test.sh` dalam mode ketat
-(`POLYGLOT_STRICT=1`) pada setiap push/PR yang menyentuh `polyglot/**`.
-Jadi status "semuanya lulus" dijaga mesin, bukan sekadar klaim README.
+Workflow CI-nya siap di [`ci/polyglot.yml`](ci/polyglot.yml): memasang
+ke-15 toolchain di runner Ubuntu 24.04 (Node, Python, JDK, Kotlin, Go, Rust,
+gcc/g++, .NET, PHP, Swift, Dart, SQLite) lalu menjalankan `check.sh`,
+`build.sh`, dan `test.sh` dalam mode ketat (`POLYGLOT_STRICT=1`) pada setiap
+push/PR yang menyentuh `polyglot/**`.
+
+> **Satu langkah manual:** GitHub App yang dipakai Muse tidak punya izin
+> menulis `.github/workflows/` (push ke sana ditolak 403), jadi berkasnya
+> disimpan di `polyglot/ci/polyglot.yml`. Pindahkan sekali saja ke
+> `.github/workflows/polyglot.yml` (di web GitHub: Add file → Create new file,
+> atau `git mv polyglot/ci/polyglot.yml .github/workflows/`) dan CI langsung
+> aktif menjaga status "semuanya lulus" tiap push.
 
 ## Tantangan 15 bahasa — dan saran merapikannya
 
