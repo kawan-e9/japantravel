@@ -2981,23 +2981,9 @@ renderAll();
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
   btn.addEventListener("click", () => {
-    /* wush: shinkansen + garis angin saat kembali ke atas (v3.14) */
+    /* v3.15: kembali ke atas tenang saja */
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches
       || document.body.classList.contains("battery-saver");
-    if (!reduce && window.scrollY > 600) {
-      const w = document.createElement("div");
-      w.className = "wush"; w.setAttribute("aria-hidden", "true");
-      let lines = "";
-      for (let i = 0; i < 14; i++) {
-        const top = 6 + Math.random() * 84, len = 90 + Math.random() * 220;
-        lines += `<i style="top:${top}%;width:${len}px;animation-delay:${(Math.random() * .18).toFixed(2)}s"></i>`;
-      }
-      const train = document.querySelector(".jp-header-shinkansen");
-      w.innerHTML = lines + (train ? train.outerHTML.replace("jp-header-shinkansen", "wush-train") : "")
-        + '<span class="wush-kanji">新幹線</span>';
-      document.body.appendChild(w);
-      setTimeout(() => w.remove(), 1100);
-    }
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   });
 })();

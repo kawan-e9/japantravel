@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.15 — 16 Desember 2026
+- Semua animasi shinkansen dibuang atas permintaan pengguna ("pusing, tidak elegan"): kereta melintas di panggung header, kereta + rel di masthead, dan efek wush (kereta + garis angin + kanji 新幹線) saat tombol kembali ke atas. Tombol kembali ke atas sekarang scroll naik tenang saja
+- UI washi field guide dipertahankan elegan dan tenang: torii, lampion, noren, Fuji samar, asap onsen, sakura, salju, dan seigaiha tetap; panggung header dan masthead dirapatkan agar tidak ada ruang kosong bekas kereta/rel; kanji header jadi 温泉・桜・富士. Isi itinerary shinkansen Tokyo–Odawara 3 Jan tidak berubah
+- APK Japan Travel v3.15 (versionCode 20), kunci tetap Muse yang sama, langsung ditimpa tanpa uninstall
+
 ## 3.14 — 16 Desember 2026
 - Ornamen diperbaiki proporsional atas umpan balik pengguna v3.13 ("udah oke tapi aneh"): shinkansen tidak lagi seperti paus — badan putih bergaris indigo/hanko, hidung panjang meruncing, jendela kabin dan bogie, rasio asli dipertahankan; panggung header lebih tinggi dengan torii kiri, lampion kanan atas, kanji kiri atas, matahari kecil, tidak ada yang bertumpuk; masthead torii/lampion/noren/onsen diperkecil proporsinya dan Fuji jadi latar samar
 - Efek wush saat tombol kembali ke atas (上) diklik setelah scroll jauh: shinkansen melintas, garis angin, kanji 新幹線, sambil scroll naik cepat; reduced-motion dan hemat baterai dihormati

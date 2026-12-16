@@ -1238,7 +1238,7 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));}
 /* ===== v3.10 · efek khas Jepang, ringan =====
    Pintu shoji/ryokan terbuka hanya saat aplikasi dibuka (v3.10:
    sapuan shoji pindah tab dihapus atas permintaan pengguna), asap
-   onsen tipis dan siluet shinkansen di masthead tetap.
+   onsen tipis di masthead tetap. (Siluet shinkansen dihapus v3.15.)
    Semua dekoratif, pointer-events none, hormati reduced-motion. */
 .shoji-gate{position:fixed;inset:0;z-index:200;pointer-events:none;display:flex}
 .shoji-panel{flex:1;background:
@@ -1273,20 +1273,10 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));}
   display:flex;align-items:flex-start;justify-content:center}
 .onsen-basin span{font-size:15px;line-height:1;color:var(--hanko);transform:translateY(-9px);
   background:rgba(250,247,240,.85);border-radius:50%;padding:1px 3px}
-.shinkansen-track{position:absolute;left:0;right:0;bottom:7px;height:3px;z-index:1;pointer-events:none;
-  background:repeating-linear-gradient(to right,rgba(28,27,24,.5) 0 14px,transparent 14px 24px)}
-.shinkansen-sil{position:absolute;left:0;bottom:9px;width:300px;height:38px;
-  fill:rgba(28,27,24,.78);opacity:.92;pointer-events:none;z-index:2;
-  animation:shinkansen-pass 12s linear infinite}
-.shinkansen-sil .shink-stripe{fill:var(--hanko)}
-.shinkansen-sil .shink-win{fill:rgba(250,247,240,.92)}
-@keyframes shinkansen-pass{0%{transform:translateX(-115%)}38%{transform:translateX(185%)}100%{transform:translateX(185%)}}
 
 /* ===== v3.12 · efek Jepang lebih kelihatan, tetap elegan =====
-   Keluhan pengguna: asap onsen & shinkansen tidak kelihatan.
-   Penyebab: asap putih di washi terang + shinkansen opacity .16
-   lewat 26 detik sekali. Sekarang asap biru-abu jelas di atas bak
-   onsen ♨, shinkansen pekat bergaris hanko lewat tiap 12 detik,
+   Keluhan pengguna: asap onsen tidak kelihatan.
+   Sekarang asap biru-abu jelas di atas bak onsen ♨,
    ditambah noren, chochin (lampion), torii, kelopak sakura,
    salju halus, dan seigaiha yang mengalir di dasar masthead.
    Pintu shoji tetap hanya saat aplikasi dibuka. */
@@ -1338,25 +1328,24 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));}
 .yuki-fall i:nth-child(11){left:95%;animation-delay:3.9s}.yuki-fall i:nth-child(12){left:40%;animation-delay:7.2s;width:4px;height:4px}
 @keyframes yuki-drop{0%{transform:translate(0,-8px);opacity:0}10%{opacity:.95}
   50%{transform:translate(16px,160px);opacity:.9}100%{transform:translate(-10px,330px);opacity:0}}
-body.battery-saver .onsen-steam,body.battery-saver .onsen-basin,body.battery-saver .shinkansen-sil,
-body.battery-saver .shinkansen-track,body.battery-saver .shoji-gate,body.battery-saver .noren,
+body.battery-saver .onsen-steam,body.battery-saver .onsen-basin,
+body.battery-saver .shoji-gate,body.battery-saver .noren,
 body.battery-saver .chochin,body.battery-saver .torii-sil,body.battery-saver .sakura-fall,
 body.battery-saver .yuki-fall{display:none !important}
 @media (prefers-reduced-motion: reduce){
   .shoji-gate,.sakura-fall,.yuki-fall{display:none !important}
-  .onsen-steam i,.shinkansen-sil,.noren i,.chochin,.jp-masthead::after{animation:none !important}
-  .onsen-steam i{opacity:.5}.shinkansen-sil{transform:translateX(60%)}
+  .onsen-steam i,.noren i,.chochin,.jp-masthead::after{animation:none !important}
+  .onsen-steam i{opacity:.5}
 }
 
 /* ===== v3.13 · ornamen Jepang tegas, keluar di seluruh aplikasi =====
-   Keluhan pengguna: ornamen v3.12 masih belum keluar, shinkansen juga.
+   Keluhan pengguna: ornamen v3.12 masih belum keluar.
    Sebab: ornamen hanya di masthead (di bawah kartu akses cepat),
-   kecil di tepi/bawah, shinkansen hanya terlihat 4,5 dari 12 detik.
+   kecil di tepi/bawah.
    Sekarang: panggung ornamen di header paling atas (langsung terlihat
-   saat aplikasi dibuka, torii + lampion + shinkansen melintas +
-   kanji), masthead jadi panggung besar Fuji/matahari, torii besar,
-   noren & chochin diperbesar, onsen diperbesar, shinkansen BESAR
-   melintas hampir terus (jeda singkat), sakura lebih besar/banyak,
+   saat aplikasi dibuka, torii + lampion + kanji), masthead jadi
+   panggung besar Fuji/matahari, torii besar,
+   noren & chochin diperbesar, onsen diperbesar, sakura lebih besar/banyak,
    seigaiha lebih tinggi, asanoha di latar seluruh aplikasi, hanko
    dan seigaiha di kartu/dock. Teks tetap di atas (z-index) dan
    ornamen di area kosong/bawah, tidak menutup isi. */
@@ -1384,11 +1373,6 @@ body{
   display:flex;align-items:center;justify-content:center;
   font-family:var(--serif);font-weight:900;font-size:15px;color:#7A3B12;
   transform-origin:top center;animation:chochin-sway 5s ease-in-out infinite alternate}
-.jp-header-shinkansen{position:absolute;left:0;bottom:8px;width:min(430px,88%);height:44px;
-  fill:rgba(22,50,74,.95);filter:drop-shadow(3px 3px 0 rgba(182,54,43,.28));
-  animation:shinkansen-pass 7s linear infinite}
-.jp-header-shinkansen .shink-stripe{fill:#B6362B}
-.jp-header-shinkansen .shink-win{fill:#FAF7F0}
 .jp-header-kanji{position:absolute;right:8px;bottom:12px;font-family:var(--serif);
   font-weight:900;font-size:11px;letter-spacing:.28em;color:var(--hanko);
   background:rgba(250,247,240,.82);padding:2px 6px;border:1.5px solid var(--hanko);border-radius:3px}
@@ -1424,12 +1408,6 @@ body{
 .onsen-steam i:nth-child(3){left:50px;height:114px}
 .onsen-steam i:nth-child(4){left:74px;height:140px}
 .onsen-steam i:nth-child(5){left:92px;height:96px}
-.shinkansen-track{bottom:16px;height:5px;
-  background:repeating-linear-gradient(to right,rgba(28,27,24,.85) 0 18px,transparent 18px 30px)}
-.shinkansen-sil{bottom:20px;width:min(560px,96%);height:70px;opacity:1;z-index:3;
-  fill:rgba(22,50,74,.97);filter:drop-shadow(4px 4px 0 rgba(182,54,43,.3));
-  animation:shinkansen-pass 7s linear infinite}
-@keyframes shinkansen-pass{0%{transform:translateX(-112%)}68%{transform:translateX(178%)}100%{transform:translateX(178%)}}
 .sakura-fall i{width:17px;height:14px}
 .sakura-fall i:nth-child(2){width:14px}.sakura-fall i:nth-child(4){width:13px}
 .sakura-fall i:nth-child(6){width:15px}.sakura-fall i:nth-child(7){width:13px}
@@ -1447,9 +1425,9 @@ nav.pill-dock{border-top:5px solid var(--hanko);
 .day-chip.active{box-shadow:2px 2px 0 rgba(182,54,43,.45)}
 body.battery-saver .jp-header-stage{display:none !important}
 @media (prefers-reduced-motion: reduce){
-  .jp-header-shinkansen{animation:none !important;transform:translateX(38%)}
+  
   .jp-header-lantern{animation:none !important}
-  .shinkansen-sil{transform:translateX(30%)}
+  
 }
 @media (max-width:430px){
   .jp-masthead{padding:54px 14px 112px;min-height:330px}
@@ -1458,15 +1436,11 @@ body.battery-saver .jp-header-stage{display:none !important}
   .jp-header-kanji{display:none}
 }
 
-/* ===== v3.14 · ornamen proporsional + wush kembali ke atas =====
-   Umpan balik pengguna v3.13: "udah oke tapi aneh" — shinkansen
-   seperti paus (badan gelap + rasio vertikal teregang), torii/
-   lampion bertumpuk, panggung header sempit. Sekarang shinkansen
-   badan putih bergaris indigo/hanko, hidung panjang meruncing,
-   jendela kabin, bogie, rasio asli dipertahankan (height:auto);
-   panggung header lebih tinggi, torii kiri, lampion kanan atas,
+/* ===== v3.14 · ornamen proporsional =====
+   Panggung header lebih tinggi, torii kiri, lampion kanan atas,
    kanji kiri atas, matahari kecil — tidak ada yang bertumpuk.
-   Masthead diperkecil proporsinya, Fuji jadi latar samar. */
+   Masthead diperkecil proporsinya, Fuji jadi latar samar.
+   (Animasi shinkansen + efek wush v3.14 dihapus di v3.15.) */
 .jp-header-stage{height:88px;background:
   radial-gradient(circle at 93% 18%, rgba(182,54,43,.85) 0 13px, rgba(182,54,43,.14) 14px 20px, transparent 21px),
   linear-gradient(180deg, rgba(22,50,74,.08), rgba(22,50,74,.02) 72%),
@@ -1474,16 +1448,6 @@ body.battery-saver .jp-header-stage{display:none !important}
 .jp-header-torii{left:14px;bottom:10px;width:46px;height:42px}
 .jp-header-lantern{left:auto;right:52px;top:7px;width:26px;height:33px;font-size:13px}
 .jp-header-kanji{right:auto;left:70px;top:9px;bottom:auto;font-size:10px}
-.jp-header-shinkansen{width:min(350px,80%);height:auto;bottom:11px;fill:none;
-  filter:drop-shadow(2px 3px 0 rgba(28,27,24,.18))}
-.shink-body{fill:#FAF7F0;stroke:#1C1B18;stroke-width:2}
-.shink-cab{fill:#16324A}
-.shink-win{fill:#16324A !important}
-.shink-stripe{fill:#1D4066 !important}
-.shink-stripe2{fill:#B6362B}
-.shink-bogie{fill:#1C1B18}
-.shinkansen-sil{width:min(430px,92%);height:auto;bottom:18px;fill:none;opacity:1;
-  filter:drop-shadow(2px 3px 0 rgba(28,27,24,.18))}
 .fuji-sil{width:min(250px,62%);opacity:.5;right:-6px;bottom:34px}
 .torii-sil{width:86px;height:79px;left:14px;bottom:40px}
 .chochin{width:38px;height:56px}.chochin span{top:14px;height:42px;font-size:17px}
@@ -1491,19 +1455,20 @@ body.battery-saver .jp-header-stage{display:none !important}
 .onsen-basin{width:92px;height:28px;right:22px;bottom:46px}
 .onsen-steam{right:34px;width:84px}
 .jp-masthead{padding-bottom:104px;min-height:320px}
-/* wush: efek angin + shinkansen saat tombol kembali ke atas */
-.wush{position:fixed;inset:0;z-index:80;pointer-events:none;overflow:hidden}
-.wush i{position:absolute;left:-30%;height:3px;border-radius:3px;
-  background:linear-gradient(90deg,transparent,rgba(22,50,74,.55),rgba(182,54,43,.7),transparent);
-  animation:wush-line .75s cubic-bezier(.2,.7,.3,1) forwards}
-.wush .wush-train{position:absolute;left:0;bottom:16%;width:min(460px,92%);height:auto;
-  animation:wush-train .85s cubic-bezier(.25,.6,.3,1) forwards}
-.wush .wush-kanji{position:absolute;right:8%;top:18%;font-family:var(--serif);
-  font-weight:900;font-size:30px;letter-spacing:.3em;color:var(--hanko);
-  animation:wush-kanji .85s ease-out forwards}
-@keyframes wush-line{from{transform:translateX(0);opacity:0}25%{opacity:1}
-  to{transform:translateX(175vw);opacity:0}}
-@keyframes wush-train{from{transform:translateX(-115%)}to{transform:translateX(185%)}}
-@keyframes wush-kanji{from{opacity:0;transform:translateY(26px)}35%{opacity:1}
-  to{opacity:0;transform:translateY(-46px)}}
-@media (prefers-reduced-motion: reduce){.wush{display:none}}
+
+
+
+/* ===== v3.15 · tanpa animasi shinkansen, washi tenang =====
+   Semua animasi shinkansen dibuang atas permintaan pengguna
+   ("pusing, tidak elegan"): kereta header, kereta + rel masthead,
+   dan efek wush tombol kembali ke atas. Yang tersisa ornamen
+   tenang: torii, lampion, noren, Fuji samar, asap onsen, sakura,
+   salju, seigaiha. Panggung header dan masthead dirapatkan agar
+   tidak ada ruang kosong bekas kereta/rel. */
+.jp-header-stage{height:64px}
+.jp-header-stage::after{display:none}
+.jp-header-torii{bottom:8px}
+.jp-masthead{padding-bottom:88px;min-height:300px}
+@media (max-width:430px){
+  .jp-masthead{padding-bottom:84px;min-height:292px}
+}
