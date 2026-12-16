@@ -1,0 +1,54 @@
+{
+  "background_color": "#EAF1F5",
+  "description": "Panduan lapangan perjalanan musim dingin Jepang 27 Des 2026 - 5 Jan 2027: jadwal, peta kereta, kuliner tanpa babi, anggaran, dan kartu bahasa Jepang.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "./icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "./icon-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "id",
+  "name": "冬旅案内 · Japan Winter Field Guide",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "冬旅案内 JP",
+  "start_url": "./index.html",
+  "theme_color": "#EAF1F5",
+  "shortcuts": [
+    {
+      "name": "Hari Ini",
+      "short_name": "Hari Ini",
+      "url": "./index.html",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Darurat",
+      "short_name": "Darurat",
+      "url": "./index.html",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "categories": [
+    "travel",
+    "navigation"
+  ]
+}

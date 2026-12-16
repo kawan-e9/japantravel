@@ -36,8 +36,8 @@ echo "== aapt2 link =="
   --java "$BUILD/gen" \
   --min-sdk-version 26 \
   --target-sdk-version 35 \
-  --version-code 10 \
-  --version-name "3.5" \
+  --version-code 11 \
+  --version-name "3.6" \
   --auto-add-overlay
 
 echo "== javac =="
@@ -76,7 +76,7 @@ if [ ! -f "$KEYSTORE" ] || [ ! -f "$KEYPASS_FILE" ]; then
   echo "Kunci tetap Muse tidak ditemukan (keystore/password file). Build berhenti; jangan buat kunci baru." >&2
   exit 1
 fi
-FINAL="$OUT_DIR/Japan-Travel-v3.5.apk"
+FINAL="$OUT_DIR/Japan-Travel-v3.6.apk"
 "$BT/apksigner" sign \
   --ks "$KEYSTORE" \
   --ks-key-alias "$KEY_ALIAS" \

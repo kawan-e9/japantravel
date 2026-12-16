@@ -18,6 +18,7 @@ import android.os.Message;
 import android.provider.MediaStore;
 import android.util.Base64;
 import android.view.View;
+import android.view.WindowInsets;
 import android.view.Window;
 import android.webkit.JavascriptInterface;
 import android.webkit.ValueCallback;
@@ -50,7 +51,21 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         webView = new WebView(this);
-        webView.setBackgroundColor(Color.parseColor("#F3EFE6"));
+        // v3.6: targetSdk 35 edge-to-edge membuat WebView menggambar di balik
+        // status bar/punch hole; header sticky web lalu mentok bertumpuk.
+        // Terapkan inset sistem sebagai padding WebView agar area web mulai
+        // di bawah status bar dan berakhir di atas navigation bar.
+        webView.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            @Override
+            public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
+                v.setPadding(insets.getSystemWindowInsetLeft(),
+                        insets.getSystemWindowInsetTop(),
+                        insets.getSystemWindowInsetRight(),
+                        insets.getSystemWindowInsetBottom());
+                return insets.consumeSystemWindowInsets();
+            }
+        });
+        webView.setBackgroundColor(Color.parseColor("#EAF1F5"));
         setContentView(webView);
 
         WebSettings settings = webView.getSettings();
@@ -71,7 +86,7 @@ public class MainActivity extends Activity {
         settings.setMediaPlaybackRequiresUserGesture(false);
         settings.setJavaScriptCanOpenWindowsAutomatically(true);
         settings.setSupportMultipleWindows(true);
-        settings.setUserAgentString(settings.getUserAgentString() + " JapanTravelApp/3.5");
+        settings.setUserAgentString(settings.getUserAgentString() + " JapanTravelApp/3.6");
 
         webView.addJavascriptInterface(new Bridge(), "AndroidBridge");
 
@@ -182,7 +197,7 @@ public class MainActivity extends Activity {
 
     private void applyBarColors(boolean dark) {
         Window window = getWindow();
-        int bg = Color.parseColor(dark ? "#121210" : "#F3EFE6");
+        int bg = Color.parseColor(dark ? "#101820" : "#EAF1F5");
         window.setStatusBarColor(bg);
         window.setNavigationBarColor(bg);
         View decor = window.getDecorView();

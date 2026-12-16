@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.6 — 16 Desember 2026
+- Perbaiki header sticky yang mentok bertumpuk status bar/punch hole saat scroll: inset sistem Android diterapkan native ke WebView (targetSdk 35 edge-to-edge), viewport-fit=cover, padding safe-area dipindah ke header, tinggi header disinkronkan ulang saat resize/rotasi
+- Background & UI baru musim dingin Jepang yang tenang: gradasi langit salju indigo-putih, aksen vermillion, kartu lembut membulat, masthead siluet Gunung Fuji statis; animasi langit/cuaca ramai di latar dan kartu dihapus agar simpel dan terbaca. Isi itinerary/data tidak berubah
+- APK Japan Travel v3.6 (versionCode 11), kunci tetap Muse yang sama dengan v3.5, langsung ditimpa tanpa uninstall
+
 ## 3.5 — 16 Desember 2026
 - Hapus tombol melayang layar-penuh kanan bawah yang bertumpuk/menyatu dengan tombol kembali ke atas (上) dan dobel dengan navigasi bawah; tersisa tombol kembali ke atas saja, diangkat di atas dock navigasi (+ safe-area). Layar penuh tetap bisa dari tombol Fullscreen di header
 - APK Japan Travel v3.5 (versionCode 10) ditandatangani kunci tetap Muse yang sama dengan Bus Radar v3.20+ agar revisi berikutnya bisa ditimpa tanpa uninstall; dari v3.4 (kunci debug lama) perlu satu kali uninstall terakhir sebelum pasang v3.5

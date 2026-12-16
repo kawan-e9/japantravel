@@ -1,5 +1,5 @@
 {
-  "background_color": "#F3EFE6",
+  "background_color": "#EAF1F5",
   "description": "Panduan lapangan perjalanan musim dingin Jepang 27 Des 2026 - 5 Jan 2027: jadwal, peta kereta, kuliner tanpa babi, anggaran, dan kartu bahasa Jepang.",
   "display": "standalone",
   "icons": [
@@ -22,7 +22,7 @@
   "scope": "./",
   "short_name": "冬旅案内 JP",
   "start_url": "./index.html",
-  "theme_color": "#F3EFE6",
+  "theme_color": "#EAF1F5",
   "shortcuts": [
     {
       "name": "Hari Ini",
