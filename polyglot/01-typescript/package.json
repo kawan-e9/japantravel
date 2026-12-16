@@ -1,0 +1,1 @@
+{"description":"Modul TypeScript polyglot Japan Travel: tipe itinerary + logika klien","devDependencies":{"@types/node":"^24.0.0","typescript":"^5.7.0"},"name":"japan-travel-polyglot-typescript","private":true,"scripts":{"start":"node itinerary.ts","typecheck":"tsc --noEmit"},"type":"module","version":"1.0.0"}

@@ -17,16 +17,25 @@ check_canonical() { # nama, output
     FAIL=1
   fi
 }
-skip() { RESULTS+=("LEWATI $1 — $2 tidak ditemukan"); }
+skip() {
+  RESULTS+=("LEWATI $1 — $2 tidak ditemukan")
+  # Mode ketat (CI): modul yang dilewati dianggap gagal, supaya
+  # "semuanya lulus" berarti benar-benar ke-15 bahasa teruji.
+  if [ "${POLYGLOT_STRICT:-0}" = "1" ]; then FAIL=1; fi
+}
 
 # 01 TypeScript (type-stripping Node; tsc hanya bila ada)
 if command -v node >/dev/null 2>&1; then
   check_canonical "01-typescript" "$(node 01-typescript/itinerary.ts 2>&1)"
-  if command -v tsc >/dev/null 2>&1; then
-    (cd 01-typescript && tsc --noEmit) && RESULTS+=("LULUS  01-typescript tsc --noEmit") \
+  TSC=""
+  if command -v tsc >/dev/null 2>&1; then TSC="tsc"
+  elif [ -x 01-typescript/node_modules/.bin/tsc ]; then TSC="./node_modules/.bin/tsc"; fi
+  if [ -n "$TSC" ]; then
+    (cd 01-typescript && "$TSC" --noEmit) && RESULTS+=("LULUS  01-typescript tsc --noEmit") \
       || { RESULTS+=("GAGAL  01-typescript tsc --noEmit"); FAIL=1; }
   else
     RESULTS+=("CATAT  01-typescript tanpa tsc: jalan via type-stripping Node, tipe belum terverifikasi tsc")
+    if [ "${POLYGLOT_STRICT:-0}" = "1" ]; then FAIL=1; fi
   fi
 else skip 01-typescript node; fi
 
@@ -90,7 +99,7 @@ else skip 09-cpp c++; fi
 
 # 10 C#
 if command -v dotnet >/dev/null 2>&1; then
-  check_canonical "10-csharp" "$(cd 10-csharp && dotnet run --nologo 2>&1)"
+  check_canonical "10-csharp" "$(cd 10-csharp && dotnet run 2>&1)"
 else skip 10-csharp dotnet; fi
 
 # 11 PHP
@@ -117,5 +126,5 @@ else skip 14-sql sqlite3; fi
 echo "== Hasil uji polyglot Japan Travel =="
 printf '%s\n' "${RESULTS[@]}"
 echo "Baris kanonik yang diharapkan: $EXPECTED"
-if [ "$FAIL" -eq 0 ]; then echo "SEMUA MODUL YANG TERUJI LULUS"; else echo "ADA KEGAGALAN"; fi
+if [ "$FAIL" -eq 0 ]; then if [ "${POLYGLOT_STRICT:-0}" = "1" ]; then echo "SEMUA 15 BAHASA LULUS (mode ketat)"; else echo "SEMUA MODUL YANG TERUJI LULUS"; fi; else echo "ADA KEGAGALAN"; fi
 exit "$FAIL"

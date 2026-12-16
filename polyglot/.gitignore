@@ -9,3 +9,4 @@
 10-csharp/obj/
 __pycache__/
 *.jar
+01-typescript/node_modules/

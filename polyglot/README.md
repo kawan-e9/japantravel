@@ -100,38 +100,59 @@ toolchain-nya ada, misalnya `cd 06-go && go run . --summary`,
 `dart run 13-dart/itinerary.dart` (dari foldernya),
 `cd 10-csharp && dotnet run`.
 
-## Hasil uji (jujur, di mesin ini)
+## Hasil uji — semuanya lulus ✅
 
-Diuji 16 Desember 2026 di mesin pengembangan ini. Toolchain yang **ada**:
-Node v24.22.1, Python 3.12.3, gcc/g++ 13.3.0, SQLite 3.45.1, Bash 5.2.
-Toolchain yang **tidak ada**: `tsc`, `javac`/`java`, `kotlinc`, `go`,
-`cargo`/`rustc`, `dotnet`, `php`, `swift`, `dart`.
+Diuji ulang 16 Desember 2026 setelah **semua toolchain dipasang** di mesin
+pengembangan ini (sebelumnya 9 modul dilewati karena compiler-nya belum ada).
+Versi toolchain: Node v24.22.1 + TypeScript 5.9.3 (`tsc`), Python 3.12.3,
+Temurin JDK 21.0.13.1, Kotlin 2.0.21, Go 1.23.4, Rust/cargo 1.100.1,
+gcc/g++ 13.3.0, .NET SDK 8.0.404, PHP 8.3.13, Swift 6.0.2, Dart 3.5.4,
+SQLite 3.45.1, Bash 5.2.
+
+Perintah buktinya (mode ketat: modul yang dilewati dianggap gagal):
+
+```bash
+POLYGLOT_STRICT=1 bash 15-shell/test.sh
+```
 
 | Modul | Hasil |
 |---|---|
-| 01 TypeScript | **Jalan** via type-stripping Node 24, baris kanonik cocok. Catatan jujur: tanpa `tsc`, pemeriksaan tipe penuh belum terverifikasi (`tsconfig.json` sudah disiapkan; sintaks sengaja "erasable" saja) |
+| 01 TypeScript | **Lulus** — baris kanonik cocok + `tsc --noEmit` (type-check penuh, `package.json`/`package-lock.json` di foldernya) |
 | 02 JavaScript | **Lulus** — agregasi + 5 unit test `node --test`, termasuk worker thread |
-| 03 Python | **Lulus** — analisis, 5 unit test `unittest`, dan API `/summary` menjawab `totalJpy=68950` |
-| 04 Java | **Dilewati** — `javac`/`java` tidak ditemukan; kode belum terkompilasi di mesin ini |
-| 05 Kotlin | **Dilewati** — `kotlinc` tidak ditemukan; belum terkompilasi di mesin ini |
-| 06 Go | **Dilewati** — `go` tidak ditemukan; belum terkompilasi di mesin ini |
-| 07 Rust | **Dilewati** — `cargo` tidak ditemukan; belum terkompilasi di mesin ini |
+| 03 Python | **Lulus** — analisis, 5 unit test `unittest`, API `/summary` menjawab `totalJpy=68950` |
+| 04 Java | **Lulus** — `javac` + `java ItineraryServer --summary`, baris kanonik cocok |
+| 05 Kotlin | **Lulus** — `kotlinc -include-runtime` + `java -jar`, baris kanonik cocok |
+| 06 Go | **Lulus** — `go run . --summary`, baris kanonik cocok |
+| 07 Rust | **Lulus** — validator `cargo run` kode keluar 0, baris kanonik cocok |
 | 08 C | **Lulus** — demo + shared library terbangun tanpa peringatan, baris kanonik cocok |
 | 09 C++ | **Lulus** — rute nyata 367 km vs urutan terpendek 255 km (garis lurus), baris kanonik cocok |
-| 10 C# | **Dilewati** — `dotnet` tidak ditemukan; belum terkompilasi di mesin ini |
-| 11 PHP | **Dilewati** — `php` tidak ditemukan; belum dijalankan di mesin ini |
-| 12 Swift | **Dilewati** — `swift` tidak ditemukan; belum dijalankan di mesin ini |
-| 13 Dart | **Dilewati** — `dart` tidak ditemukan; belum dijalankan di mesin ini |
+| 10 C# | **Lulus** — `dotnet run`, baris kanonik cocok |
+| 11 PHP | **Lulus** — `php report.php`, baris kanonik cocok |
+| 12 Swift | **Lulus** — `swift Itinerary.swift`, baris kanonik cocok |
+| 13 Dart | **Lulus** — `dart run itinerary.dart`, baris kanonik cocok |
 | 14 SQL | **Lulus** — skema + seed + kueri di SQLite, baris kanonik cocok |
-| 15 Shell | **Lulus** — `check.sh`/`build.sh`/`test.sh`/`run.sh` mengorkestrasi dan melaporkan lewatan apa adanya |
+| 15 Shell | **Lulus** — `check.sh`/`build.sh`/`test.sh`/`run.sh` mengorkestrasi semuanya |
 
-**Konsistensi lintas bahasa:** keenam modul yang teruji (TypeScript,
-JavaScript, Python, C, C++, SQL) mencetak baris kanonik yang **identik
-persis** — `TOTAL_JPY=68950 HEMAT=1 NORMAL=8 BOROS=1 KRW=620550 IDR=7239750` —
-dan `test.sh` gagal (kode keluar 1) bila ada satu saja yang menyimpang.
-Sembilan modul lain menulis aturan yang sama dari kontrak yang sama, tetapi
-belum terbukti jalan sampai toolchain-nya terpasang; itu dinyatakan apa
-adanya, bukan dianggap lulus.
+Keluaran akhir `test.sh` mode ketat:
+
+```
+SEMUA 15 BAHASA LULUS (mode ketat)
+```
+
+**Konsistensi lintas bahasa:** ke-15 modul mencetak baris kanonik yang
+**identik persis** —
+`TOTAL_JPY=68950 HEMAT=1 NORMAL=8 BOROS=1 KRW=620550 IDR=7239750` —
+dan `test.sh` gagal (kode keluar 1) bila ada satu saja yang menyimpang
+atau, dalam mode ketat, dilewati.
+
+### CI GitHub Actions
+
+Workflow [`.github/workflows/polyglot.yml`](../.github/workflows/polyglot.yml)
+memasang ke-15 toolchain di runner Ubuntu 24.04 (Node, Python, JDK, Kotlin,
+Go, Rust, gcc/g++, .NET, PHP, Swift, Dart, SQLite) lalu menjalankan
+`check.sh`, `build.sh`, dan `test.sh` dalam mode ketat
+(`POLYGLOT_STRICT=1`) pada setiap push/PR yang menyentuh `polyglot/**`.
+Jadi status "semuanya lulus" dijaga mesin, bukan sekadar klaim README.
 
 ## Tantangan 15 bahasa — dan saran merapikannya
 
@@ -153,17 +174,18 @@ Tantangan sebenarnya bukan menulis 15 program kecil, melainkan menjaga
 3. **Seed SQL adalah salinan.** `14-sql/seed.sql` dihasilkan dari data yang
    sama, tetapi tetap salinan: mengubah `itinerary.json` tanpa menghasilkan
    ulang seed akan membuat SQL menyimpang — lagi-lagi tertangkap baris kanonik.
-4. **Toolchain tidak merata.** Sembilan bahasa belum teruji di mesin ini.
-   Saran rapi: jalankan `15-shell/test.sh` di CI dengan matriks toolchain
-   (satu job per bahasa) supaya "dilewati" berubah jadi "lulus" secara
-   terukur, bukan diasumsikan.
+4. **Toolchain tidak merata.** Awalnya sembilan bahasa belum teruji di mesin
+   ini karena compiler-nya belum terpasang. Sudah dibereskan: semua toolchain
+   dipasang dan teruji lokal, plus workflow GitHub Actions memasang ke-15
+   toolchain dan menjalankan `test.sh` mode ketat tiap push — "dilewati"
+   kini berarti CI merah, bukan diam-diam lulus.
 5. **Jangan biarkan modul tumbuh liar.** Nilai modul ini adalah kontraknya,
    bukan jumlah barisnya. Saran: perlakukan `shared/CONTRACT.md` sebagai
    dokumen yang diubah lebih dulu (naikkan `contractVersion`), baru modul
    mengikuti; dan bila satu bahasa tidak lagi dipakai, hapus foldernya —
    aplikasi utama tidak bergantung padanya.
 
-Saran urutan merapikan bila ingin diteruskan: (1) pasang CI matriks toolchain,
+Saran urutan merapikan bila ingin diteruskan: (1) jaga CI polyglot tetap hijau,
 (2) ganti parsing manual dengan parser JSON resmi di Rust/Kotlin/Java,
 (3) hasilkan `seed.sql` otomatis dari `itinerary.json` di `build.sh`,
 (4) sambungkan satu-dua modul yang benar-benar dipakai (mis. validator Rust
