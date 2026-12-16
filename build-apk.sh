@@ -36,8 +36,8 @@ echo "== aapt2 link =="
   --java "$BUILD/gen" \
   --min-sdk-version 26 \
   --target-sdk-version 35 \
-  --version-code 9 \
-  --version-name "3.4" \
+  --version-code 10 \
+  --version-name "3.5" \
   --auto-add-overlay
 
 echo "== javac =="
@@ -65,14 +65,23 @@ echo "== zipalign =="
 "$BT/zipalign" -f -p 4 "$BUILD/unsigned.apk" "$BUILD/aligned.apk"
 "$BT/zipalign" -c -p 4 "$BUILD/aligned.apk" && echo "zipalign OK"
 
-echo "== signing (debug key yang sama dengan aplikasi Muse lain) =="
-KEYSTORE="$TOOLCHAIN/out/debug.keystore"
-FINAL="$OUT_DIR/Japan-Travel-v3.4.apk"
+echo "== signing (kunci tetap Muse, sama dengan Bus Radar v3.20+) =="
+# Kunci tetap bersama semua aplikasi Muse supaya revisi berikutnya bisa
+# ditimpa tanpa uninstall. Keystore + file password TIDAK masuk repo
+# (.gitignore) dan tidak dibuat ulang di sini: kunci baru = tidak bisa menimpa.
+KEYSTORE="${MUSE_KEYSTORE:-$HOME/workspace/github-update/eumseongbusradar/eumseong-bus-release.keystore}"
+KEYPASS_FILE="${MUSE_KEYSTORE_PASSWORD_FILE:-$(dirname "$KEYSTORE")/.keystore-password}"
+KEY_ALIAS="${MUSE_KEY_ALIAS:-eumseongbus}"
+if [ ! -f "$KEYSTORE" ] || [ ! -f "$KEYPASS_FILE" ]; then
+  echo "Kunci tetap Muse tidak ditemukan (keystore/password file). Build berhenti; jangan buat kunci baru." >&2
+  exit 1
+fi
+FINAL="$OUT_DIR/Japan-Travel-v3.5.apk"
 "$BT/apksigner" sign \
   --ks "$KEYSTORE" \
-  --ks-key-alias androiddebugkey \
-  --ks-pass "pass:android" \
-  --key-pass "pass:android" \
+  --ks-key-alias "$KEY_ALIAS" \
+  --ks-pass "pass:$(cat "$KEYPASS_FILE")" \
+  --key-pass "pass:$(cat "$KEYPASS_FILE")" \
   --out "$FINAL" \
   "$BUILD/aligned.apk"
 

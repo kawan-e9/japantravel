@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.5 — 16 Desember 2026
+- Hapus tombol melayang layar-penuh kanan bawah yang bertumpuk/menyatu dengan tombol kembali ke atas (上) dan dobel dengan navigasi bawah; tersisa tombol kembali ke atas saja, diangkat di atas dock navigasi (+ safe-area). Layar penuh tetap bisa dari tombol Fullscreen di header
+- APK Japan Travel v3.5 (versionCode 10) ditandatangani kunci tetap Muse yang sama dengan Bus Radar v3.20+ agar revisi berikutnya bisa ditimpa tanpa uninstall; dari v3.4 (kunci debug lama) perlu satu kali uninstall terakhir sebelum pasang v3.5
+
 ## 3.4 — 15 Desember 2026
 - Peta Itinerary Interaktif di tab Peta: titik Ishige, Oarai, Asakusa, Ginza/Shinbashi, Hamamatsucho, Sengakuji, Gotoku-ji, Tokyo/Istana, Odawara, Hakone, Narita — bisa digeser, zoom, ketuk untuk detail hari/rute, terhubung tab Jadwal
 - APK Japan Travel v3.4 berisi peta interaktif (jalan offline)
