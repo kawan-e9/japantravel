@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.11 — 16 Desember 2026
+- Polyglot showcase 15 bahasa diterapkan di dalam repo Japan Travel (folder `polyglot/`, kontrak itinerary bersama); aplikasi dan UI washi field guide tidak berubah
+- APK Japan Travel v3.11 (versionCode 16), kunci tetap Muse yang sama, langsung ditimpa tanpa uninstall
+
 ## 3.10 — 16 Desember 2026
 - Efek pintu ryokan/shoji cukup di awal aplikasi saja atas permintaan pengguna: sapuan shoji saat pindah tab/tombol dihapus (`shojiWipe()` dan CSS `.wipe` dibuang), pindah tab sekarang langsung tanpa gerbang. Pembuka shoji saat aplikasi dibuka, asap onsen halus, siluet shinkansen halus, UI washi field guide v3.5, header ikut scroll, dan navigasi bawah ringkas dipertahankan
 - APK Japan Travel v3.10 (versionCode 15), kunci tetap Muse yang sama dengan v3.5–v3.9, langsung ditimpa tanpa uninstall

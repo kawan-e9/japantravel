@@ -1,0 +1,8 @@
+[package]
+name = "itinerary-validator"
+version = "0.1.0"
+edition = "2021"
+
+# Sengaja tanpa dependensi (tanpa serde): validator kontrak harus bisa
+# dibangun offline dan parsingnya eksplisit atas skema kita sendiri.
+[dependencies]

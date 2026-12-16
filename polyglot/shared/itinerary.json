@@ -1,0 +1,246 @@
+{
+  "contractVersion": 1,
+  "trip": {
+    "title": "Japan Travel — musim dingin 2026/2027",
+    "startDate": "2026-12-27",
+    "endDate": "2027-01-05",
+    "cities": [
+      "Ishige",
+      "Oarai",
+      "Tokyo",
+      "Hakone",
+      "Narita"
+    ],
+    "note": "Data itinerary nyata yang tersanitasi: tanpa alamat penginapan, nomor booking, atau data pribadi. Anggaran = kebutuhan harian (transport+makan+atraksi), di luar pesawat dan penginapan."
+  },
+  "rates": {
+    "jpyToKrw": 9.0,
+    "jpyToIdr": 105
+  },
+  "budgetRules": {
+    "hematBelowJpy": 5000,
+    "borosAboveJpy": 10000
+  },
+  "days": [
+    {
+      "day": 1,
+      "date": "2026-12-27",
+      "weekday": "Minggu",
+      "city": "Ishige",
+      "title": "Daeso ke Ishige",
+      "budget": {
+        "transportJpy": 3500,
+        "foodJpy": 2500,
+        "attractionJpy": 0,
+        "totalJpy": 6000
+      }
+    },
+    {
+      "day": 2,
+      "date": "2026-12-28",
+      "weekday": "Senin",
+      "city": "Ishige",
+      "title": "Sungai, kastel & onsen lokal",
+      "budget": {
+        "transportJpy": 2000,
+        "foodJpy": 2500,
+        "attractionJpy": 2200,
+        "totalJpy": 6700
+      }
+    },
+    {
+      "day": 3,
+      "date": "2026-12-29",
+      "weekday": "Selasa",
+      "city": "Oarai",
+      "title": "Sehari di pesisir Pasifik (Oarai)",
+      "budget": {
+        "transportJpy": 6500,
+        "foodJpy": 2500,
+        "attractionJpy": 0,
+        "totalJpy": 9000
+      }
+    },
+    {
+      "day": 4,
+      "date": "2026-12-30",
+      "weekday": "Rabu",
+      "city": "Tokyo",
+      "title": "Pasar & jalan Asakusa, pulang ke Ishige",
+      "budget": {
+        "transportJpy": 3800,
+        "foodJpy": 3500,
+        "attractionJpy": 0,
+        "totalJpy": 7300
+      }
+    },
+    {
+      "day": 5,
+      "date": "2026-12-31",
+      "weekday": "Kamis",
+      "city": "Tokyo",
+      "title": "Ishige ke Tokyo, teluk & lonceng akhir tahun",
+      "budget": {
+        "transportJpy": 2800,
+        "foodJpy": 3500,
+        "attractionJpy": 500,
+        "totalJpy": 6800
+      }
+    },
+    {
+      "day": 6,
+      "date": "2027-01-01",
+      "weekday": "Jumat",
+      "city": "Tokyo",
+      "title": "Tahun baru tenang: Sengakuji, Zojoji, Gotoku-ji",
+      "budget": {
+        "transportJpy": 1800,
+        "foodJpy": 2500,
+        "attractionJpy": 1000,
+        "totalJpy": 5300
+      }
+    },
+    {
+      "day": 7,
+      "date": "2027-01-02",
+      "weekday": "Sabtu",
+      "city": "Tokyo",
+      "title": "Ippan Sanga di Istana Kekaisaran",
+      "budget": {
+        "transportJpy": 1500,
+        "foodJpy": 3000,
+        "attractionJpy": 3000,
+        "totalJpy": 7500
+      }
+    },
+    {
+      "day": 8,
+      "date": "2027-01-03",
+      "weekday": "Minggu",
+      "city": "Hakone",
+      "title": "Shinkansen ke Hakone, onsen Tenzan",
+      "budget": {
+        "transportJpy": 8100,
+        "foodJpy": 3000,
+        "attractionJpy": 1450,
+        "totalJpy": 12550
+      }
+    },
+    {
+      "day": 9,
+      "date": "2027-01-04",
+      "weekday": "Senin",
+      "city": "Narita",
+      "title": "Kenangan Edo, malam onsen di Narita",
+      "budget": {
+        "transportJpy": 2500,
+        "foodJpy": 3000,
+        "attractionJpy": 800,
+        "totalJpy": 6300
+      }
+    },
+    {
+      "day": 10,
+      "date": "2027-01-05",
+      "weekday": "Selasa",
+      "city": "Narita",
+      "title": "Tap terakhir, lalu pulang",
+      "budget": {
+        "transportJpy": 0,
+        "foodJpy": 1500,
+        "attractionJpy": 0,
+        "totalJpy": 1500
+      }
+    }
+  ],
+  "legs": [
+    {
+      "day": 1,
+      "from": "Narita",
+      "to": "Ishige",
+      "mode": "kereta",
+      "costJpy": 1450,
+      "minutes": 135
+    },
+    {
+      "day": 3,
+      "from": "Ishige",
+      "to": "Oarai",
+      "mode": "kereta",
+      "costJpy": 1800,
+      "minutes": 140
+    },
+    {
+      "day": 3,
+      "from": "Oarai",
+      "to": "Ishige",
+      "mode": "kereta",
+      "costJpy": 1800,
+      "minutes": 140
+    },
+    {
+      "day": 4,
+      "from": "Ishige",
+      "to": "Tokyo",
+      "mode": "kereta (via Moriya, Tsukuba Express)",
+      "costJpy": 1580,
+      "minutes": 95
+    },
+    {
+      "day": 4,
+      "from": "Tokyo",
+      "to": "Ishige",
+      "mode": "kereta (via Moriya, Tsukuba Express)",
+      "costJpy": 1580,
+      "minutes": 95
+    },
+    {
+      "day": 5,
+      "from": "Ishige",
+      "to": "Tokyo",
+      "mode": "kereta (via Moriya, Tsukuba Express)",
+      "costJpy": 1580,
+      "minutes": 95
+    },
+    {
+      "day": 8,
+      "from": "Tokyo",
+      "to": "Odawara",
+      "mode": "shinkansen Kodama/Hikari kursi bebas",
+      "costJpy": 3280,
+      "minutes": 36
+    },
+    {
+      "day": 8,
+      "from": "Odawara",
+      "to": "Hakone Yumoto",
+      "mode": "kereta Hakone Tozan",
+      "costJpy": 360,
+      "minutes": 15
+    },
+    {
+      "day": 8,
+      "from": "Hakone Yumoto",
+      "to": "Odawara",
+      "mode": "kereta Hakone Tozan",
+      "costJpy": 360,
+      "minutes": 15
+    },
+    {
+      "day": 8,
+      "from": "Odawara",
+      "to": "Tokyo",
+      "mode": "shinkansen Kodama/Hikari kursi bebas",
+      "costJpy": 3280,
+      "minutes": 36
+    },
+    {
+      "day": 9,
+      "from": "Tokyo",
+      "to": "Narita",
+      "mode": "kereta Keisei (Ueno ke Narita)",
+      "costJpy": 1050,
+      "minutes": 55
+    }
+  ]
+}

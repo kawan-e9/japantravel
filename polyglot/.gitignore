@@ -1,0 +1,11 @@
+# Hasil build lokal modul polyglot — dibangun ulang oleh 15-shell/build.sh
+08-c/itinerary_demo
+08-c/libitinerary_core.so
+09-cpp/route_optimizer
+04-java/*.class
+06-go/itinerary-service
+07-rust/target/
+10-csharp/bin/
+10-csharp/obj/
+__pycache__/
+*.jar

@@ -20,6 +20,10 @@ Panduan lapangan pribadi untuk perjalanan musim dingin Jepang
   (lihat [SYNC-GUIDE.md](SYNC-GUIDE.md))
 - Bekerja offline sebagai PWA
 
+## Polyglot 15 bahasa
+Showcase polyglot 15 bahasa ada di dalam repo Japan Travel ini —
+lihat [`polyglot/README.md`](polyglot/README.md).
+
 ## Struktur
 | File | Isi |
 |---|---|
