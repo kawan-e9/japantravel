@@ -3398,9 +3398,9 @@ const STAMP_BOOK = [
   ["Hari 2 · Sungai Tone & Sekiyado","Hari tenang di tepi sungai, masak sambal bersama kawan, lalu berendam air panas.","古河","#33526b"],
   ["Hari 3 · Nikko Toshogu","Naik ke pegunungan: gerbang emas Yomeimon di antara cedar raksasa dan Jembatan Shinkyo.","日光","#b8860b"],
   ["Hari 4 · Pasar & Asakusa","Pagi di pasar ikan Toyosu/Tsukiji, siang berjalan di lorong tua Asakusa, sore Akihabara.","浅草","#2e6f8e"],
-  ["Hari 5 · Lonceng Tahun Baru","Pindah ke Tokyo, senja di teluk, malam terakhir tahun ini lonceng Zojo-ji berbunyi.","除夜","#b6362b"],
+  ["Hari 5 · Lonceng Tahun Baru","Pindah ke Tokyo dan bertemu kawan — tujuan utamamu. Malamnya lonceng Zojo-ji menutup tahun.","除夜","#b6362b"],
   ["Hari 6 · Tahun Baru di Tokyo","Hari pertama tahun baru: kuil kucing Gotoku-ji dan doa awal tahun.","元日","#d96c85"],
-  ["Hari 7 · Istana & Ginza","Salam Tahun Baru di Istana Kekaisaran, lalu lampu kota Ginza.","皇居","#e76f51"],
+  ["Hari 7 · Istana & Ginza","Melihat Kaisar di Istana Kekaisaran — tujuan keduamu setelah bertemu kawan. Stempel emas khusus bab ini.","皇居","#b8860b"],
   ["Hari 8 · Kamakura","Kota samurai tua: Buddha besar, kuil di bukit, dan angin laut.","鎌倉","#4a90b8"],
   ["Hari 9 · Hakone Onsen","Uap onsen di pegunungan, Fuji mengintip dari kejauhan.","箱根","#5b8c5a"],
   ["Hari 10 · Narita → Pulang","Bab penutup: ransel penuh cerita, stempel terakhir melengkapi gambar.","完結","#8c2f26"]
