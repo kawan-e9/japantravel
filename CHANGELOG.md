@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.24 — 18 Desember 2026
+- Kartu bab dan Buku Stempel mengikuti bahasa zen sampul (kertas krem, ruang napas)
+
 ## 3.21 — 18 Desember 2026
 - Sampul buku didesain ulang ala zen/MUJI: ensō, ruang kosong, tanpa nama, kalimat 会いたい人に、会いに行く冬
 
