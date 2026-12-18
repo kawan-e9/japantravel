@@ -3400,7 +3400,7 @@ const STAMP_BOOK = [
   ["Hari 4 · Pasar & Asakusa","Pagi di pasar ikan Toyosu/Tsukiji, siang berjalan di lorong tua Asakusa, sore Akihabara.","浅草","#2e6f8e"],
   ["Hari 5 · Lonceng Tahun Baru","Pindah ke Tokyo dan bertemu kawan — tujuan utamamu. Malamnya lonceng Zojo-ji menutup tahun.","除夜","#b6362b"],
   ["Hari 6 · Tahun Baru di Tokyo","Hari pertama tahun baru: kuil kucing Gotoku-ji dan doa awal tahun.","元日","#d96c85"],
-  ["Hari 7 · Istana & Ginza","Melihat Kaisar di Istana Kekaisaran — tujuan keduamu setelah bertemu kawan. Stempel emas khusus bab ini.","皇居","#b8860b"],
+  ["Hari 7 · Istana & Ginza","新年一般参賀 (Shinnen Ippan Sanga) di Istana Kekaisaran — tujuan keduamu setelah bertemu kawan. Stempel emas khusus bab ini.","皇居","#b8860b"],
   ["Hari 8 · Kamakura","Kota samurai tua: Buddha besar, kuil di bukit, dan angin laut.","鎌倉","#4a90b8"],
   ["Hari 9 · Hakone Onsen","Uap onsen di pegunungan, Fuji mengintip dari kejauhan.","箱根","#5b8c5a"],
   ["Hari 10 · Narita → Pulang","Bab penutup: ransel penuh cerita, stempel terakhir melengkapi gambar.","完結","#8c2f26"]
@@ -3456,7 +3456,7 @@ const BOOK_CHAPTERS=[
   ["第一日 · 27 DES","Daeso → Koga"],["第二日 · 28 DES","Sungai Tone & Sekiyado"],
   ["第三日 · 29 DES","Nikko Toshogu"],["第四日 · 30 DES","Pasar & Asakusa"],
   ["第五日 · 31 DES","Bertemu Kawan & Lonceng Tahun Baru"],["第六日 · 1 JAN","Tahun Baru di Tokyo"],
-  ["第七日 · 2 JAN","Melihat Kaisar"],["第八日 · 3 JAN","Kamakura / Hakone"],
+  ["第七日 · 2 JAN","新年一般参賀 · Shinnen Ippan Sanga"],["第八日 · 3 JAN","Kamakura / Hakone"],
   ["第九日 · 4 JAN","Tokyo → Narita"],["第十日 · 5 JAN","Pulang"]
 ];
 function renderBookChapter(){
