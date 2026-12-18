@@ -3390,3 +3390,64 @@ function renderBus51(){
   setInterval(renderBus51,60000);
 })();
 
+/* ===== Buku Stempel Perjalanan (storytelling emaki + eki stamp/goshuin) =====
+   Tiap hari selesai = satu stempel; 10 stempel membuka satu gambar gabungan.
+   Kemajuan disimpan terpisah agar tidak mengganggu data aplikasi lain. */
+const STAMP_BOOK = [
+  ["Hari 1 · Daeso → Koga","Bab pembuka: menyeberang langit musim dingin, tiba di rumah kawan di Koga dan dijemput di stasiun.","到着","#c73e2e"],
+  ["Hari 2 · Sungai Tone & Sekiyado","Hari tenang di tepi sungai, masak sambal bersama kawan, lalu berendam air panas.","古河","#33526b"],
+  ["Hari 3 · Nikko Toshogu","Naik ke pegunungan: gerbang emas Yomeimon di antara cedar raksasa dan Jembatan Shinkyo.","日光","#b8860b"],
+  ["Hari 4 · Pasar & Asakusa","Pagi di pasar ikan Toyosu/Tsukiji, siang berjalan di lorong tua Asakusa, sore Akihabara.","浅草","#2e6f8e"],
+  ["Hari 5 · Lonceng Tahun Baru","Pindah ke Tokyo, senja di teluk, malam terakhir tahun ini lonceng Zojo-ji berbunyi.","除夜","#b6362b"],
+  ["Hari 6 · Tahun Baru di Tokyo","Hari pertama tahun baru: kuil kucing Gotoku-ji dan doa awal tahun.","元日","#d96c85"],
+  ["Hari 7 · Istana & Ginza","Salam Tahun Baru di Istana Kekaisaran, lalu lampu kota Ginza.","皇居","#e76f51"],
+  ["Hari 8 · Kamakura","Kota samurai tua: Buddha besar, kuil di bukit, dan angin laut.","鎌倉","#4a90b8"],
+  ["Hari 9 · Hakone Onsen","Uap onsen di pegunungan, Fuji mengintip dari kejauhan.","箱根","#5b8c5a"],
+  ["Hari 10 · Narita → Pulang","Bab penutup: ransel penuh cerita, stempel terakhir melengkapi gambar.","完結","#8c2f26"]
+];
+const SB_KEY="jwfg_stamp_book_v1";
+function sbLoad(){ try{ const v=JSON.parse(localStorage.getItem(SB_KEY)||"[]"); return Array.isArray(v)?v:[]; }catch(e){ return []; } }
+function sbSave(v){ try{ localStorage.setItem(SB_KEY,JSON.stringify(v)); }catch(e){} }
+function renderStampBook(){
+  const wrap=document.getElementById("sb-stamps"); if(!wrap) return;
+  const done=sbLoad();
+  const story=document.getElementById("sb-story"), count=document.getElementById("sb-count"), btn=document.getElementById("sb-complete");
+  const n=done.length, last=n?Math.max.apply(null,done):0;
+  if(count) count.textContent=n+" / 10 stempel";
+  if(story) story.innerHTML = n===0
+    ? "<strong>Prolog.</strong> Buku ini masih kosong. Selesaikan Hari 1 untuk stempel pertamamu — tiap stempel membuka satu potong gambar besar di atas."
+    : n<10 ? "<strong>"+STAMP_BOOK[last-1][0]+"</strong><br>"+STAMP_BOOK[last-1][1]
+    : "<strong>完結 · Tamat.</strong><br>Sepuluh stempel menyatu: matahari terbit, Fuji bersalju, torii, sakura, lampion, dan salju — satu gambar utuh perjalananmu. Unduh sebagai kenang-kenangan.";
+  wrap.innerHTML=STAMP_BOOK.map((d,i)=>{
+    const got=done.includes(i+1);
+    return `<button type="button" data-sb-day="${i+1}" title="${d[0]}" aria-label="Stempel ${d[0]}" style="width:52px;height:52px;border-radius:50%;cursor:pointer;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;border:2.5px ${got?"solid "+d[3]:"dashed #b9ac93"};color:${got?d[3]:"#a2937a"};transform:rotate(${got?((i%3)-1)*6:0}deg);"><span style="font-size:14px;line-height:1;">${got?d[2]:"？"}</span><span style="font-size:8.5px;line-height:1.2;">Hari ${i+1}</span></button>`;
+  }).join("");
+  document.querySelectorAll("[data-sb-piece]").forEach(el=>{
+    el.setAttribute("opacity", done.includes(+el.getAttribute("data-sb-piece")) ? "1" : "0.12");
+  });
+  if(btn){ btn.disabled=n>=10; btn.textContent=n<10?"Selesaikan hari berikutnya · Stempel!":"Buku selesai 🎉"; }
+  wrap.querySelectorAll("[data-sb-day]").forEach(b=>b.addEventListener("click",()=>{
+    const day=+b.getAttribute("data-sb-day"); let v=sbLoad();
+    v=v.includes(day)?v.filter(x=>x!==day):v.concat(day).sort((a,b2)=>a-b2);
+    sbSave(v); renderStampBook();
+    if(typeof toast==="function") toast(v.includes(day)?"Stempel Hari "+day+" terkumpul!":"Stempel Hari "+day+" dibatalkan");
+  }));
+}
+(function(){
+  const btn=document.getElementById("sb-complete"), reset=document.getElementById("sb-reset"), dl=document.getElementById("sb-download");
+  if(!btn) return;
+  btn.addEventListener("click",()=>{
+    let v=sbLoad(); const next=[1,2,3,4,5,6,7,8,9,10].find(d=>!v.includes(d));
+    if(next){ v.push(next); v.sort((a,b)=>a-b); sbSave(v); renderStampBook();
+      if(typeof toast==="function") toast("Stempel Hari "+next+" terkumpul!"); }
+  });
+  if(reset) reset.addEventListener("click",()=>{ sbSave([]); renderStampBook(); });
+  if(dl) dl.addEventListener("click",()=>{
+    const svg=document.getElementById("sb-svg"); if(!svg) return;
+    const blob=new Blob([new XMLSerializer().serializeToString(svg)],{type:"image/svg+xml"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+    a.download="buku-stempel-japan-winter.svg"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  });
+  renderStampBook();
+})();
+

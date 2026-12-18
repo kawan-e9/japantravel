@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.18 — 18 Desember 2026
+- Buku Stempel Perjalanan: storytelling emaki, tiap hari selesai memberi stempel ala eki stamp/goshuin, 10 stempel menyatu membuka satu gambar gabungan yang bisa diunduh; kemajuan tersimpan di perangkat
+
 ## 3.17 — 18 Desember 2026
 - Oarai 29 Des diganti Nikko Toshogu (Koga 07.30 → Nikko 09.28 via Utsunomiya, Toshogu ¥1.600, pulang sore dijemput di Stasiun Koga); Ashikaga Flower Park illumination + drone show 19.00 dicatat sebagai Plan B
 - Jadwal bus pedesaan JR Bus Kanto rute 51 Higashiyamata ↔ Stasiun Koga (¥570) kini interaktif di aplikasi: pilih arah + hari kerja/libur, bus berikutnya disorot
