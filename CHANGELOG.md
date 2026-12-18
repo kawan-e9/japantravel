@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.21 — 18 Desember 2026
+- Sampul buku didesain ulang ala zen/MUJI: ensō, ruang kosong, tanpa nama, kalimat 会いたい人に、会いに行く冬
+
 ## 3.20 — 18 Desember 2026
 - Konsep buku penuh: sampul emaki, daftar bab, navigasi bab per hari dengan stempel di tiap bab; peta/transport/anggaran sebagai lampiran
 
