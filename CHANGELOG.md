@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.20 — 18 Desember 2026
+- Konsep buku penuh: sampul emaki, daftar bab, navigasi bab per hari dengan stempel di tiap bab; peta/transport/anggaran sebagai lampiran
+
 ## 3.18 — 18 Desember 2026
 - Buku Stempel Perjalanan: storytelling emaki, tiap hari selesai memberi stempel ala eki stamp/goshuin, 10 stempel menyatu membuka satu gambar gabungan yang bisa diunduh; kemajuan tersimpan di perangkat
 

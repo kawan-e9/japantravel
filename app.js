@@ -3451,3 +3451,55 @@ function renderStampBook(){
   renderStampBook();
 })();
 
+/* ===== Konsep buku penuh: sampul, daftar bab, navigasi bab ===== */
+const BOOK_CHAPTERS=[
+  ["第一日 · 27 DES","Daeso → Koga"],["第二日 · 28 DES","Sungai Tone & Sekiyado"],
+  ["第三日 · 29 DES","Nikko Toshogu"],["第四日 · 30 DES","Pasar & Asakusa"],
+  ["第五日 · 31 DES","Bertemu Kawan & Lonceng Tahun Baru"],["第六日 · 1 JAN","Tahun Baru di Tokyo"],
+  ["第七日 · 2 JAN","Melihat Kaisar"],["第八日 · 3 JAN","Kamakura / Hakone"],
+  ["第九日 · 4 JAN","Tokyo → Narita"],["第十日 · 5 JAN","Pulang"]
+];
+function renderBookChapter(){
+  const k=document.getElementById("bc-kicker"); if(!k) return;
+  const day=(typeof st!=="undefined"&&st.day)?st.day:1;
+  const ch=BOOK_CHAPTERS[day-1], sb=STAMP_BOOK[day-1], done=sbLoad(), got=done.includes(day);
+  k.textContent=ch[0];
+  document.getElementById("bc-title").textContent=ch[1];
+  document.getElementById("bc-story").textContent=sb[1];
+  const stamp=document.getElementById("bc-stamp");
+  stamp.textContent=got?sb[2]:"？";
+  stamp.style.border="2.5px "+(got?"solid "+sb[3]:"dashed #b9ac93");
+  stamp.style.color=got?sb[3]:"#a2937a";
+  document.getElementById("bc-done").textContent=got?"Stempel terkumpul ✓":"Hari selesai · Cap stempel";
+  document.getElementById("bc-prog").textContent="Bab "+day+" dari 10 · "+done.length+" stempel terkumpul";
+}
+function bookGo(day){
+  day=Math.min(10,Math.max(1,day));
+  if(typeof st!=="undefined"){ st.day=day; if(typeof save==="function") save(); }
+  if(typeof renderSchedule==="function") renderSchedule();
+  renderBookChapter(); renderStampBook();
+  document.getElementById("book-chapter")?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+(function(){
+  const open=document.getElementById("book-open"); if(!open) return;
+  open.addEventListener("click",()=>bookGo((typeof st!=="undefined"&&st.day)?st.day:1));
+  const tocBtn=document.getElementById("book-toc"), toc=document.getElementById("book-toc-list");
+  tocBtn?.addEventListener("click",()=>{
+    const show=toc.style.display==="none";
+    toc.style.display=show?"block":"none";
+    if(show) toc.innerHTML=BOOK_CHAPTERS.map((c,i)=>
+      `<button type="button" data-book-day="${i+1}" style="display:flex;justify-content:space-between;width:100%;text-align:left;padding:10px 12px;margin-bottom:6px;border:1px solid #d8c9a3;border-radius:10px;background:rgba(255,255,255,.55);cursor:pointer;color:#2b2620;"><span><strong>${c[0]}</strong> · ${c[1]}</span><span>${sbLoad().includes(i+1)?STAMP_BOOK[i][2]:"？"}</span></button>`).join("");
+    toc.querySelectorAll("[data-book-day]").forEach(b=>b.addEventListener("click",()=>bookGo(+b.getAttribute("data-book-day"))));
+  });
+  document.getElementById("bc-prev")?.addEventListener("click",()=>bookGo(((typeof st!=="undefined"&&st.day)?st.day:1)-1));
+  document.getElementById("bc-next")?.addEventListener("click",()=>bookGo(((typeof st!=="undefined"&&st.day)?st.day:1)+1));
+  document.getElementById("bc-done")?.addEventListener("click",()=>{
+    const day=(typeof st!=="undefined"&&st.day)?st.day:1; let v=sbLoad();
+    v=v.includes(day)?v.filter(x=>x!==day):v.concat(day).sort((a,b)=>a-b);
+    sbSave(v); renderBookChapter(); renderStampBook();
+    if(typeof toast==="function") toast(v.includes(day)?"Stempel Bab "+day+" terkumpul!":"Stempel Bab "+day+" dibatalkan");
+  });
+  renderBookChapter();
+  setInterval(renderBookChapter,1500);
+})();
+
