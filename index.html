@@ -85,8 +85,8 @@
       <div>
         <div class="jp-mast-kicker" id="jp-mast-kicker">令和八年―九年 · 関東冬紀行</div>
         <h1 class="jp-headline" id="jp-headline"><ruby>冬<rt>ふゆ</rt></ruby>の<ruby>関東<rt>かんとう</rt></ruby>を、<br><ruby>静<rt>しず</rt></ruby>かに<ruby>歩<rt>ある</rt></ruby>く。</h1>
-        <p class="jp-mast-sub"><span id="jp-mast-sub-jp" style="display:inline;margin:0;font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--matcha);">常総・東京・箱根 — 十日間の旅程</span>
-          <span id="jp-mast-sub-id">Berjalan tenang menyusuri Kanto di musim dingin. Jōsō, Tokyo, Hakone — sepuluh hari, satu ransel, tanpa terburu-buru.</span>
+        <p class="jp-mast-sub"><span id="jp-mast-sub-jp" style="display:inline;margin:0;font-family:var(--serif);font-size:14px;font-weight:700;letter-spacing:.18em;color:var(--matcha);">古河・東京・箱根 — 十日間の旅程</span>
+          <span id="jp-mast-sub-id">Berjalan tenang menyusuri Kanto di musim dingin. Koga, Tokyo, Hakone — sepuluh hari, satu ransel, tanpa terburu-buru.</span>
         </p>
         <div class="jp-mast-meta" id="jp-mast-meta"><span>十二月二十七日</span><i></i><span>一月五日</span><i></i><span>十日間</span></div>
       </div>
@@ -187,8 +187,8 @@
     (function(){
       var PTS=[
         {id:'narita',n:'Narita (NRT)',lat:35.772,lon:140.392,c:'#e85298',d:'27 Des & 4–5 Jan',t:'Mendarat ZE603 27 Des 17.45, malam terakhir ART HOTEL Narita 4 Jan, pulang YP732 5 Jan 12.30. Asakusa Line/Keisei nyambung ke Tokyo.'},
-        {id:'ishige',n:'Ishige, Jōsō',lat:36.083,lon:139.984,c:'#80c241',d:'27–31 Des',t:'Basecamp rumah kawan 4 malam. Kinu/Toyoda Castle, masak, Kinunoyu. Kereta Kantetsu dari Toride.'},
-        {id:'oarai',n:'Oarai',lat:36.313,lon:140.575,c:'#00a7db',d:'29 Des',t:'Trip pantai Ibaraki: Oarai Isosaki Jinja & pasar ikan. Pulang lagi ke Ishige malamnya.'},
+        {id:'koga',n:'Koga, Higashiyamata',lat:36.1616255,lon:139.8194191,c:'#80c241',d:'27–31 Des',t:'Basecamp rumah kawan 4 malam. Sungai Tone/Sekiyado eksterior, masak, Ichinoyu. Antar-jemput mobil kawan di Stasiun Koga.'},
+        {id:'nikko',n:'Nikko Toshogu',lat:36.753,lon:139.600,c:'#00a7db',d:'29 Des',t:'Day trip Nikko: Toshogu, Yomeimon, Jembatan Shinkyo. Pulang sore ke Koga, dijemput di stasiun.'},
         {id:'asakusa',n:'Asakusa',lat:35.711,lon:139.796,c:'#f39700',d:'30 Des & 1 Jan',t:'Senso-ji, Nakamise, Toyosu/Tsukiji. Metro Ginza + Toei Asakusa — gerbangnya beda, ikuti warna operator.'},
         {id:'ginza',n:'Ginza / Shinbashi',lat:35.671,lon:139.765,c:'#f39700',d:'1–2 Jan',t:'Buffet solo Shinbashi-ya 1 Jan, cadangan Shabu-Yo Ginza 2 Jan. Ginza Line lurus ke Asakusa.'},
         {id:'hamamatsucho',n:'Hamamatsucho',lat:35.655,lon:139.757,c:'#80c241',d:'1–4 Jan',t:'Basecamp Tokyo 9h nine hours. JR Yamanote + Toei Oedo (Daimon). Zojoji & Shiba Park jalan kaki.'},
@@ -198,7 +198,7 @@
         {id:'odawara',n:'Odawara',lat:35.256,lon:139.155,c:'#0072bc',d:'3 Jan',t:'Shinkansen Kodama/Hikari ±35 menit (Nozomi tidak berhenti). Lanjut bus/Tozan ke Hakone.'},
         {id:'hakone',n:'Hakone (Tenzan)',lat:35.232,lon:139.103,c:'#009944',d:'3 Jan',t:'Onsen tenang Tenzan Tojigo ¥1.450 tunai, tato dilarang. Pulang ke Tokyo ±16.30.'}
       ];
-      var ROUTE=['narita','ishige','oarai','ishige','asakusa','hamamatsucho','sengakuji','gotokuji','tokyo','odawara','hakone','tokyo','narita'];
+      var ROUTE=['narita','koga','nikko','koga','asakusa','hamamatsucho','sengakuji','gotokuji','tokyo','odawara','hakone','tokyo','narita'];
       function X(lon){return (lon-138.85)*430;} function Y(lat){return (36.55-lat)*430;}
       var byId={}; PTS.forEach(function(p){byId[p.id]=p;});
       var world=document.getElementById('imap-world'); if(!world) return;
@@ -271,7 +271,7 @@
       <div class="card-hd">
         <span class="card-lbl">路線図 · Peta Jalur Kereta Interaktif</span>
         <div class="row">
-          <button type="button" class="btn btn-sm btn-matcha" id="c-ibaraki" data-act="corr" data-c="ibaraki">Jōsō &amp; Oarai</button>
+          <button type="button" class="btn btn-sm btn-matcha" id="c-ibaraki" data-act="corr" data-c="ibaraki">Koga &amp; Nikko</button>
           <button type="button" class="btn btn-sm" id="c-tokyo" data-act="corr" data-c="tokyo">Tokyo</button>
           <button type="button" class="btn btn-sm" id="c-kamakura" data-act="corr" data-c="kamakura">Kamakura</button>
         </div>
@@ -361,9 +361,9 @@
         <button type="button" class="btn btn-sm" data-act="route-swap">⇄ Tukar</button>
       </div>
       <div class="row" style="margin-bottom:9px;">
-        <button type="button" class="btn btn-sm" data-act="route-preset" data-i="0">成田→石下 27 Des</button>
-        <button type="button" class="btn btn-sm" data-act="route-preset" data-i="1">石下→大洗 29 Des</button>
-        <button type="button" class="btn btn-sm" data-act="route-preset" data-i="2">石下→浅草 30 Des</button>
+        <button type="button" class="btn btn-sm" data-act="route-preset" data-i="0">成田→古河 27 Des</button>
+        <button type="button" class="btn btn-sm" data-act="route-preset" data-i="1">古河→日光 29 Des</button>
+        <button type="button" class="btn btn-sm" data-act="route-preset" data-i="2">古河→浅草 30 Des</button>
         <button type="button" class="btn btn-sm" data-act="route-preset" data-i="3">東京→小田原 3 Jan</button>
         <button type="button" class="btn btn-sm" data-act="route-preset" data-i="4">上野→成田 4 Jan</button>
       </div>
@@ -374,9 +374,35 @@
         <button type="button" class="btn btn-sm" data-act="route-open" data-app="navitime">NAVITIME</button>
       </div>
       <div style="font-size:11px;color:var(--sumi);margin-top:9px;line-height:1.55;">
-        時刻表 resmi Kantetsu Ishige (revisi 14 Mar 2026):
-        <button type="button" class="btn btn-sm" data-act="ext" data-t="時刻表 石下駅 Kantetsu" data-u="https://www.kantetsu.co.jp/train/files/ishige.pdf">PDF 石下駅</button>
-        <button type="button" class="btn btn-sm" data-act="ext" data-t="時刻表 石下 駅探" data-u="https://ekitan.com/timetable/railway/line-station/268-15/d1">駅探 Ekitan</button>
+        Cadangan tanpa jemputan: bus JR Bus Kanto rute 51 Higashiyamata ↔ Stasiun Koga ¥570, cek jadwal akhir tahun:
+        <button type="button" class="btn btn-sm" data-act="ext" data-t="JR Bus Kanto" data-u="https://www.jrbuskanto.co.jp">JR Bus Kanto</button>
+        <button type="button" class="btn btn-sm" data-act="ext" data-t="時刻表 古河 駅探" data-u="https://ekitan.com/">駅探 Ekitan</button>
+      </div>
+    </div>
+
+
+    <div class="card" id="bus51-card">
+      <div class="card-hd"><span class="card-lbl">田舎バス · Jadwal Bus Pedesaan 51 Higashiyamata ↔ Stasiun Koga</span></div>
+      <div style="font-size:11.5px;color:var(--sumi);margin-bottom:9px;line-height:1.55;">
+        Cadangan tanpa jemputan kawan: JR Bus Kanto rute 51, <strong>¥570 sekali jalan</strong>, bisa Suica/PASMO.
+        Jadwal revisi 3 Okt 2026. Pilih arah dan jenis hari — bus berikutnya dari jam sekarang (JST) disorot.
+        29–31 Des cek lagi apakah memakai jadwal hari kerja, libur, atau khusus akhir tahun.
+      </div>
+      <div class="row" style="margin-bottom:8px;">
+        <select id="bus51-dir" style="flex:1;min-width:0;" aria-label="Arah bus">
+          <option value="toKoga">東山田 Higashiyamata → 古河駅 Stasiun Koga</option>
+          <option value="toHigashi">古河駅 Stasiun Koga → 東山田 Higashiyamata</option>
+        </select>
+        <select id="bus51-day" style="flex:1;min-width:0;" aria-label="Jenis hari">
+          <option value="weekday">Hari kerja</option>
+          <option value="holiday">Sabtu / libur</option>
+        </select>
+      </div>
+      <div id="bus51-next" style="font-size:12.5px;font-weight:800;color:var(--matcha);margin-bottom:8px;"></div>
+      <div id="bus51-list" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
+      <div style="font-size:11px;color:var(--sumi);margin-top:9px;line-height:1.55;">
+        Terakhir dari Higashiyamata 18.42 (semua hari). Terakhir dari Stasiun Koga 20.20 hari kerja / 20.50 Sabtu-libur —
+        kedatangan 27 Des malam tetap lewat bus terakhir, jadi malam pertama wajib jemputan/taksi.
       </div>
     </div>
 
@@ -405,7 +431,7 @@
         <select id="last-from" style="flex:1;min-width:0;" aria-label="Dari stasiun"></select>
       </div>
       <div class="row">
-        <button type="button" class="btn btn-sm btn-hanko" data-act="last-train" data-to="石下">終電 → 石下 Ishige</button>
+        <button type="button" class="btn btn-sm btn-hanko" data-act="last-train" data-to="古河">終電 → 古河 Koga</button>
         <button type="button" class="btn btn-sm btn-matcha" data-act="last-train" data-to="浜松町">終電 → 浜松町 Hamamatsucho</button>
         <button type="button" class="btn btn-sm" data-act="last-train" data-to="成田空港第2・第3ビル">終電 → 成田空港</button>
       </div>
@@ -417,11 +443,11 @@
       </div>
       <div class="row" style="margin-bottom:8px;">
         <select id="city-sel" style="flex:1;min-width:0;" aria-label="Kota">
-          <option value="joso">常総 Jōsō / Ishige</option>
+          <option value="koga">古河 Koga / Higashiyamata</option>
           <option value="tokyo" selected>東京 Tokyo / Hamamatsucho</option>
           <option value="kamakura">鎌倉 Kamakura</option>
           <option value="narita">成田 Narita</option>
-          <option value="oarai">大洗 Oarai</option>
+          <option value="nikko">日光 Nikko</option>
         </select>
       </div>
       <div id="weather-box" style="font-size:12.5px;color:var(--sumi);line-height:1.6;">Ketuk Cuaca Live saat online. Data terakhir tersimpan untuk offline.</div>
@@ -452,7 +478,7 @@
         <strong style="font-weight:900;">Ueno:</strong> loker ecute &amp; gerbang Park; toilet di concourse utama.<br>
         <strong style="font-weight:900;">Kamakura:</strong> loker JR Kamakura sisi timur; toilet stasiun &amp; dekat Hachimangu.<br>
         <strong style="font-weight:900;">Narita T2/3:</strong> loker &amp; shower di terminal; shuttle ART HOTEL halte 26 (T2).<br>
-        <strong style="font-weight:900;">Ishige/Toride:</strong> loker terbatas, jangan andalkan untuk koper besar.<br>
+        <strong style="font-weight:900;">Koga:</strong> loker terbatas, jangan andalkan untuk koper besar; ransel utama tinggal di rumah kawan saat day trip.<br>
         Tarif loker umumnya ¥400–¥700/hari menurut ukuran; siapkan koin ¥100 dan Suica.
       </div>
     </div>
@@ -616,7 +642,7 @@
           <option value="Ginza">Ginza &amp; Shiba</option>
           <option value="Kanagawa">Kamakura &amp; Yokohama</option>
           <option value="Narita">Narita &amp; Chiba</option>
-          <option value="Joso">Jōsō &amp; Oarai</option>
+          <option value="Koga">Koga &amp; Nikko</option>
         </select>
       </div>
       <div id="food-list"></div>
@@ -627,7 +653,7 @@
     <div class="card">
       <div class="card-hd">
         <span class="card-lbl">Pencatat Pengeluaran Harian (¥)</span>
-        <span class="tag tag-ok" id="b-pill">¥0 / ¥68,950</span>
+        <span class="tag tag-ok" id="b-pill">¥0 / ¥64,650</span>
       </div>
       <div class="row" style="margin-bottom:7px;">
         <select id="e-day" style="flex:1 1 120px;"></select>
@@ -671,12 +697,12 @@
         </div>
       </div>
       <div class="row" style="margin-bottom:8px;">
-        <input type="number" id="fx-in" value="68950" style="flex:1;" min="0" inputmode="numeric">
+        <input type="number" id="fx-in" value="64650" style="flex:1;" min="0" inputmode="numeric">
         <strong>JPY</strong>
       </div>
       <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;background:var(--washi);padding:9px;border-radius:9px;border:1px solid var(--rule);">
-        <div><div style="font-size:10.5px;color:var(--sumi);">Won</div><strong id="fx-krw" style="font-size:15px;">KRW 620,550</strong></div>
-        <div><div style="font-size:10.5px;color:var(--sumi);">Rupiah (~Rp105)</div><strong id="fx-idr" style="font-size:15px;">Rp 7.176.750</strong></div>
+        <div><div style="font-size:10.5px;color:var(--sumi);">Won</div><strong id="fx-krw" style="font-size:15px;">KRW 581,850</strong></div>
+        <div><div style="font-size:10.5px;color:var(--sumi);">Rupiah (~Rp105)</div><strong id="fx-idr" style="font-size:15px;">Rp 6.788.250</strong></div>
         <div><div style="font-size:10.5px;color:var(--sumi);">Tax-Free (≥¥5.000)</div><strong id="fx-tf" style="color:var(--matcha);">✅ Memenuhi</strong></div>
       </div>
       <div id="budget-breakdown" style="margin-top:9px;font-size:11.5px;color:var(--sumi);line-height:1.55;"></div>

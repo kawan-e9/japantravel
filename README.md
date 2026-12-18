@@ -1,7 +1,7 @@
 # 冬旅案内 · Japan Winter Field Guide
 
 Panduan lapangan pribadi untuk perjalanan musim dingin Jepang
-**27 Desember 2026 – 5 Januari 2027**: Jōsō, Tokyo, Hakone, Narita.
+**27 Desember 2026 – 5 Januari 2027**: Koga, Tokyo, Hakone, Narita.
 
 🌐 **Buka aplikasi:** https://kawan-e9.github.io/japantravel/
 

@@ -13,11 +13,11 @@ const HERO_SLIDES = [
   },
   {
     id:"hotel",
-    jp:"常総石下 · 9h浜松町 · 成田美湯",
+    jp:"古河東山田 · 9h浜松町 · 成田美湯",
     kicker:"02 / AKOMODASI TERBARU · 27 DES - 5 JAN",
-    title:"Ishige (27-31 Des) · 9h Hamamatsucho (1-4 Jan)",
-    spec:"27-31 Des Rumah Kawan Ishige · 31 Des Rumah Teman Tokyo · 1-4 Jan 9h Hamamatsucho (#1801710619) · 4-5 Jan ART HOTEL Narita",
-    desc:"Menginap di Ishige, Jōsō (Ibaraki) sampai pagi 31 Des. Malam 31 Des di rumah teman pusat Tokyo, lanjut 9h Hamamatsucho (1-4 Jan) & ART HOTEL Narita (4-5 Jan).",
+    title:"Koga (27-31 Des) · 9h Hamamatsucho (1-4 Jan)",
+    spec:"27-31 Des Rumah Kawan Koga (dijemput di Stasiun Koga) · 31 Des Rumah Teman Tokyo · 1-4 Jan 9h Hamamatsucho (#1801710619) · 4-5 Jan ART HOTEL Narita",
+    desc:"Menginap di Higashiyamata, Koga (Ibaraki) sampai pagi 31 Des; antar-jemput mobil kawan di Stasiun Koga. Malam 31 Des di rumah teman pusat Tokyo, lanjut 9h Hamamatsucho (1-4 Jan) & ART HOTEL Narita (4-5 Jan).",
     btnText:"Buka Hari 04-05",
     btnAct:"day", btnVal:"4",
     secText:"Kartu Hotel JP",
@@ -28,7 +28,7 @@ const HERO_SLIDES = [
     jp:"豊洲市場・築地場外 · 年末年始案内",
     kicker:"03 / KALENDER LIBUR & PASAR · 30 DES",
     title:"Toyosu & Tsukiji Maju ke 30 Desember",
-    spec:"Prioritas Sebelum Libur · Senkyaku Banrai · Toyoda Castle Tutup 28 Des-4 Jan",
+    spec:"Prioritas Sebelum Libur · Senkyaku Banrai · Museum Sekiyado Tutup 28 Des-4 Jan",
     desc:"Banyak toko Tsukiji libur hingga awal Januari. Shinjuku Gyoen tutup 29 Des-3 Jan & Senin 4 Jan; Museum Edo-Tokyo diumumkan buka 4 Jan.",
     btnText:"Buka Hari 04 (30 Des)",
     btnAct:"day", btnVal:"4",
@@ -37,10 +37,10 @@ const HERO_SLIDES = [
   },
   {
     id:"budget",
-    jp:"旅費予算管理 · KRW 996,350",
+    jp:"旅費予算管理 · KRW 957,650",
     kicker:"04 / ANGGARAN · DI LUAR PESAWAT + HOTEL",
-    title:"Total Disiapkan KRW 996,350",
-    spec:"Batas KRW 1.000.000 · Harian ¥68,950 (KRW 620,550 @9.0) · Cadangan KRW 170.000",
+    title:"Total Disiapkan KRW 957,650",
+    spec:"Batas KRW 1.000.000 · Harian ¥64,650 (KRW 581,850 @9.0) · Cadangan KRW 170.000",
     desc:"Sudah termasuk bus Daeso-Incheon PP, eSIM, asuransi, kebutuhan kecil/loker/kairo, duty-free/oleh-oleh, dana darurat KRW 120.000, dan buffer kurs KRW 50.000.",
     btnText:"Buka Anggaran",
     btnAct:"tab", btnVal:"page-budget",
@@ -65,7 +65,7 @@ const HERO_SLIDES = [
     kicker:"06 / REKOMENDASI ONSEN TENANG · TOKYO",
     title:"Toshimaen Niwa-no-Yu: Onsen Dewasa yang Hening",
     spec:"13 tahun ke atas · Taman Jepang 1.200 tsubo · 10.00-23.00 · Hari libur ¥3.300, tarif khusus tahun baru ¥3.400, night spa 18.00+ ¥2.400-2.500",
-    desc:"Pilihan onsen paling tenang di dalam Tokyo: khusus 13 tahun ke atas, rotenburo menghadap taman Jepang, handuk dan pakaian santai sudah termasuk. Dari Hamamatsucho naik Oedo Line ke Toshimaen sekitar 40 menit. Periode 26 Des-3 Jan tarif khusus. Tato tidak diperbolehkan. Alternatif yang sudah ada di itinerary: Kinunoyu 28 Des dan onsen ART HOTEL Narita 4 Jan.",
+    desc:"Pilihan onsen paling tenang di dalam Tokyo: khusus 13 tahun ke atas, rotenburo menghadap taman Jepang, handuk dan pakaian santai sudah termasuk. Dari Hamamatsucho naik Oedo Line ke Toshimaen sekitar 40 menit. Periode 26 Des-3 Jan tarif khusus. Tato tidak diperbolehkan. Alternatif yang sudah ada di itinerary: Ichinoyu Koga 28 Des dan onsen ART HOTEL Narita 4 Jan.",
     btnText:"Buka Hari 06 (1 Jan)",
     btnAct:"day", btnVal:"6",
     secText:"Situs Resmi Niwa-no-Yu",
@@ -87,80 +87,80 @@ const HERO_SLIDES = [
 
 const DAYS = [
   {
-    d:1, dt:"27 Des 2026", w:"Minggu", ti:"Daeso to Ishige", stay:"Jōsō, Ibaraki · Malam 1 dari 4 (Rumah Kawan)",
-    tr:3500, fd:2500, at:0, krw:54000,
-    focus:"Tiba di area Ishige, bukan mengejar atraksi setelah penerbangan.",
+    d:1, dt:"27 Des 2026", w:"Minggu", ti:"Daeso to Koga", stay:"Koga, Ibaraki · Malam 1 dari 4 (Rumah Kawan)",
+    tr:2500, fd:2500, at:0, krw:45000,
+    focus:"Tiba di Koga dan dijemput kawan di stasiun, bukan mengejar atraksi setelah penerbangan.",
     slots:[
       { id:"d1_1", t:"07.00-08.40", n:"Bus Daeso → Incheon T1 (sudah dipesan)", b:"ok", bt:"Kursi 03 · 우등 · 경기고속", d:"Sudah dipesan dan dibayar ₩22.100: Daeso → Incheon T1, 27 Des 2026 pukul 07.00, kursi 03, kelas 우등, operator 경기고속, durasi perkiraan 1 jam 40 menit (tiba sekitar 08.40). Tiba di terminal lebih awal dan siapkan QR tiket di aplikasi pemesanan.", m:"https://www.google.com/maps/search/Daeso+Bus+Terminal+Eumseong" },
       { id:"d1_2", t:"09.00-14.15", n:"Buffer ICN T1: check-in dan duty-free", b:"ok", bt:"Plafon Belanja", d:"Bus 07.00 membuat buffer panjang sebelum ZE603 15.20; cek jam buka counter check-in Eastar Jet di e-ticket/aplikasi. Setelah urusan penerbangan selesai, beli 1 slop rokok dan ginseng stick. Gunakan batas belanja gabungan pada anggaran, bukan belanja tanpa plafon.", m:"https://www.google.com/maps/search/Incheon+International+Airport+Terminal+1" },
       { id:"d1_3", t:"15.20-17.45", n:"Eastar Jet ZE603 (ICN T1 -> NRT T3)", b:"ok", bt:"Sesuai E-Ticket", d:"Jam mengikuti dokumen perjalananmu. Cocokkan kembali terminal, jadwal, dan ketentuan bagasi dengan e-ticket terbaru.", m:"https://www.google.com/maps/search/Narita+Airport+Terminal+3" },
       { id:"d1_4", t:"17.45-19.15", n:"Narita: QR VJW, Welcome Suica & ATM Konbini (7 Langkah)", b:"ok", bt:"Isi Awal ~¥3.000", d:"Checklist mendarat anti-ribet: (1) Aktifkan eSIM/roaming sebelum mendarat; (2) Siapkan screenshot QR Visit Japan Web (Imigrasi & Bea Cukai) offline + naikkan kecerahan layar; (3) Ambil Welcome Suica di stasiun T2/3 (~¥3.000) tanpa beli pass wisata yang tidak terpakai; (4) Tarik tunai yen secukupnya di ATM 7-Eleven / FamilyMart bandara (hindari tukar uang besar di counter money changer); (5) One-bag langsung jalan tanpa jasa kirim bagasi Yamato.", m:"https://www.google.com/maps/search/Narita+Airport+Terminal+2+3+Station" },
-      { id:"d1_5", t:"19.15-23.30", n:"Kereta menuju Ishige", b:"warn", bt:"Cek Koneksi Akhir", d:"Rute kerja: JR Narita Line via Narita dan Abiko, JR Joban ke Toride, lalu Kantetsu Joso Line ke Ishige, menuju 1425-4 Shinishige, Joso, Ibaraki 300-2706, Jepang. Cek koneksi terakhir saat tiba; waktu ini alokasi, bukan jadwal kereta terpesan.", m:"https://www.google.com/maps/dir/Narita+Airport+Terminal+2/1425-4+Shinishige,+Joso,+Ibaraki+300-2706,+Japan" }
+      { id:"d1_5", t:"19.15-22.30", n:"Kereta Narita → Ueno → Koga, dijemput kawan", b:"ok", bt:"Jemputan di Stasiun Koga", d:"Rute kerja: Keisei Main Line (特急 tanpa biaya tambahan, ±¥1.052 IC, ±75-80 mnt) dari Narita T2/3 ke Keisei-Ueno, jalan kaki singkat ke JR Ueno, lalu JR Utsunomiya Line ke Koga (±¥1.221 IC, ±62 mnt). Total tarif ±¥2.273; alokasi transport ¥2.500. Kawan menjemput dengan mobil di Stasiun Koga menuju rumah di 1815-506 Higashiyamata, Koga, Ibaraki 306-0112, Jepang (〒306-0112 茨城県古河市東山田1815-506), jadi bus terakhir ke Higashiyamata tidak jadi masalah. Kabari kawan saat kereta berangkat dari Ueno; waktu ini alokasi, bukan jadwal kereta terpesan, cek jadwal akhir tahun di aplikasi rute.", m:"https://www.google.com/maps/dir/Narita+Airport+Terminal+2/Koga+Station,+Ibaraki" }
     ],
-    move:"Narita T3 ke stasiun T2/3 dahulu. Joso Line menerima Suica. Cocokkan stasiun turun dan jemputan rumah kawan.",
+    move:"Narita T3 ke stasiun T2/3 dahulu. Keisei dan JR menerima Suica. Titik jemput: Stasiun Koga (古河駅), sepakati pintu keluar dan jam perkiraan tiba dengan kawan sebelum berangkat.",
     food:"Pilih lauk ayam, sapi, telur, atau ikan tanpa bahan babi. Malam dikoordinasikan di rumah kawan. Mirin/sake boleh; sertifikat halal bukan syarat.",
-    planb:"Jika kedatangan terlambat, cek sisa koneksi sebelum meninggalkan bandara. Hubungi kawan untuk titik jemput di Moriya/Toride. Taksi atau hotel darurat memakai dana cadangan."
+    planb:"Jika ZE603 terlambat, cek kereta Keisei/JR terakhir ke Koga sebelum meninggalkan bandara dan kabari kawan untuk menggeser jam jemput di Stasiun Koga. Bila kereta terakhir terlewat, taksi atau hotel darurat memakai dana cadangan."
   },
   {
-    d:2, dt:"28 Des 2026", w:"Senin", ti:"River, castle & hot spring", stay:"Jōsō, Ibaraki · Malam 2 dari 4 (Rumah Kawan)",
-    tr:2000, fd:2500, at:2200, krw:60300,
-    focus:"Foto eksterior Toyoda, masak, lalu berendam tanpa buru-buru.",
+    d:2, dt:"28 Des 2026", w:"Senin", ti:"Tone River, Sekiyado & hot spring", stay:"Koga, Ibaraki · Malam 2 dari 4 (Rumah Kawan)",
+    tr:1000, fd:2500, at:1200, krw:42300,
+    focus:"Hari lokal santai dari basecamp Koga: tepi Sungai Tone, eksterior Sekiyado, masak, lalu berendam.",
     slots:[
-      { id:"d2_1", t:"08.00-09.00", n:"Sarapan dan cek rute", b:"ok", bt:"Sesuai Posisi Kawan", d:"Berangkat dari rumah kawan (1425-4 Shinishige, Joso, Ibaraki 300-2706, Jepang). Toyoda Castle berada di kawasan Ishige; Kinunoyu berada di bagian selatan Joso.", m:"https://www.google.com/maps/search/1425-4+Shinishige,+Joso,+Ibaraki+300-2706,+Japan" },
-      { id:"d2_2", t:"09.00-11.30", n:"Sungai Kinu dan Toyoda", b:"red", bt:"Interior Tutup 28 Des-4 Jan", d:"Foto dari jalur publik dan eksterior Toyoda Castle. Interior tutup pada 28 Des-4 Jan; menara sekarang fasilitas modern (buka 1992).", m:"https://www.google.com/maps/search/Toyoda+Castle+Joso+Ibaraki" },
-      { id:"d2_3", t:"12.00-14.00", n:"Masak sambal homemade & siapkan bekal", b:"ok", bt:"Dapur Kawan", d:"Belanja bahan lokal, masak bersama kawan, makan siang. Ayam, sapi, ikan, atau telur boleh; hindari daging, lemak, dan kaldu babi. Siapkan bekal Oarai.", m:"https://www.google.com/maps/search/Supermarket+near+Ishige+Station" },
-      { id:"d2_4", t:"15.00-18.00", n:"Kinunoyu Hot Spring", b:"ok", bt:"¥1.700 Hari Kerja / ¥1.950 Libur", d:"Nikmati onsen umum dan tsubo-yu. Tarif reguler JPY 1.700 pada hari kerja atau JPY 1.950 akhir pekan/libur; sewa handuk besar JPY 240.", m:"https://www.google.com/maps/search/Kinunoyu+Hot+Spring+Joso" },
-      { id:"d2_5", t:"18.00-20.00", n:"Makan dan pulang santai", b:"ok", bt:"Cek Bahan Kuah", d:"Makan dari dapur kawan atau pilih ikan/ayam/sapi yang bahan babinya dapat diperiksa. Jangan menebak isi kuah hanya dari nama lauk.", m:"https://www.google.com/maps/search/Kinunoyu+Hot+Spring+Joso" }
+      { id:"d2_1", t:"08.00-09.00", n:"Sarapan dan cek rute lokal Koga", b:"ok", bt:"Basecamp Higashiyamata", d:"Berangkat dari rumah kawan (1815-506 Higashiyamata, Koga, Ibaraki 306-0112, Jepang). Hari ini lokal saja di sekitar Koga/Tone; antar-jemput mobil kawan dipakai bila perlu ke Stasiun Koga.", m:"https://www.google.com/maps/search/1815-506+Higashiyamata,+Koga,+Ibaraki+306-0112,+Japan" },
+      { id:"d2_2", t:"09.00-11.30", n:"Sungai Tone dan eksterior Sekiyado Castle", b:"red", bt:"Museum Tutup 28 Des-4 Jan", d:"Foto eksterior Sekiyado Castle (Noda, seberang Sungai Tone dari Koga) dan tepi sungai dari jalur publik. Museum di dalamnya tutup Senin dan akhir tahun 28 Des-4 Jan, jadi jangan berharap masuk; bila kawan tidak bisa mengantar, ganti jalan santai lokal Higashiyamata/Koga saja.", m:"https://www.google.com/maps/search/Sekiyado+Castle+Museum+Noda" },
+      { id:"d2_3", t:"12.00-14.00", n:"Masak sambal homemade & siapkan bekal", b:"ok", bt:"Dapur Kawan", d:"Belanja bahan lokal, masak bersama kawan, makan siang. Ayam, sapi, ikan, atau telur boleh; hindari daging, lemak, dan kaldu babi. Siapkan bekal untuk Nikko besok.", m:"https://www.google.com/maps/search/Supermarket+near+Higashiyamata+Koga" },
+      { id:"d2_4", t:"15.00-18.00", n:"Ichinoyu Koga (sento/onsen lokal)", b:"warn", bt:"±¥900-1.000 · Cek Jam Akhir Tahun", d:"Berendam di Ichinoyu Koga (Sakama, Koga), super sento lokal dengan rotenburo dan sauna; tarif dewasa sekitar JPY 900-1.000 menurut sumber terakhir, cek tarif dan jam akhir tahun sebelum berangkat. Alokasi atraksi hari ini ¥1.200 termasuk handuk.", m:"https://www.google.com/maps/search/Ichinoyu+Koga+Sakama" },
+      { id:"d2_5", t:"18.00-20.00", n:"Makan dan pulang santai", b:"ok", bt:"Cek Bahan Kuah", d:"Makan dari dapur kawan atau pilih ikan/ayam/sapi yang bahan babinya dapat diperiksa. Jangan menebak isi kuah hanya dari nama lauk.", m:"https://www.google.com/maps/search/Ichinoyu+Koga+Sakama" }
     ],
-    move:"Anggaran lokal JPY 2.000 mengasumsikan kombinasi kereta, transportasi lokal, atau bantuan kawan. Taksi mandiri bisa menambah biaya besar.",
+    move:"Anggaran lokal JPY 1.000 mengasumsikan antar-jemput mobil kawan di sekitar Koga/Stasiun Koga. Cadangan tanpa jemputan: bus JR Bus Kanto rute 51 Higashiyamata ↔ Stasiun Koga ¥570 sekali jalan, cek jadwal akhir tahun.",
     food:"Masak nasi, sambal, dan lauk ayam/ikan/sapi. Di onsen, periksa kaldu, lard, dan saus; hindari tonjiru atau babi. Mirin/sake boleh.",
-    planb:"Jika hujan, kurangi foto luar dan perpanjang waktu memasak. Tsubo-yu ada di area bersama; ruang mandi privat Kinunoyu Besso terpisah (mulai JPY 5.500/60m/2 orang hari kerja)."
+    planb:"Jika hujan atau kawan tidak bisa mengantar, kurangi foto luar, perpanjang waktu memasak, dan istirahat di rumah; Ichinoyu bisa digeser/dilewati tanpa mengganggu hari Nikko besok."
   },
   {
-    d:3, dt:"29 Des 2026", w:"Selasa", ti:"A day on the Pacific", stay:"Jōsō, Ibaraki · Malam 3 dari 4 (Rumah Kawan)",
-    tr:6500, fd:2500, at:0, krw:81000,
-    focus:"Satu pesisir, satu tujuan utama; lindungi sambungan pulang.",
+    d:3, dt:"29 Des 2026", w:"Selasa", ti:"Nikko Toshogu day trip", stay:"Koga, Ibaraki · Malam 3 dari 4 (Rumah Kawan)",
+    tr:3900, fd:2500, at:1600, krw:72000,
+    focus:"Dari Koga ke Nikko itu dekat: Toshogu, Jembatan Shinkyo, dan pegunungan musim dingin, pulang sore ke Koga.",
     slots:[
-      { id:"d3_1", t:"07.00-10.30", n:"Berangkat lebih awal ke Oarai", b:"warn", bt:"Jadwal Libur", d:"Dari Mitsukaido: Joso Line ke Toride, JR ke Mito, lalu Kashima Rinkai ke Oarai. Dari Ishige, bandingkan opsi via Shimodate di aplikasi rute.", m:"https://www.google.com/maps/dir/Ishige+Station/Oarai+Station" },
-      { id:"d3_2", t:"10.30-11.00", n:"Oarai Station ke kuil (Bus ~¥270)", b:"warn", bt:"Pola Libur 29 Des", d:"Gunakan bus menuju Oarai Isosaki Jinja-shita; alokasi tarif JPY 270 sekali jalan. Cek jadwal liburan akhir tahun.", m:"https://www.google.com/maps/search/Oarai+Isosaki+Jinja-shita+bus+stop" },
-      { id:"d3_3", t:"11.00-12.30", n:"Oarai Isosaki Shrine & Torii Pesisir", b:"ok", bt:"Buka 06.00-17.00", d:"Kunjungi kompleks kuil dan sudut pandang torii di pesisir (~3 km dari stasiun). Torii adalah ruang suci Shinto; jangan panjat karang.", m:"https://www.google.com/maps/search/Oarai+Isosaki+Shrine" },
-      { id:"d3_4", t:"12.30-14.30", n:"Makan dan fotografi pesisir", b:"ok", bt:"Ikan / Bekal Jōsō", d:"Pilih bekal Joso atau ikan bakar/kaisen-don lokal tanpa bahan babi. Foto lanskap dari jalur aman; jangan tambah banyak lokasi jauh.", m:"https://www.google.com/maps/search/Oarai+Fish+Market+or+Seafood" },
-      { id:"d3_5", t:"15.00-19.30", n:"Kembali ke Joso sebelum gelap", b:"warn", bt:"Lindungi Kepulangan", d:"Berangkat dari pesisir sebelum terlalu sore. Simpan rute pulang dan jam bus terakhir yang tersedia hari itu.", m:"https://www.google.com/maps/dir/Oarai+Station/Ishige+Station" }
+      { id:"d3_1", t:"07.00-09.30", n:"Diantar ke Stasiun Koga, kereta ke Nikko", b:"warn", bt:"Jadwal Libur Akhir Tahun", d:"Diantar kawan ke Stasiun Koga. Pola normal: JR Utsunomiya Line Koga 07.30 → Utsunomiya 08.14, sambung JR Nikko Line 08.46 → Nikko 09.28 (±¥1.600 sekali jalan). Cek jadwal libur 29 Des di aplikasi rute dan sesuaikan jam antar.", m:"https://www.google.com/maps/dir/Koga+Station,+Ibaraki/Nikko+Station" },
+      { id:"d3_2", t:"09.30-10.00", n:"Bus Stasiun Nikko ke area Toshogu (~¥350)", b:"warn", bt:"Pola Libur 29 Des", d:"Bus Tobu dari JR Nikko Station / Tobu Nikko Station ke halte Omotesando atau Shinkyo, ±7-10 menit, alokasi ¥350 sekali jalan. Cek jadwal liburan akhir tahun.", m:"https://www.google.com/maps/search/Nikko+Toshogu+bus+stop+Omotesando" },
+      { id:"d3_3", t:"10.00-13.00", n:"Nikko Toshogu (Yomeimon, Nemuri-neko, Okumiya)", b:"ok", bt:"Buka 09.00-16.00 · ¥1.600", d:"Musim dingin Toshogu buka 09.00-16.00, penerimaan terakhir 15.30, tiket dewasa ¥1.600. Urutan santai: Omotemon → Yomeimon → Nemuri-neko → Okumiya (makam Tokugawa Ieyasu). Tangga Okumiya licin musim dingin, pakai sepatu grip.", m:"https://www.google.com/maps/search/Nikko+Toshogu" },
+      { id:"d3_4", t:"13.00-15.00", n:"Makan siang yuba/soba & Jembatan Shinkyo", b:"ok", bt:"Cek Bahan Kuah", d:"Makan yuba (kulit tahu khas Nikko), soba, atau bekal dari Koga; periksa kaldu/lard babi. Lanjut foto Jembatan Shinkyo merah di atas Sungai Daiya, lalu jalan turun ke stasiun.", m:"https://www.google.com/maps/search/Shinkyo+Bridge+Nikko" },
+      { id:"d3_5", t:"15.00-18.00", n:"Kembali ke Koga, dijemput di stasiun", b:"warn", bt:"Lindungi Kepulangan", d:"Pola normal Nikko 15.19 → Utsunomiya 16.01, lanjut JR Utsunomiya Line tiba Koga sekitar 17.00; atau Nikko 16.19 tiba Koga sekitar 17.50. Kabari kawan jam tiba untuk jemputan di Stasiun Koga. Cek jadwal libur akhir tahun.", m:"https://www.google.com/maps/dir/Nikko+Station/Koga+Station,+Ibaraki" }
     ],
-    move:"Dari Oarai Station ke kuil sekitar 40 menit jalan kaki atau naik bus. Anggaran transport JPY 6.500 adalah plafon rencana.",
-    food:"Targetkan kaisen-don, sashimi, atau ikan bakar tanpa kaldu/lemak/saus babi. Mirin/sake boleh. Bekal Joso jadi cadangan hemat.",
-    planb:"Jika cuaca pesisir buruk, batalkan Oarai dan jalankan hari lokal di Joso (belanja bahan, foto singkat, masak). Menghemat sebagian besar plafon transport JPY 6.500."
+    move:"Antar-jemput kawan di Stasiun Koga; kereta Koga ↔ Nikko ±¥3.200 PP plus bus Nikko ±¥700 PP, alokasi transport ¥3.900. Tiket Toshogu ¥1.600 di alokasi atraksi.",
+    food:"Yuba, soba, atau bekal Koga. Periksa kaldu/lard babi; mirin/sake boleh. Bekal Koga jadi cadangan hemat.",
+    planb:"Jika cuaca pegunungan buruk, batalkan Nikko dan jalankan hari lokal di Koga (belanja bahan, foto singkat, masak), atau geser ke Ashikaga Flower Park illumination + drone show 19.00 (29 Des termasuk malam spesial 24-30 Des, tiket malam ¥1.500). Menghemat sebagian besar plafon transport."
   },
   {
-    d:4, dt:"30 Des 2026", w:"Rabu", ti:"Markets, Asakusa Walk & return to Ishige", stay:"Jōsō, Ibaraki · Malam 4 dari 4 (Rumah Kawan)",
+    d:4, dt:"30 Des 2026", w:"Rabu", ti:"Markets, Asakusa Walk & return to Koga", stay:"Koga, Ibaraki · Malam 4 dari 4 (Rumah Kawan)",
     tr:3800, fd:3500, at:0, krw:65700,
-    focus:"Pasar Tokyo sebelum libur (tanpa bawa ransel besar), rute jalan Asakusa 8 titik, cek HP second Akihabara, lalu pulang ke Ishige.",
+    focus:"Pasar Tokyo sebelum libur (tanpa bawa ransel besar), rute jalan Asakusa 8 titik, cek HP second Akihabara, lalu pulang ke Koga dan dijemput di stasiun.",
     slots:[
-      { id:"d4_1", t:"07.00-09.30", n:"Ishige -> Tokyo (Day trip bawa daypack kecil)", b:"ok", bt:"Ransel di Ishige", d:"Ransel utama tetap di rumah kawan di Ishige. Naik Joso Line ke Moriya lalu Tsukuba Express (TX) ke Akihabara / Asakusa.", m:"https://www.google.com/maps/dir/Ishige+Station/Akihabara+Station" },
+      { id:"d4_1", t:"06.45-09.00", n:"Koga -> Tokyo (day trip bawa daypack kecil)", b:"ok", bt:"Ransel di Koga · Diantar ke Stasiun", d:"Ransel utama tetap di rumah kawan di Higashiyamata, Koga. Diantar kawan ke Stasiun Koga, naik JR Utsunomiya/Ueno-Tokyo Line langsung ke Ueno/Tokyo (±62-74 menit, ±¥1.221 IC ke Ueno), lanjut Metro Ginza Line Ueno → Asakusa atau JR ke Akihabara/Toyosu sesuai urutan hari ini. Cek jadwal libur 30 Des.", m:"https://www.google.com/maps/dir/Koga+Station,+Ibaraki/Ueno+Station,+Tokyo" },
       { id:"d4_2", t:"10.30-12.00", n:"Toyosu Market / Senkyaku Banrai", b:"warn", bt:"Hari Dagang Terakhir", d:"30 Des buka sebagai hari dagang terakhir tahun ini, lalu tutup 31 Des-4 Jan. Targetkan koridor pengunjung pasar; dek lelang tuna tidak beroperasi 25 Des-5 Jan. Bila akses dibatasi, pilih Senkyaku Banrai (footbath lt. 8 gratis).", m:"https://www.google.com/maps/search/Toyosu+Senkyaku+Banrai" },
       { id:"d4_3", t:"12.30-13.30", n:"Tsukiji Outer Market", b:"warn", bt:"Hari Dagang Terakhir", d:"30 Des hari dagang terakhir sebelum tutup 31 Des-4 Jan; antisipasi sangat ramai. Makan seafood/ikan dan jelajahi lorong; jam tiap toko berbeda.", m:"https://www.google.com/maps/search/Tsukiji+Outer+Market+Tokyo" },
       { id:"d4_4", t:"14.30-15.45", n:"Asakusa Walk Bagian 1: Kaminarimon → Senso-ji → Denboin", b:"ok", bt:"Ginza Line Exit 1", d:"(1) Mulai Asakusa Station (Metro Ginza Line Exit 1) → (2) Kaminarimon Gate (3 mnt jalan) → (3) Nakamise Street (3 mnt) → (4) Senso-ji Temple (4 mnt) → (5) Asakusa Shrine (3 mnt, kuil Shinto tenang di sisi kanan) → (6) Denboin Street (5 mnt, lorong retro Edo).", m:"https://www.google.com/maps/search/Kaminarimon+Asakusa" },
       { id:"d4_4b", t:"15.45-16.45", n:"Asakusa Walk Bagian 2: Kappabashi Street → Sumida Park", b:"ok", bt:"Total ~4 km · 8 Titik", d:"(7) Kappabashi Street (15 mnt dari Denboin — sentra alat dapur, pisau chef Jepang, keramik & replika makanan) → (8) Sumida Park (15 mnt ke tepi Sungai Sumida untuk duduk santai dengan latar panorama Tokyo Skytree).", m:"https://www.google.com/maps/search/Sumida+Park+Asakusa" },
       { id:"d4_5", t:"17.00-18.45", n:"Akihabara (Electric Town Exit): Berburu HP Second & Makan", b:"warn", bt:"Iosis · Janpara · Sofmap", d:"Keluar JR Akihabara Electric Town Exit menuju Chuo-dori. Cek etalase Iosis, Janpara, atau Sofmap: wajib tertulis SIMフリー (SIM-Free), cek status jaringan ○ (Maru) dan hindari △/×, tes fisik/kamera (suara shutter Jepang permanen), dan bawa paspor asli untuk Tax-Free 10% (min. ¥5.000).", m:"https://www.google.com/maps/search/Iosis+Akihabara+Chuo+Dori" },
-      { id:"d4_6", t:"19.30-22.00", n:"Kembali ke Ishige, Jōsō (Malam terakhir di Ibaraki)", b:"ok", bt:"Cek Kereta TX -> Jōso", d:"Naik TX dari Akihabara ke Moriya, lanjut Kantetsu Jōso Line pulang ke Ishige. Siapkan barang karena besok pagi 31 Des pindah ke Tokyo.", m:"https://www.google.com/maps/dir/Akihabara+Station/Ishige+Station,+Joso,+Ibaraki" }
+      { id:"d4_6", t:"19.00-21.00", n:"Kembali ke Koga (malam terakhir di Ibaraki)", b:"ok", bt:"Dijemput di Stasiun Koga", d:"Dari Akihabara naik JR Yamanote/Keihin-Tohoku ke Ueno, lanjut JR Utsunomiya Line ke Koga (±62 menit dari Ueno). Kabari kawan jam tiba untuk jemputan mobil di Stasiun Koga, jadi tidak terikat bus terakhir ke Higashiyamata. Siapkan barang karena besok pagi 31 Des pindah ke Tokyo.", m:"https://www.google.com/maps/dir/Akihabara+Station/Koga+Station,+Ibaraki" }
     ],
-    move:"Pulang-pergi Ishige - Moriya (TX) - Tokyo; alokasi transport dinaikkan untuk menutup PP ke Ibaraki. Cek jadwal kereta Jōso Line malam.",
+    move:"Pulang-pergi Koga ↔ Ueno/Tokyo naik JR Utsunomiya Line (±¥2.442 IC PP) plus metro Tokyo; alokasi transport ¥3.800. Antar-jemput kawan di Stasiun Koga pagi dan malam.",
     food:"Siang: ikan/seafood di Tsukiji (cek kaldu/lard). Malam: gyudon dasar (hindari butadon/tonjiru), Ayam-YA, atau Honolu di Asakusa.",
-    planb:"Jika tiba Tokyo lebih siang, pilih satu: Toyosu/Senkyaku Banrai ATAU Tsukiji. Pertahankan rute jalan Asakusa dan pastikan pulang ke Ishige tidak terlalu larut."
+    planb:"Jika tiba Tokyo lebih siang, pilih satu: Toyosu/Senkyaku Banrai ATAU Tsukiji. Pertahankan rute jalan Asakusa dan sepakati jam jemput malam di Stasiun Koga dengan kawan."
   },
   {
-    d:5, dt:"31 Des 2026", w:"Kamis", ti:"Ishige -> Tokyo, bay & year-end bells", stay:"Rumah Teman · 2-chōme-30 Ōmorihonchō, Ota City, Tokyo 143-0011, Jepang (1 Malam)",
-    tr:2800, fd:3500, at:500, krw:61200,
-    focus:"Berangkat pagi dari Ishige (Ibaraki) bawa ransel ke rumah teman di Ōmorihonchō (Ota City), lalu ketemu teman & Zojo-ji.",
+    d:5, dt:"31 Des 2026", w:"Kamis", ti:"Koga -> Tokyo, bay & year-end bells", stay:"Rumah Teman · 2-chōme-30 Ōmorihonchō, Ota City, Tokyo 143-0011, Jepang (1 Malam)",
+    tr:2500, fd:3500, at:500, krw:58500,
+    focus:"Berangkat pagi dari Koga (Ibaraki) bawa ransel ke rumah teman di Ōmorihonchō (Ota City), lalu ketemu teman & Zojo-ji.",
     slots:[
-      { id:"d5_1", t:"07.30-09.45", n:"Berangkat dari Ishige (Ibaraki) menuju Ōmorihonchō, Tokyo", b:"ok", bt:"Bawa Ransel Kabin", d:"Pamit dari rumah kawan (1425-4 Shinishige, Joso, Ibaraki 300-2706, Jepang) pagi 31 Des membawa seluruh barang. Naik Joso Line ke Moriya lalu TX/JR menuju selatan Tokyo (area Omori / Ōmorihonchō, Ota City).", m:"https://www.google.com/maps/dir/Ishige+Station/Tokyo+Station" },
+      { id:"d5_1", t:"07.30-10.00", n:"Berangkat dari Koga (Ibaraki) menuju Ōmorihonchō, Tokyo", b:"ok", bt:"Bawa Ransel Kabin · Diantar ke Stasiun", d:"Pamit dari rumah kawan (1815-506 Higashiyamata, Koga, Ibaraki 306-0112, Jepang) pagi 31 Des membawa seluruh barang, diantar kawan ke Stasiun Koga. Naik JR Utsunomiya/Ueno-Tokyo Line ke Tokyo/Shinagawa, lanjut JR Keihin-Tohoku Line ke Omori (area Ōmorihonchō, Ota City). Cek jadwal libur 31 Des; alokasi waktu longgar agar tiba sekitar 09.45-10.00.", m:"https://www.google.com/maps/dir/Koga+Station,+Ibaraki/Omori+Station,+Tokyo" },
       { id:"d5_2", t:"10.00-12.15", n:"Titip ransel di rumah teman (Ōmorihonchō) & ketemu teman", b:"warn", bt:"Koordinasi Titik Temu", d:"Simpan ransel di rumah teman (2-chōme-30 Ōmorihonchō, Ota City, Tokyo 143-0011, Jepang) atau loker stasiun bila teman baru bisa bertemu siang/sore; sebelum ketemu teman bisa jalan santai singkat di sekitar Ueno (Park Exit) atau Omori.", m:"https://www.google.com/maps/search/2-chome-30+Omorihoncho,+Ota+City,+Tokyo+143-0011" },
       { id:"d5_3", t:"13.30-15.15", n:"Odaiba waterfront & Senja Teluk (Opsional)", b:"ok", bt:"Bisa Dilewati", d:"Via Shimbashi (Ginza Exit) lalu Yurikamome ke Daiba/Odaiba-kaihinkoen. Fokus tepi teluk, garis pantai, dan suasana senja kota sebelum bergeser ke area Tokyo Tower.", m:"https://www.google.com/maps/search/Odaiba+Marine+Park+Tokyo" },
       { id:"d5_4", t:"16.00-17.15", n:"Tokyo Tower: 6 Spot Foto & Koordinat (Area Publik)", b:"ok", bt:"6 Koordinat GPS", d:"Berburu angle Tokyo Tower dari area sekitar Shiba Park, Akabanebashi, Kamiyacho/Atago, & Zojo-ji (akses JR Hamamatsucho North Exit): (1) Shiba Park / Prince Park Tower (35.656226, 139.748226), (2) Trotoar malam dekat Akabanebashi / 7-Eleven (35.653083, 139.745201), (3) Tangga bawah tanah / Tokyo Tower Underground Parking Stairs di depan Tofuya Ukai (35.657059, 139.745761), (4) Gedung atap piramida Reiyukai Shakaden di dekat Kamiyacho (35.662218, 139.741905), (5) Sudut jalan / tikungan dekat Koshin-do / Shiba (35.6580261, 139.7440429), (6) Gang sempit Mamianazaka / arah Azabudai (35.658421, 139.743677).", m:"https://www.google.com/maps/search/35.657059,139.745761" },
       { id:"d5_5", t:"17.30-20.30", n:"Hangaku, makan, dan jeda", b:"warn", bt:"Diskon Tidak Dijamin", d:"Cari diskon makanan di supermarket yang masih buka sepanjang rute (50% tidak dijamin). Pilih lauk tanpa babi, makan, lalu istirahat.", m:"https://www.google.com/maps/search/Supermarket+near+Shimbashi+or+Hamamatsucho" },
       { id:"d5_6", t:"21.30-23.00", n:"Zojo-ji: Joya no Kane & pulang ke Ōmorihonchō", b:"warn", bt:"Resmi 31 Des 2026", d:"Upacara 21.30, lonceng 21.45-sekitar 23.00. Menonton gratis; ikut membunyikan lonceng butuh tiket ¥2.000 yang dijual terbatas di kantor kuil sejak 1 Des dan belum masuk anggaran Hari 5. Gerbang Sangedatsumon tutup 31 Des 19.00-3 Jan 17.00 karena renovasi, masuk lewat Gerbang Kuromon. Setelah selesai, kembali menginap di rumah teman (2-chōme-30 Ōmorihonchō, Ota City, Tokyo 143-0011, Jepang).", m:"https://www.google.com/maps/search/Zojo-ji+Temple+Tokyo" }
     ],
-    move:"Perjalanan pagi dari Ishige ke Ōmorihonchō, Ota City (2-chōme-30 Ōmorihonchō, Ota City, Tokyo 143-0011, Jepang); simpan ransel sebelum ke area teluk/Zojo-ji. Cek kereta malam arah Omori / Keikyu.",
+    move:"Perjalanan pagi dari Koga ke Ōmorihonchō, Ota City (2-chōme-30 Ōmorihonchō, Ota City, Tokyo 143-0011, Jepang); simpan ransel sebelum ke area teluk/Zojo-ji. Cek kereta malam arah Omori / Keikyu.",
     food:"Hangaku: cari bento ikan/ayam/sapi atau sushi sederhana, cek label bahan babi. Hindari ham, bacon, tonkatsu, gyoza, kaldu & lard babi.",
     planb:"Bila lelah setelah pindah dari Ibaraki, lewati Odaiba, istirahat di rumah teman di Ōmorihonchō, lalu sore fokus Tokyo Tower dan Zojo-ji bersama teman."
   },
@@ -245,7 +245,7 @@ const DAYS = [
 ];
 
 const SCHEMATIC_LINES = [
-  { id:"ginza", name:"Ginza / TX / Jōsō", color:"#F3A712" },
+  { id:"ginza", name:"Ginza / Utsunomiya", color:"#F3A712" },
   { id:"marunouchi", name:"Marunouchi / Keisei", color:"#E63946" },
   { id:"hibiya", name:"Hibiya / Yokosuka", color:"#A8ADC0" },
   { id:"tozai", name:"Tōzai / Enoden", color:"#2EC4B6" },
@@ -255,24 +255,24 @@ const SCHEMATIC_LINES = [
 
 const CORRIDORS = {
   ibaraki:{
-    title:"常総・大洗・成田 · JŌSŌ & OARAI",
-    sub:"Kantetsu Jōso Line · JR Joban/Narita · Kashima Rinkai",
+    title:"古河・日光・成田 · KOGA & NIKKO",
+    sub:"JR Utsunomiya/Nikko Line · Keisei Narita · Bus 51 Higashiyamata",
     stations:[
-      { id:"ishige", name:"Ishige", jp:"石下駅", x:95, y:95,
-        addr:"〒300-2706 Ibaraki-ken, Jōsō-shi, Ishige 2582 (Stasiun Kantetsu Jōso Line)",
-        slots:["Pola ~06:40","Pola ~07:45","Pola ~19:20","Pola ~21:10"],
-        note:"Basecamp Jōsō (27-31 Des pagi) · Rumah kawan: 1425-4 Shinishige, Joso, Ibaraki 300-2706, Jepang (〒300-2706 茨城県常総市新石下1425-4). Dekat Sungai Kinu & eksterior Toyoda Castle (tutup interior 28 Des-4 Jan).",
-        q:"Ishige+Station+Joso+Ibaraki", yq:"石下" },
-      { id:"toride", name:"Toride", jp:"取手駅", x:240, y:95,
-        addr:"〒302-0024 Ibaraki-ken, Toride-shi, Shinmachi 1-chome (JR Joban <-> Kantetsu Jōso)",
-        slots:["Pola ~07:10","Pola ~08:30","Pola ~20:05","Pola ~21:55"],
-        note:"Simpul transfer JR Joban Line <-> Kantetsu Jōso Line; kartu IC/Suica bisa dipakai.",
-        q:"Toride+Station+Ibaraki", yq:"取手" },
-      { id:"oarai", name:"Oarai", jp:"大洗駅", x:395, y:60,
-        addr:"〒311-1305 Ibaraki-ken, Higashiibaraki-gun, Oarai-machi, Sakuramichi 301",
-        slots:["Pola ~08:15","Pola ~09:40","Pola ~15:10","Pola ~16:30"],
-        note:"Lanjut bus ke Oarai Isosaki Jinja-shita (~¥270). Pulang sebelum gelap (~15:00).",
-        q:"Oarai+Station+Ibaraki", yq:"大洗" },
+      { id:"koga", name:"Koga", jp:"古河駅", x:95, y:95,
+        addr:"Ibaraki-ken, Koga-shi (JR Utsunomiya Line / Ueno-Tokyo Line)",
+        slots:["Antar pagi","Jemput malam","Ke Ueno ~62m","Ke Oyama ~17m"],
+        note:"Basecamp Koga (27-31 Des pagi) · Rumah kawan: 1815-506 Higashiyamata, Koga, Ibaraki 306-0112, Jepang (〒306-0112 茨城県古河市東山田1815-506). Antar-jemput mobil kawan di Stasiun Koga; cadangan bus JR Bus Kanto rute 51 Higashiyamata ↔ Koga ¥570, cek jadwal akhir tahun.",
+        q:"Koga+Station+Ibaraki", yq:"古河" },
+      { id:"oyama", name:"Oyama", jp:"小山駅", x:240, y:95,
+        addr:"Tochigi-ken, Oyama-shi (JR Utsunomiya <-> JR Mito Line)",
+        slots:["Pola ~07:05","Pola ~08:20","Pola ~17:25","Pola ~18:40"],
+        note:"Simpul transfer JR Utsunomiya Line untuk rute Koga ↔ Tokyo/Narita dan ke Oyama (Ryomo Line ke Ashikaga); kartu IC/Suica bisa dipakai.",
+        q:"Oyama+Station+Tochigi", yq:"小山" },
+      { id:"nikko", name:"Nikko", jp:"日光駅", x:395, y:60,
+        addr:"Tochigi-ken, Nikko-shi (JR Nikko Line / Tobu Nikko)",
+        slots:["Koga 07:30","Nikko 09:28","Pulang 15:19","Koga ~17:00"],
+        note:"Bus ke area Toshogu ±¥350. Toshogu musim dingin 09.00-16.00, tiket ¥1.600. Pulang pola Nikko 15.19, dijemput kawan di Stasiun Koga.",
+        q:"Nikko+Station+Tochigi", yq:"日光" },
       { id:"nrt", name:"Narita T2/3", jp:"成田空港第2・第3ビル駅", x:520, y:125,
         addr:"〒282-0004 Chiba-ken, Narita-shi, Furugome 1-1 (T2 Lt. 1 Halte 26 / T1 Halte 16)",
         slots:["Pola ~18:10","Pola ~19:05","Shuttle ~08:30","Shuttle ~09:00"],
@@ -406,9 +406,9 @@ const JP_TERMS = [
 ];
 
 const ROUTES = [
-  { id:"rt1", n:"Narita T2/3 -> Ishige (Jōso)", yen:1450, t:"~2j 15m", note:"Cek koneksi terakhir malam 27 Des; jemput cadangan Moriya/Toride." },
-  { id:"rt2", n:"Jōsō -> Oarai (PP)", yen:3600, t:"~2j 20m/arah", note:"Pulang sebelum gelap (~15:00) pada 29 Des." },
-  { id:"rt3", n:"Ishige -> Moriya (TX) -> Ueno", yen:1580, t:"~1j 35m", note:"Pindah ke Tsukuba Express di Moriya pada 30 Des." },
+  { id:"rt1", n:"Narita T2/3 -> Keisei-Ueno -> Koga", yen:2273, t:"~2j 20m", note:"Keisei Main Line + JR Utsunomiya Line malam 27 Des; dijemput kawan di Stasiun Koga." },
+  { id:"rt2", n:"Koga -> Nikko (PP kereta)", yen:3200, t:"~1j 58m/arah", note:"Via Utsunomiya 29 Des; bus Nikko ±¥700 PP + tiket Toshogu ¥1.600 terpisah, jemputan di Stasiun Koga." },
+  { id:"rt3", n:"Koga -> Ueno (JR Utsunomiya)", yen:1221, t:"~1j 02m", note:"Kereta langsung 30 Des; antar-jemput kawan di Stasiun Koga." },
   { id:"rt4", n:"Hamamatsucho -> Kamakura -> Hase (PP)", yen:2350, t:"~1j 15m/arah", note:"JR Yokosuka Line (via Shimbashi) + Enoden pada 3 Jan." },
   { id:"rt5", n:"Keisei Ueno -> Narita T2", yen:1050, t:"~45-60m", note:"Keluar Ueno ~15.00 pada 4 Jan; shuttle hotel di T2 Halte 26." }
 ];
@@ -436,7 +436,7 @@ const FOODS_FULL = [
   { n:"Washoku Kondo Kamakura", area:"Kanagawa", p:"¥1.870-2.420", tag:"Muslim Menu", d:"Alternatif terpublikasi di Kamakura (Menu A ¥1.870 / B ¥2.420) selain shirasu-don & ikan.", q:"Washoku+Kondo+Kamakura" },
   { n:"Cinta Jawa Café / Ceyhan / CARVAAN Yokohama", area:"Kanagawa", p:"¥1.000-7.000", tag:"Yokohama", d:"Opsi jika singgah Yokohama: Cinta Jawa (Kannai), Ceyhan (Ishikawacho), atau CARVAAN.", q:"Cinta+Jawa+Cafe+Yokohama" },
   { n:"Sojibo / T's Tantan / Kineya / La Toque NRT", area:"Narita", p:"¥1.000-2.000", tag:"Narita T1/T2", d:"Pilihan di Bandara Narita: T's Tantan / Sojibo / La Toque (T2) & Kineya Mugimaru (T1).", q:"Narita+Airport+Terminal+2+Restaurants" },
-  { n:"Dapur Jōsō & Ikan Lokal Oarai", area:"Joso", p:"¥0-2.500", tag:"Masak & Ikan", d:"Masak sambal & lauk ayam/sapi/ikan di Jōsō; kaisen-don/sashimi/ikan bakar atau bekal di Oarai.", q:"Oarai+Station+Seafood" }
+  { n:"Dapur Koga & Yuba Nikko", area:"Koga", p:"¥0-2.500", tag:"Masak & Yuba", d:"Masak sambal & lauk ayam/sapi/ikan di Koga; yuba/soba atau bekal di Nikko, cek kaldu/lard babi.", q:"Nikko+yuba+soba" }
 ];
 
 const BAG_LIST = [
@@ -451,8 +451,8 @@ const BAG_LIST = [
 ];
 
 const PLAN_B_LIST = [
-  ["IF 01 · ZE603 Terlambat", "Cek koneksi Jōso terakhir sebelum keluar bandara; sepakati titik jemput Moriya/Toride. Pakai dana cadangan jika butuh taksi."],
-  ["IF 02 · Cuaca Oarai Buruk", "Ganti dengan hari lokal Jōsō (masak & belanja bahan). Hemat sebagian besar plafon transport ¥6.500."],
+  ["IF 01 · ZE603 Terlambat", "Cek kereta Keisei/JR terakhir ke Koga sebelum keluar bandara; kabari kawan untuk menggeser jemputan di Stasiun Koga. Pakai dana cadangan jika butuh taksi/hotel."],
+  ["IF 02 · Cuaca Nikko Buruk", "Ganti dengan hari lokal Koga (masak & belanja bahan) atau Ashikaga Flower Park illumination + drone show 19.00. Hemat sebagian plafon transport."],
   ["IF 03 · Diskon Hangaku Kosong", "Beli makanan sederhana dengan bahan jelas atau makan di restoran pilihan (50% bukan jaminan)."],
   ["IF 04 · Odaiba/Zojo-ji Terlalu Lelah", "Lewati Odaiba, istirahat di rumah teman di Ōmorihonchō (Ota City), lalu pilih acara Zojo-ji yang nyaman pulangnya."],
   ["IF 05 · Zojoji Ramai / Buffet Tutup 1 Jan", "Bila Zojoji sudah ramai, cukup foto dari Shiba Park lalu lanjut makan siang. Bila Shinbashi-ya tutup 1 Jan, makan di Hamamatsucho/Shimbashi. Opsi sore bila tenaga sisa: dek Tocho resmi buka 1 Jan 07.30-17.30, masuk terakhir 17.00, gratis."],
@@ -475,9 +475,9 @@ const FCS = {
     id:"Saya ingin check-in: 9h nine hours Hamamatsucho (Agoda #1801710619 / Ref #5238062011, 1-4 Jan, kapsul khusus pria) atau ART HOTEL Narita (Ref #1758916550, 4-5 Jan)."
   },
   train:{
-    jp:"すみません、終電に乗り遅れました。石下駅（常総線）または浜松町駅・上野駅まで戻る方法はありますか？始発は何時ですか？",
-    ro:"Sumimasen, shūden ni noriokuremashita. Ishige-eki (Jōsō-sen) mata wa Hamamatsuchō-eki / Ueno-eki made modoru hōhō wa arimasu ka? Shihatsu wa nan-ji desu ka?",
-    id:"Permisi, saya tertinggal kereta terakhir. Bagaimana cara kembali ke Stasiun Ishige (Jōso Line) atau Stasiun Hamamatsucho / Ueno? Jam berapa kereta pertama?"
+    jp:"すみません、終電に乗り遅れました。古河駅（宇都宮線）または浜松町駅・上野駅まで戻る方法はありますか？始発は何時ですか？",
+    ro:"Sumimasen, shūden ni noriokuremashita. Koga-eki (Utsunomiya-sen) mata wa Hamamatsuchō-eki / Ueno-eki made modoru hōhō wa arimasu ka? Shihatsu wa nan-ji desu ka?",
+    id:"Permisi, saya tertinggal kereta terakhir. Bagaimana cara kembali ke Stasiun Koga (Utsunomiya Line) atau Stasiun Hamamatsucho / Ueno? Jam berapa kereta pertama?"
   },
   lost:{
     jp:"すみません、パスポート／財布／Welcome Suicaカードを紛失しました。保険請求のために遺失届（紛失証明書）を発行していただけますか？",
@@ -487,11 +487,11 @@ const FCS = {
 };
 
 const SOURCES = [
-  ["01","Joso City - Toyoda Castle (28 Des-4 Jan)","https://www.city.joso.lg.jp"],
-  ["02","Kinunoyu - Tarif umum, jam & handuk","https://www.kinunoyu.com"],
-  ["03","Kinunoyu - Tarif ruang pemandian privat","https://www.kinunoyu.com"],
-  ["04","Oarai Tourism - Jadwal bus liburan","https://www.oarai-info.jp"],
-  ["05","Oarai Isosaki Shrine - Akses & jam","https://www.oarai-isosakijinja.net"],
+  ["01","Sekiyado Castle Museum - Tutup Senin & 28 Des-4 Jan","https://www.chiba-muse.or.jp/SEKIYADO/visit/"],
+  ["02","Ichinoyu Koga - Tarif & jam sento lokal","https://www.itinoyu.com/koga/index.html"],
+  ["03","JR Bus Kanto - Bus cadangan Higashiyamata/Koga","https://www.jrbuskanto.co.jp"],
+  ["04","Nikko Toshogu - Jam & tiket resmi","https://toshogu.jp/pages/25/"],
+  ["05","JR Bus Kanto rute 51 - Jadwal Higashiyamata","https://www.jrbuskanto.co.jp"],
   ["06","9h nine hours Hamamatsucho - Agoda & Info Properti","https://ninehours.co.jp"],
   ["07","Zojo-ji - Joya no Kane","https://www.zojoji.or.jp"],
   ["08-09","Suehirotei - Tiket & program Tahun Baru","https://suehirotei.com"],
@@ -500,7 +500,7 @@ const SOURCES = [
   ["13","Kotoku-in - Jam & tarif Daibutsu","https://www.kotoku-in.jp"],
   ["14","Hasedera - Jam & tiket","https://www.hasedera.jp"],
   ["15-16","ART HOTEL Narita - Shuttle, Biyu & Sarapan","https://iconia.co.jp"],
-  ["17-18","JR East Welcome Suica & Kantetsu Jōso Line","https://www.jreast.co.jp"],
+  ["17-18","JR East Welcome Suica, Utsunomiya/Mito Line & Keisei Narita","https://www.jreast.co.jp"],
   ["19-29","JNTO, GO TOKYO, T's Tantan, Kondo & Narita","https://www.gotokyo.org"],
   ["31 & 41-43","Kunaicho - Sambutan Tahun Baru 2 Jan 2027 (resmi)","https://www.kunaicho.go.jp/en/visit/greeting/sanga01.html"],
   ["31b","Kunaicho - Peta Resmi 新年一般参賀 案内図 Reiwa 9 (PDF)", "https://www.kunaicho.go.jp/wp-content/uploads/2026/11/sanga-map9.pdf"],
@@ -516,7 +516,7 @@ let st = {
   bag:{ p1:true, p2:true, p3:true, p4:true, p5:true, p6:true, p7:true },
   refs:{ narita:"ART HOTEL Narita · Ref 1758916550 (4-5 Jan · Biyu + Sarapan)", ueno:"", flight:"", sos:"" },
   hotels:[
-    { id:"h_joso_ishige", name:"Rumah Kawan · 1425-4 Shinishige, Joso, Ibaraki 300-2706", provider:"Host Kawan", dates:"27 Des - 31 Des 2026 (4 Malam)", ref:"〒300-2706", note:"Alamat: 1425-4 Shinishige, Joso, Ibaraki 300-2706, Jepang (〒300-2706 茨城県常総市新石下1425-4). Basecamp awal tiba dari Narita (27 Des malam) sampai berangkat pagi ke Tokyo (31 Des pagi). Dekat Stasiun Ishige (Kantetsu Jōso Line), Sungai Kinu, & Kinunoyu." },
+    { id:"h_koga_higashiyamata", name:"Rumah Kawan · 1815-506 Higashiyamata, Koga, Ibaraki 306-0112, Jepang", provider:"Host Kawan", dates:"27 Des - 31 Des 2026 (4 Malam)", ref:"〒306-0112", note:"Alamat: 1815-506 Higashiyamata, Koga, Ibaraki 306-0112, Jepang (〒306-0112 茨城県古河市東山田1815-506). Basecamp awal tiba dari Narita (27 Des malam) sampai berangkat pagi ke Tokyo (31 Des pagi). Antar-jemput mobil kawan di Stasiun Koga (JR Utsunomiya Line); cadangan bus JR Bus Kanto rute 51 Higashiyamata ↔ Stasiun Koga ¥570, cek jadwal akhir tahun." },
     { id:"h_friend_tokyo", name:"Rumah Teman · 2-chōme-30 Ōmorihonchō, Ota City, Tokyo 143-0011, Jepang", provider:"Host Teman", dates:"31 Des 2026 - 1 Jan 2027 (1 Malam)", ref:"〒143-0011", note:"Alamat: 2-chōme-30 Ōmorihonchō, Ota City, Tokyo 143-0011, Jepang. Menginap malam Tahun Baru (31 Des - 1 Jan) setelah Zojo-ji Joya no Kane; koordinasikan jam titip & ambil ransel sebelum ke 9h Hamamatsucho." },
     { id:"h_9h_hamamatsucho", name:"9h nine hours Hamamatsucho (ナインアワーズ浜松町)", provider:"Agoda / Booking.com", dates:"1 Jan - 4 Jan 2027 (3 Malam)", ref:"1801710619 / 5238062011", note:"Kapsul Khusus Pria Bebas Asap Rokok · 1-25-20 Hamamatsucho, Minato-ku, Tokyo 105-0013 · WiFi gratis · Bayar nanti ~¥10.593 (+ pajak kota saat check-in) · Batal gratis sebelum 31 Des 2026 · Wajib tunjukkan paspor/ID berfoto & alamat saat check-in." },
     { id:"h_art", name:"ART HOTEL Narita (成田)", provider:"Voucher", dates:"4 Jan - 5 Jan 2027 (1 Malam)", ref:"1758916550", note:"Garden Twin Lake View + Biyu Hot Springs Spa + Sarapan buffet (06.30-10.00) + Shuttle gratis T2 Halte 26 / T1 Halte 16 (~30-35 mnt). Pembatalan gratis < 7 Des 2026." }
@@ -597,6 +597,18 @@ function normalizeState(raw, base){
     dates: asStr(h.dates, 120), ref: asStr(h.ref, 120),
     note: asStr(h.note, 1000), imgData: safeImg(h.imgData)
   })).filter(h => h.name).slice(0, 100);
+  /* Migrasi akomodasi 27-31 Des: Ishige/Jōsō lama diganti total ke
+     Higashiyamata, Koga. Hanya kartu lama itu yang diperbarui;
+     pengeluaran, catatan, dan data lain tidak disentuh. */
+  out.hotels = out.hotels.map(h => {
+    const isOldBase = h.id === "h_joso_ishige" ||
+      /1425-4 Shinishige|300-2706/.test(h.name + " " + h.ref + " " + h.note);
+    if (!isOldBase) return h;
+    const fresh = (base.hotels || []).find(x => x.id === "h_koga_higashiyamata") || {};
+    return { ...h, id:"h_koga_higashiyamata", name:fresh.name || h.name,
+      provider:fresh.provider || h.provider, dates:fresh.dates || h.dates,
+      ref:fresh.ref || h.ref, note:fresh.note || h.note };
+  });
   out.tickets = (Array.isArray(raw.tickets) ? raw.tickets : base.tickets).filter(isPlainObj).map(t => ({
     id: asStr(t.id, 60) || ("tk_" + Math.random().toString(36).slice(2, 9)),
     title: asStr(t.title, 300), provider: asStr(t.provider, 80),
@@ -860,21 +872,21 @@ document.getElementById("hero-track")?.addEventListener("scroll", e=>{
 
 
 const DAY_HEADLINES = {
-  1: { kicker:"令和八年十二月二十七日・日曜日", vertical:"常総到着",
-       html:'<ruby>空<rt>そら</rt></ruby>から<ruby>常総<rt>じょうそう</rt></ruby>へ、<br><ruby>冬<rt>ふゆ</rt></ruby>の<ruby>始<rt>はじ</rt></ruby>まり。',
-       subJp:"大素・仁川・成田・石下", subId:"Dari Daeso menyeberang langit ke Ishige. Hari pertama, awal perjalanan musim dingin.",
-       meta:["第一日","十二月二十七日","常総"] },
-  2: { kicker:"令和八年十二月二十八日・月曜日", vertical:"石下散策",
+  1: { kicker:"令和八年十二月二十七日・日曜日", vertical:"古河到着",
+       html:'<ruby>空<rt>そら</rt></ruby>から<ruby>古河<rt>こが</rt></ruby>へ、<br><ruby>冬<rt>ふゆ</rt></ruby>の<ruby>始<rt>はじ</rt></ruby>まり。',
+       subJp:"大素・仁川・成田・古河", subId:"Dari Daeso menyeberang langit ke Koga. Hari pertama, awal perjalanan musim dingin.",
+       meta:["第一日","十二月二十七日","古河"] },
+  2: { kicker:"令和八年十二月二十八日・月曜日", vertical:"古河散策",
        html:'<ruby>川<rt>かわ</rt></ruby>と<ruby>城<rt>しろ</rt></ruby>と、<br><ruby>湯<rt>ゆ</rt></ruby>の<ruby>香<rt>かお</rt></ruby>り。',
-       subJp:"鬼怒川・関宿城・温泉", subId:"Sungai, kastel, dan aroma air panas. Hari santai menyusuri Jōsō dan sekitarnya.",
-       meta:["第二日","十二月二十八日","常総"] },
-  3: { kicker:"令和八年十二月二十九日・火曜日", vertical:"大洗海岸",
-       html:'<ruby>太平洋<rt>たいへいよう</rt></ruby>の<ruby>冬<rt>ふゆ</rt></ruby>、<br><ruby>潮<rt>しお</rt></ruby>の<ruby>音<rt>おと</rt></ruby>。',
-       subJp:"大洗・太平洋の海辺", subId:"Musim dingin di tepi Pasifik. Mendengar suara ombak di pesisir Oarai.",
-       meta:["第三日","十二月二十九日","大洗"] },
+       subJp:"利根川・関宿城・温泉", subId:"Sungai, kastel, dan aroma air panas. Hari santai menyusuri Koga dan sekitarnya.",
+       meta:["第二日","十二月二十八日","古河"] },
+  3: { kicker:"令和八年十二月二十九日・火曜日", vertical:"日光東照宮",
+       html:'<ruby>山<rt>やま</rt></ruby>の<ruby>冬<rt>ふゆ</rt></ruby>、<br><ruby>金<rt>きん</rt></ruby>の<ruby>門<rt>もん</rt></ruby>。',
+       subJp:"日光・東照宮・神橋", subId:"Musim dingin di pegunungan Nikko. Gerbang emas Yomeimon dan Jembatan Shinkyo.",
+       meta:["第三日","十二月二十九日","日光"] },
   4: { kicker:"令和八年十二月三十日・水曜日", vertical:"豊洲・浅草",
        html:'<ruby>市場<rt>いちば</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>、<br><ruby>浅草<rt>あさくさ</rt></ruby>の<ruby>昼<rt>ひる</rt></ruby>。',
-       subJp:"豊洲・築地・浅草", subId:"Pagi di pasar Toyosu dan Tsukiji, siang berjalan di Asakusa, lalu pulang ke Ishige.",
+       subJp:"豊洲・築地・浅草", subId:"Pagi di pasar Toyosu dan Tsukiji, siang berjalan di Asakusa, lalu pulang ke Koga.",
        meta:["第四日","十二月三十日","東京"] },
   5: { kicker:"令和八年十二月三十一日・木曜日", vertical:"大晦日",
        html:'<ruby>除夜<rt>じょや</rt></ruby>の<ruby>鐘<rt>かね</rt></ruby>、<br><ruby>東京<rt>とうきょう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>。',
@@ -1019,16 +1031,16 @@ function renderSchedule(){
 
 
 const ROUTE_STATIONS = [
-  ["成田空港第2・第3ビル","Narita T2/3"],["石下","Ishige"],["取手","Toride"],["守谷","Moriya"],
-  ["大洗","Oarai"],["水戸","Mito"],["浅草","Asakusa"],["上野","Ueno"],["東京","Tokyo"],
+  ["成田空港第2・第3ビル","Narita T2/3"],["古河","Koga"],["小山","Oyama"],["上野","Ueno"],
+  ["日光","Nikko"],["宇都宮","Utsunomiya"],["浅草","Asakusa"],["東京","Tokyo"],
   ["浜松町","Hamamatsucho"],["新橋","Shimbashi"],["品川","Shinagawa"],["新宿","Shinjuku"],
   ["渋谷","Shibuya"],["池袋","Ikebukuro"],["北千住","Kita-Senju"],["豊洲","Toyosu"],
   ["鎌倉","Kamakura"],["長谷","Hase"],["横浜","Yokohama"],["成田","Narita"]
 ];
 const ROUTE_PRESETS = [
-  ["成田空港第2・第3ビル","石下","2026-12-27T18:30"],
-  ["石下","大洗","2026-12-29T07:00"],
-  ["石下","浅草","2026-12-30T07:00"],
+  ["成田空港第2・第3ビル","古河","2026-12-27T19:15"],
+  ["古河","日光","2026-12-29T07:30"],
+  ["古河","浅草","2026-12-30T07:00"],
   ["浜松町","鎌倉","2027-01-03T07:30"],
   ["上野","成田空港第2・第3ビル","2027-01-04T15:00"]
 ];
@@ -1041,7 +1053,7 @@ function initRoutePlanner(){
 }
 function routeParts(){
   initRoutePlanner();
-  const from = document.getElementById("route-from")?.value || "石下";
+  const from = document.getElementById("route-from")?.value || "古河";
   const to = document.getElementById("route-to")?.value || "東京";
   const when = document.getElementById("route-when")?.value || "2026-12-27T18:30";
   const [date, time] = when.split("T");
@@ -1064,7 +1076,7 @@ function openRouteApp(app){
   }
 }
 function shareTripApp(app){
-  const text = "冬の関東を、静かに歩く。Japan Winter Field Guide — Jōsō · Tokyo · Kamakura, 27 Des 2026–5 Jan 2027. Sambutan Tahun Baru Kaisar 2 Jan, Kamakura 3 Jan. #JapanWinter #Kanto #Kamakura #Tokyo";
+  const text = "冬の関東を、静かに歩く。Japan Winter Field Guide — Koga · Tokyo · Hakone, 27 Des 2026–5 Jan 2027. Sambutan Tahun Baru Kaisar 2 Jan, Hakone 3 Jan. #JapanWinter #Kanto #Hakone #Tokyo";
   if (app === "share") {
     if (navigator.share) { navigator.share({ title:"Japan Winter Field Guide", text }).catch(()=>{}); }
     else copyStr(text, "Ringkasan perjalanan disalin");
@@ -1149,7 +1161,7 @@ window.addEventListener("offline", ()=>{ renderHariH(); toast("Offline — jadwa
 
 function openEmergency(){
   const today = tripDayToday();
-  const stay = today ? DAYS[today-1].stay.split("·")[0] : "Jōsō / Tokyo / Narita";
+  const stay = today ? DAYS[today-1].stay.split("·")[0] : "Koga / Tokyo / Narita";
   const el = document.getElementById("emg-stay");
   if (el) el.innerHTML = `<strong>宿泊 · Menginap:</strong> ${esc(stay)}<br><strong>Suica:</strong> ¥${st.suica.toLocaleString("id-ID")}`;
   document.getElementById("emg-bg")?.classList.add("open");
@@ -1169,11 +1181,11 @@ function openLastTrain(to){
 }
 
 const CITIES = {
-  joso:{ name:"常総 Jōsō", lat:36.098, lon:139.995 },
+  koga:{ name:"古河 Koga / Higashiyamata", lat:36.1616255, lon:139.8194191 },
   tokyo:{ name:"東京 Tokyo", lat:35.655, lon:139.757 },
   kamakura:{ name:"鎌倉 Kamakura", lat:35.319, lon:139.551 },
   narita:{ name:"成田 Narita", lat:35.772, lon:140.393 },
-  oarai:{ name:"大洗 Oarai", lat:36.313, lon:140.575 }
+  nikko:{ name:"日光 Nikko", lat:36.753, lon:139.600 }
 };
 function cityNow(){ return CITIES[document.getElementById("city-sel")?.value] || CITIES.tokyo; }
 async function refreshWeather(){
@@ -1282,14 +1294,14 @@ function onCompass(e){
 }
 
 const STAMPS = [
-  ["eki_ishige","石下駅","Eki stamp Ishige"],["eki_toride","取手駅","Eki stamp Toride"],
-  ["eki_oarai","大洗駅","Eki stamp Oarai"],["eki_ueno","上野駅","Eki stamp Ueno"],
+  ["eki_koga","古河駅","Eki stamp Koga"],["eki_oyama","小山駅","Eki stamp Oyama"],
+  ["eki_nikko","日光駅","Eki stamp Nikko"],["eki_ueno","上野駅","Eki stamp Ueno"],
   ["eki_tokyo","東京駅","Eki stamp Tokyo"],["eki_asakusa","浅草駅","Eki stamp Asakusa"],
   ["eki_kamakura","鎌倉駅","Eki stamp Kamakura"],["eki_hase","長谷駅","Eki stamp Hase"],
   ["eki_narita","成田空港駅","Eki stamp Narita"],["go_sensoji","浅草寺","Goshuin Senso-ji"],
   ["go_meiji","明治神宮","Goshuin Meiji Jingu"],["go_zojoji","増上寺","Goshuin Zojo-ji"],
   ["go_hachimangu","鶴岡八幡宮","Goshuin Hachimangu"],["go_hasedera","長谷寺","Goshuin Hasedera"],
-  ["go_oarai","大洗磯前神社","Goshuin Oarai Isosaki"]
+  ["go_toshogu","日光東照宮","Goshuin Nikko Toshogu"]
 ];
 function renderStamps(){
   const grid = document.getElementById("stamp-grid");
@@ -1348,7 +1360,7 @@ const PREP_ITEMS = [
   ["insurance","Asuransi perjalanan aktif 27 Des–5 Jan, nomor polis tersimpan."],
   ["esim","eSIM Jepang: beli, jangan aktifkan sebelum mendarat; unduh paket bahasa Jepang offline."],
   ["suica","Welcome Suica: beli fisik di Narita T2/3, isi awal ¥3.000, cek sisa di mesin/aplikasi."],
-  ["yen","Tukar yen: siapkan kebutuhan ¥68,950 bertahap, jangan tukar semua saat kurs buruk."],
+  ["yen","Tukar yen: siapkan kebutuhan ¥64,650 bertahap, jangan tukar semua saat kurs buruk."],
   ["bus","Bus Daeso–Incheon 27 Des 07.00 sudah dipesan."],
   ["power","Powerbank + kabel, adaptor colokan Jepang tipe A."],
   ["meds","Obat pribadi + salinan resep bila ada."]
@@ -1368,16 +1380,16 @@ function renderPrep(){
       <button type="button" class="btn btn-sm" data-act="ext" data-t="Welcome Suica" data-u="https://www.jreast.co.jp/en/multi/welcomesuica/welcomesuica.html">Welcome Suica</button>
     </div>
     <div style="font-size:12px;color:var(--sumi);margin-top:9px;line-height:1.6;">
-      <strong style="color:var(--ink);">Strategi tukar yen:</strong> kebutuhan harian ¥68,950.
-      Pada kurs aplikasi 9,0 = KRW 620,550; pada 8,5 = KRW 586,075; pada 10,0 = KRW 689,500.
+      <strong style="color:var(--ink);">Strategi tukar yen:</strong> kebutuhan harian ¥64,650.
+      Pada kurs aplikasi 9,0 = KRW 581,850; pada 8,5 = KRW 549,525; pada 10,0 = KRW 646,500.
       Tukar bertahap 2–3 kali, sisakan cadangan KRW, dan jangan kejar kurs sempurna.
     </div>`;
 }
 
 const SHOT_TIPS = {
-  1:"Senja Stasiun Ishige dan kereta Kantetsu tiba; foto papan stasiun 石下駅.",
-  2:"Sungai Kinu pagi berkabut, eksterior Toyoda Castle, uap onsen sore.",
-  3:"Torii Oarai Isosaki dan ombak Pasifik; datang sebelum gelap, cahaya miring terbaik.",
+  1:"Malam tiba di Stasiun Koga dan jemputan kawan; foto papan stasiun 古河駅.",
+  2:"Sungai Tone pagi berkabut, eksterior Sekiyado Castle, uap sento sore.",
+  3:"Yomeimon Toshogu dan Jembatan Shinkyo; cahaya pagi miring di pegunungan, datang sebelum ramai.",
   4:"Toyosu pagi, Kaminarimon dan Nakamise Asakusa dari sudut rendah.",
   5:"Tokyo Tower dari Shiba Park senja, lalu lonceng Zojo-ji malam.",
   6:"Meiji Jingu pagi sepi, Omotesando, panorama Tocho menjelang tutup.",
@@ -1457,7 +1469,7 @@ function renderMap(){
   `).join("");
 
   const legendData = [
-    ["銀座・常総","Ginza / TX / Jōsō","#F3A712"],
+    ["銀座・宇都宮","Ginza / Utsunomiya","#F3A712"],
     ["丸ノ内・京成","Marunouchi / Keisei","#E63946"],
     ["日比谷・横須賀","Hibiya / Yokosuka","#B8C4CE"],
     ["東西・江ノ電","Tōzai / Enoden","#2EC4B6"],
@@ -1940,7 +1952,7 @@ function renderSub(){
       ["arr_esim", "Paket data eSIM / roaming Jepang sudah aktif sebelum pesawat mendarat di Narita (NRT T3)."],
       ["arr_ic", "Beli / isi saldo kartu IC (Welcome Suica / PASMO) ~¥3.000 di stasiun Narita T2/3 (tidak perlu pass wisata yang tidak terpakai)."],
       ["arr_atm", "Tarik tunai yen secukupnya di ATM 7-Eleven (Seven Bank) / FamilyMart bandara (hindari tukar uang besar di counter money changer)."],
-      ["arr_bag", "One-bag travel siap — tidak perlu layanan kirim koper Yamato, langsung naik kereta ke Ishige."],
+      ["arr_bag", "One-bag travel siap — tidak perlu layanan kirim koper Yamato, langsung naik kereta ke Koga dan dijemput kawan di stasiun."],
       ["arr_duty", "Batas bebas bea aman: alkohol maks. 3 botol (acuan 760 ml/botol) & rokok maks. 200 batang (1 slop)."]
     ];
     const phoneChecks = [
@@ -2185,7 +2197,7 @@ function renderSub(){
           ${editObj ? "Edit Data Hotel" : "+ Tambah / Edit Hotel Manual"}
         </div>
         <div style="display:grid;gap:6px;">
-          <input type="text" id="h-name" value="${esc(editObj?.name ?? _hotelDraft.name ?? '')}" placeholder="Nama Hotel (mis. APA Hotel Ueno / Host Jōsō)">
+          <input type="text" id="h-name" value="${esc(editObj?.name ?? _hotelDraft.name ?? '')}" placeholder="Nama Hotel (mis. APA Hotel Ueno / Host Koga)">
           <div class="row">
             <input type="text" id="h-dates" value="${esc(editObj?.dates ?? _hotelDraft.dates ?? '')}" placeholder="Tanggal / Malam (mis. 30 Des - 2 Jan)" style="flex:1;">
             <input type="text" id="h-ref" value="${esc(editObj?.ref ?? _hotelDraft.ref ?? '')}" placeholder="No. Booking / Barcode" style="flex:1;">
@@ -3081,7 +3093,7 @@ renderAll();
     if(diff>0&&diff<=30&&!reminded[r.nxt.id]){reminded[r.nxt.id]=1;toast("⏰ "+diff+" menit lagi: "+r.nxt.n); if(navigator.vibrate)navigator.vibrate([120,60,120]);}
   },60000);
   // --- Power actions ---
-  const STATIONS={ "石下 Ishige":[36.11,139.97],"浅草 Asakusa":[35.71,139.80],"浜松町 Hamamatsucho":[35.66,139.76],"東京 Tokyo":[35.68,139.77],"上野 Ueno":[35.71,139.78],"成田空港 Narita":[35.77,140.39],"小田原 Odawara":[35.26,139.15],"大洗 Oarai":[36.31,140.57] };
+  const STATIONS={ "古河 Koga":[36.19,139.71],"浅草 Asakusa":[35.71,139.80],"浜松町 Hamamatsucho":[35.66,139.76],"東京 Tokyo":[35.68,139.77],"上野 Ueno":[35.71,139.78],"成田空港 Narita":[35.77,140.39],"小田原 Odawara":[35.26,139.15],"日光 Nikko":[36.75,139.60] };
   function bearing(a,b,c,d){const r=x=>x*Math.PI/180;const y=Math.sin(r(d-b))*Math.cos(r(c));const x=Math.cos(r(a))*Math.sin(r(c))-Math.sin(r(a))*Math.cos(r(c))*Math.cos(r(d-b));return (Math.atan2(y,x)*180/Math.PI+360)%360;}
   function dist(a,b,c,d){const R=6371,r=x=>x*Math.PI/180;const h=Math.sin(r(c-a)/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(r(d-b)/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
   const dirs=["Utara","Timur Laut","Timur","Tenggara","Selatan","Barat Daya","Barat","Barat Laut"];
@@ -3337,3 +3349,44 @@ window.addEventListener("load",()=>{
   setTimeout(()=>g.classList.add("open"),180);
   setTimeout(()=>{g.style.display="none";},1250);
 });
+
+/* ===== Jadwal interaktif bus pedesaan 51 Higashiyamata <-> Stasiun Koga =====
+   JR Bus Kanto rute 51, revisi 3 Okt 2026, tarif ¥570, Suica/PASMO bisa.
+   Format: [berangkat, tiba]. */
+const BUS51 = {
+  toKoga: {
+    weekday: [["05:17","05:50"],["05:57","06:30"],["06:32","07:10"],["07:17","07:55"],["07:42","08:25"],["08:42","09:15"],["09:32","10:05"],["11:32","12:05"],["13:02","13:35"],["14:22","14:55"],["15:17","15:50"],["17:07","17:45"],["18:42","19:20"]],
+    holiday: [["05:57","06:30"],["06:32","07:05"],["07:17","07:50"],["07:57","08:30"],["09:12","09:45"],["09:52","10:25"],["11:32","12:05"],["12:52","13:25"],["14:27","15:00"],["16:22","16:55"],["17:17","17:50"],["18:42","19:15"]]
+  },
+  toHigashi: {
+    weekday: [["05:55","06:19"],["06:35","07:03"],["07:30","08:00"],["08:30","08:58"],["10:00","10:28"],["11:20","11:48"],["12:40","13:08"],["14:00","14:28"],["16:20","16:48"],["17:30","18:00"],["18:30","19:00"],["19:20","19:50"],["20:20","20:48"]],
+    holiday: [["06:35","07:03"],["08:00","08:28"],["09:05","09:33"],["10:20","10:48"],["11:10","11:38"],["12:30","12:58"],["15:15","15:43"],["16:30","16:58"],["17:30","17:58"],["18:30","18:58"],["19:20","19:48"],["20:50","21:18"]]
+  }
+};
+function renderBus51(){
+  const dirEl=document.getElementById("bus51-dir"), dayEl=document.getElementById("bus51-day");
+  const list=document.getElementById("bus51-list"), next=document.getElementById("bus51-next");
+  if(!dirEl||!dayEl||!list) return;
+  const rows=(BUS51[dirEl.value]||{})[dayEl.value]||[];
+  const now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Tokyo"}));
+  const mins=now.getHours()*60+now.getMinutes();
+  let nextIdx=rows.findIndex(r=>{const p=r[0].split(":");return (+p[0])*60+(+p[1])>=mins;});
+  list.innerHTML=rows.map((r,i)=>{
+    const hot=i===nextIdx, past=nextIdx===-1||i<nextIdx;
+    return `<span style="padding:6px 9px;border-radius:999px;font-size:12px;font-weight:${hot?900:700};border:1.5px solid ${hot?"var(--hanko)":"var(--line,#ccc)"};background:${hot?"var(--hanko)":"transparent"};color:${hot?"#fff":"inherit"};opacity:${past&&!hot?0.45:1};">${r[0]} → ${r[1]}${hot?" · berikutnya":""}</span>`;
+  }).join("");
+  if(next) next.textContent = nextIdx>=0
+    ? "Bus berikutnya hari ini (JST): "+rows[nextIdx][0]+" → tiba "+rows[nextIdx][1]+" · ¥570"
+    : "Bus hari ini sudah habis untuk arah/jenis hari ini. Terakhir: "+(rows.length?rows[rows.length-1][0]:"-")+".";
+}
+(function(){
+  const dirEl=document.getElementById("bus51-dir"), dayEl=document.getElementById("bus51-day");
+  if(!dirEl||!dayEl) return;
+  const jst=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Tokyo"}));
+  dayEl.value=(jst.getDay()===0||jst.getDay()===6)?"holiday":"weekday";
+  dirEl.addEventListener("change",renderBus51);
+  dayEl.addEventListener("change",renderBus51);
+  renderBus51();
+  setInterval(renderBus51,60000);
+})();
+

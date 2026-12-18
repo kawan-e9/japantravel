@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.17 — 18 Desember 2026
+- Oarai 29 Des diganti Nikko Toshogu (Koga 07.30 → Nikko 09.28 via Utsunomiya, Toshogu ¥1.600, pulang sore dijemput di Stasiun Koga); Ashikaga Flower Park illumination + drone show 19.00 dicatat sebagai Plan B
+- Jadwal bus pedesaan JR Bus Kanto rute 51 Higashiyamata ↔ Stasiun Koga (¥570) kini interaktif di aplikasi: pilih arah + hari kerja/libur, bus berikutnya disorot
+- Anggaran harian ¥64,650, total disiapkan KRW 957,650
+
+## 3.16 — 18 Desember 2026
+- Akomodasi 27–31 Des diganti total dari Ishige/Jōsō ke Higashiyamata, Koga: jadwal Hari 1–5, rute Narita (Keisei-Ueno → JR Utsunomiya ke Koga) dan Tokyo (JR Utsunomiya langsung), Oarai via Oyama/Tomobe/Mito, hari lokal Koga (Sungai Tone, eksterior Sekiyado, Ichinoyu), peta, koridor stasiun, preset rute, kereta terakhir, cuaca, frasa darurat, dan anggaran disesuaikan. Antar-jemput mobil kawan di Stasiun Koga; bus rute 51 jadi cadangan. Data akomodasi lama di perangkat dimigrasi otomatis tanpa menghapus pengeluaran/catatan
+- Total disiapkan KRW 957,650 (harian ¥64,650) setelah Oarai diganti Nikko karena jemputan gratis dan rute kereta lebih langsung
+
 ## 3.15 — 16 Desember 2026
 - Semua animasi shinkansen dibuang atas permintaan pengguna ("pusing, tidak elegan"): kereta melintas di panggung header, kereta + rel di masthead, dan efek wush (kereta + garis angin + kanji 新幹線) saat tombol kembali ke atas. Tombol kembali ke atas sekarang scroll naik tenang saja
 - UI washi field guide dipertahankan elegan dan tenang: torii, lampion, noren, Fuji samar, asap onsen, sakura, salju, dan seigaiha tetap; panggung header dan masthead dirapatkan agar tidak ada ruang kosong bekas kereta/rel; kanji header jadi 温泉・桜・富士. Isi itinerary shinkansen Tokyo–Odawara 3 Jan tidak berubah
