@@ -3545,3 +3545,34 @@ function renderBookScene(){
   setInterval(renderBookScene,1500);
 })();
 
+/* ===== Siluet jalur subway & shinkansen interaktif (warna resmi jalur) ===== */
+const RAIL_LINES=[
+ {id:"yamanote",name:"JR Yamanote Line",jp:"山手線",color:"#80c241",info:"Lingkaran hijau JR mengelilingi pusat Tokyo: Ueno, Akihabara, Tokyo, Hamamatsucho, Shinagawa, Shibuya, Shinjuku, Ikebukuro.",d:"M260 42 a118 72 0 1 1 -0.1 0",stations:[[260,42,"Ueno"],[378,114,"Tokyo"],[300,182,"Hamamatsucho"],[150,176,"Shibuya"],[142,70,"Shinjuku"]]},
+ {id:"chuo",name:"JR Chuo Line",jp:"中央線",color:"#f15a22",info:"Garis oranye membelah lingkaran Yamanote dari Tokyo ke Shinjuku lalu ke barat.",d:"M40 96 L480 96",stations:[[142,96,"Shinjuku"],[378,96,"Tokyo"]]},
+ {id:"ginza",name:"Tokyo Metro Ginza Line",jp:"銀座線",color:"#f39700",info:"Jalur subway tertua Jepang (1927), oranye: Shibuya – Ginza – Ueno – Asakusa. Berguna untuk Bab Asakusa.",d:"M90 196 C190 150 300 128 430 58",stations:[[90,196,"Shibuya"],[300,124,"Ginza"],[430,58,"Asakusa"]]},
+ {id:"marunouchi",name:"Tokyo Metro Marunouchi Line",jp:"丸ノ内線",color:"#e60012",info:"Jalur merah melengkung: Ikebukuro – Tokyo – Ginza – Shinjuku.",d:"M170 30 C250 90 330 96 390 130 C330 170 220 168 140 128",stations:[[170,30,"Ikebukuro"],[390,130,"Tokyo"],[140,128,"Shinjuku"]]},
+ {id:"asakusa",name:"Toei Asakusa Line",jp:"浅草線",color:"#e85298",info:"Jalur rose Toei: Asakusa – Nihombashi – Sengakuji – Nishi-magome, tersambung ke arah bandara.",d:"M430 58 C380 110 330 150 250 206",stations:[[430,58,"Asakusa"],[250,206,"Sengakuji"]]},
+ {id:"oedo",name:"Toei Oedo Line",jp:"大江戸線",color:"#b6007a",info:"Lingkaran magenta Toei, berguna ke Daimon/Zojo-ji dan Ryogoku.",d:"M260 66 a92 58 0 1 1 -0.1 0",stations:[[330,112,"Daimon"],[190,80,"Shinjuku"]]},
+ {id:"tohoku",name:"Tohoku Shinkansen",jp:"東北新幹線",color:"#2e7d6b",info:"Shinkansen ke utara dari Tokyo/Ueno lewat Omiya dan Utsunomiya — arah Nikko dan Koga-mu.",d:"M378 114 C400 76 430 44 486 14",stations:[[378,114,"Tokyo"],[430,52,"Ueno"],[486,14,"Utsunomiya"]]},
+ {id:"utsunomiya",name:"JR Utsunomiya Line",jp:"宇都宮線",color:"#f68b1e",info:"Jalur utama perjalananmu: Ueno – Omiya – Koga – Oyama – Utsunomiya, lanjut Nikko Line.",d:"M430 52 C420 34 452 22 500 30",stations:[[430,52,"Ueno"],[468,34,"Koga"]]},
+ {id:"keisei",name:"Keisei Main Line",jp:"京成本線",color:"#1b4f9c",info:"Keisei-Ueno ke Narita Airport — jalur tiba dan pulangmu.",d:"M430 52 C462 72 486 96 506 132",stations:[[430,52,"Keisei-Ueno"],[506,132,"Narita"]]}
+];
+let railActive="yamanote";
+function renderRailBg(){
+  const box=document.getElementById("rail-bg"); if(!box) return;
+  const paths=RAIL_LINES.map(l=>{
+    const on=l.id===railActive;
+    const dots=l.stations.map(s=>`<circle cx="${s[0]}" cy="${s[1]}" r="${on?5:3.5}" fill="#faf8f2" stroke="${l.color}" stroke-width="2.5"/>${on?`<text x="${s[0]+8}" y="${s[1]-7}" font-size="11" fill="#3a3630">${s[2]}</text>`:""}`).join("");
+    return `<path id="rail-${l.id}" d="${l.d}" fill="none" stroke="${l.color}" stroke-width="${on?6:3}" stroke-linecap="round" opacity="${on?0.95:0.28}" style="cursor:pointer" data-rail="${l.id}"><title>${l.name}</title></path>${dots}${on?`<circle r="6" fill="${l.color}" stroke="#fff" stroke-width="2"><animateMotion dur="7s" repeatCount="indefinite" path="${l.d}"/></circle>`:""}`;
+  }).join("");
+  box.innerHTML=`<svg viewBox="0 0 520 230" style="width:100%;height:auto;display:block;background:radial-gradient(circle at 50% 45%,#fffdf6,#f3ecdb)">${paths}<text x="26" y="222" font-size="11" letter-spacing="4" fill="#a79c8a">TOKYO · KANTO</text></svg>`;
+  box.querySelectorAll("[data-rail]").forEach(p=>p.addEventListener("click",()=>{railActive=p.getAttribute("data-rail");renderRailBg();}));
+  const l=RAIL_LINES.find(x=>x.id===railActive);
+  const info=document.getElementById("rail-info");
+  if(info&&l) info.innerHTML=`<strong style="color:${l.color}">${l.jp} · ${l.name}</strong><br>${l.info}`;
+  const chips=document.getElementById("rail-chips");
+  if(chips) chips.innerHTML=RAIL_LINES.map(x=>`<button type="button" data-rail-chip="${x.id}" style="border:1.5px solid ${x.color};color:${x.id===railActive?"#fff":x.color};background:${x.id===railActive?x.color:"transparent"};border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700;cursor:pointer;">${x.jp}</button>`).join("");
+  chips?.querySelectorAll("[data-rail-chip]").forEach(b=>b.addEventListener("click",()=>{railActive=b.getAttribute("data-rail-chip");renderRailBg();}));
+}
+renderRailBg();
+

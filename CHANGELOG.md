@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.27 — 18 Desember 2026
+- Siluet jalur subway Tokyo & shinkansen interaktif: warna resmi jalur, ketuk jalur/kereta berjalan, info guna tiap jalur
+
 ## 3.26 — 18 Desember 2026
 - Animasi interaktif cerita di setiap bab: adegan SVG zen/emaki per hari, ketuk untuk melanjutkan cerita bab itu
 
