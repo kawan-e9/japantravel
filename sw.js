@@ -1,5 +1,5 @@
 /* Japan Winter Field Guide — offline cache (stale-while-revalidate) */
-const CACHE = "japan-winter-guide-v325-sanga";
+const CACHE = "japan-winter-guide-v326-animasi";
 const CORE = ["./", "./index.html", "./style.css", "./app.js", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", event => {

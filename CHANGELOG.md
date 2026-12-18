@@ -1,5 +1,8 @@
 # Changelog
 
+## 3.26 — 18 Desember 2026
+- Animasi interaktif cerita di setiap bab: adegan SVG zen/emaki per hari, ketuk untuk melanjutkan cerita bab itu
+
 ## 3.24 — 18 Desember 2026
 - Kartu bab dan Buku Stempel mengikuti bahasa zen sampul (kertas krem, ruang napas)
 

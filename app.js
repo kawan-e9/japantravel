@@ -3503,3 +3503,45 @@ function bookGo(day){
   setInterval(renderBookChapter,1500);
 })();
 
+/* ===== Animasi interaktif cerita tiap bab (emaki/zen, ketuk adegan) ===== */
+const BOOK_SCENES=[
+ {cap:["Ketuk adegannya — pesawat menyeberang langit musim dingin.","Mendarat di Narita, kereta menuju Koga.","Di stasiun, kawan menunggu. Benang mulai dirajut lagi."],
+  svg:`<svg viewBox="0 0 520 190" style="width:100%;height:auto;display:block"><circle cx="448" cy="42" r="22" fill="#c73e2e" opacity=".85"/><g class="sc-drift" fill="#d8d0bf"><ellipse cx="110" cy="48" rx="52" ry="12"/><ellipse cx="330" cy="34" rx="42" ry="10"/></g><g class="sc-float"><path d="M120 108 L400 78 L430 92 L160 126 L132 142 L150 118 Z" fill="#3a3630"/><path d="M250 96 L292 62 L308 64 L292 92 Z" fill="#6f675c"/></g><path d="M40 164 Q140 148 240 164 T440 164 T560 164" fill="none" stroke="#8a8172" stroke-width="2"/><text x="36" y="52" font-size="15" letter-spacing="6" fill="#9a9184">到着</text></svg>`},
+ {cap:["Ketuk sungainya — Sungai Tone mengalir pelan.","Sekiyado di seberang, hari yang tenang.","Sore berendam, malam masak bersama kawan."],
+  svg:`<svg viewBox="0 0 520 190" style="width:100%;height:auto;display:block"><path d="M330 128 L392 62 L454 128 Z" fill="#33526b" opacity=".8"/><rect x="384" y="44" width="16" height="22" fill="#3a3630"/><g class="sc-wave" fill="none" stroke="#2e6f8e" stroke-width="3" stroke-linecap="round"><path d="M-20 146 Q40 132 100 146 T220 146 T340 146 T460 146 T580 146"/><path d="M-20 168 Q40 154 100 168 T220 168 T340 168 T460 168 T580 168" opacity=".55"/></g><g class="sc-float"><circle cx="96" cy="76" r="20" fill="#c73e2e" opacity=".85"/></g><text x="36" y="44" font-size="15" letter-spacing="6" fill="#9a9184">古河</text></svg>`},
+ {cap:["Ketuk gerbangnya — Yomeimon berkilau di antara cedar.","Jembatan Shinkyo merah di atas sungai gunung.","Salju tipis, udara pegunungan yang jernih."],
+  svg:`<svg viewBox="0 0 520 190" style="width:100%;height:auto;display:block"><g fill="#33526b" opacity=".75"><path d="M52 160 L84 52 L116 160 Z"/><path d="M404 160 L436 52 L468 160 Z"/></g><g class="sc-glow"><rect x="196" y="62" width="128" height="98" fill="#b8860b" opacity=".9"/><path d="M182 66 L260 30 L338 66 Z" fill="#8c2f26"/><rect x="242" y="104" width="36" height="56" fill="#3a3630"/></g><g fill="#fff"><circle class="sc-snow" cx="150" cy="34" r="4"/><circle class="sc-snow" cx="260" cy="22" r="3" style="animation-delay:1.2s"/><circle class="sc-snow" cx="370" cy="38" r="4" style="animation-delay:2s"/></g><path d="M40 172 Q260 150 480 172" fill="none" stroke="#b6362b" stroke-width="5"/><text x="36" y="44" font-size="15" letter-spacing="6" fill="#9a9184">日光</text></svg>`},
+ {cap:["Ketuk lampionnya — Kaminarimon menyala.","Pagi pasar ikan, siang lorong tua Asakusa.","Sore Akihabara, lalu pulang ke Koga."],
+  svg:`<svg viewBox="0 0 520 190" style="width:100%;height:auto;display:block"><rect x="150" y="34" width="220" height="14" rx="6" fill="#3a3630"/><g class="sc-swing"><rect x="256" y="48" width="8" height="18" fill="#3a3630"/><ellipse cx="260" cy="104" rx="46" ry="40" fill="#b6362b"/><text x="260" y="114" text-anchor="middle" font-size="26" fill="#faf8f2" font-weight="700">雷門</text></g><g class="sc-glow" fill="#f4a259"><circle cx="110" cy="120" r="10"/><circle cx="410" cy="120" r="10"/></g><path d="M40 168 H480" stroke="#8a8172" stroke-width="2"/><text x="36" y="44" font-size="15" letter-spacing="6" fill="#9a9184">浅草</text></svg>`},
+ {cap:["Ketuk loncengnya — Joya no Kane berbunyi.","Malam terakhir tahun ini, bertemu kawan.","108 bunyi lonceng, tahun baru dimulai bersih."],
+  svg:`<svg viewBox="0 0 520 190" style="width:100%;height:auto;display:block"><circle cx="448" cy="40" r="18" fill="#e8dfc8"/><rect x="180" y="26" width="160" height="12" rx="5" fill="#3a3630"/><g class="sc-swing"><rect x="256" y="38" width="8" height="16" fill="#3a3630"/><path d="M216 128 Q216 62 260 54 Q304 62 304 128 L316 146 H204 Z" fill="#6f675c"/><rect x="204" y="146" width="112" height="10" fill="#3a3630"/></g><g class="sc-glow" fill="#f4a259"><circle cx="110" cy="140" r="7"/><circle cx="410" cy="140" r="7"/></g><text x="36" y="44" font-size="15" letter-spacing="6" fill="#9a9184">除夜</text></svg>`},
+ {cap:["Ketuk kucingnya — maneki-neko melambai.","Hari pertama tahun baru, doa yang tenang.","Gotoku-ji dan barisan kucing keberuntungan."],
+  svg:`<svg viewBox="0 0 520 190" style="width:100%;height:auto;display:block"><g class="sc-float"><ellipse cx="260" cy="122" rx="52" ry="44" fill="#faf8f2" stroke="#d8d0bf" stroke-width="2"/><circle cx="260" cy="72" r="34" fill="#faf8f2" stroke="#d8d0bf" stroke-width="2"/><path d="M234 52 L228 30 L250 42 Z M286 52 L292 30 L270 42 Z" fill="#faf8f2" stroke="#d8d0bf" stroke-width="2"/><circle cx="248" cy="70" r="4" fill="#3a3630"/><circle cx="272" cy="70" r="4" fill="#3a3630"/><ellipse cx="260" cy="82" rx="6" ry="4" fill="#e88ca0"/><g class="sc-swing"><ellipse cx="312" cy="76" rx="14" ry="24" fill="#faf8f2" stroke="#d8d0bf" stroke-width="2"/></g><circle cx="260" cy="122" r="13" fill="#b8860b"/></g><g fill="#e88ca0" opacity=".8"><circle cx="120" cy="60" r="12"/><circle cx="146" cy="46" r="9"/><circle cx="400" cy="56" r="11"/></g><text x="36" y="44" font-size="15" letter-spacing="6" fill="#9a9184">元日</text></svg>`},
+ {cap:["Ketuk balkonnya — bendera kecil berkibar.","新年一般参賀, Kaisar menyapa dari balkon Chowa-den.","Tujuan kedua tercapai, dengan tenang dan hormat."],
+  svg:`<svg viewBox="0 0 520 190" style="width:100%;height:auto;display:block"><path d="M120 168 L190 92 L330 92 L400 168 Z" fill="#33526b" opacity=".85"/><rect x="176" y="70" width="168" height="26" fill="#3a3630"/><path d="M164 72 L260 40 L356 72 Z" fill="#6f675c"/><g class="sc-wave"><rect x="228" y="104" width="64" height="38" fill="#faf8f2"/><circle cx="260" cy="123" r="11" fill="#c73e2e"/></g><g class="sc-glow" fill="#b8860b"><circle cx="120" cy="60" r="5"/><circle cx="400" cy="60" r="5"/><circle cx="260" cy="26" r="5"/></g><text x="36" y="44" font-size="15" letter-spacing="6" fill="#9a9184">皇居</text></svg>`},
+ {cap:["Ketuk gelombangnya — angin laut Kamakura.","Buddha besar duduk tenang sejak berabad lalu.","Kuil di bukit, laut di kejauhan."],
+  svg:`<svg viewBox="0 0 520 190" style="width:100%;height:auto;display:block"><g class="sc-float"><circle cx="260" cy="66" r="26" fill="#5b8c5a"/><path d="M196 160 Q210 96 260 92 Q310 96 324 160 Z" fill="#5b8c5a" opacity=".9"/></g><g class="sc-wave" fill="none" stroke="#2e6f8e" stroke-width="3" stroke-linecap="round"><path d="M-20 168 Q40 154 100 168 T220 168 T340 168 T460 168 T580 168"/></g><circle cx="440" cy="44" r="20" fill="#c73e2e" opacity=".85"/><text x="36" y="44" font-size="15" letter-spacing="6" fill="#9a9184">鎌倉</text></svg>`},
+ {cap:["Ketuk uapnya — onsen Hakone mengepul.","Fuji mengintip dari kejauhan, bersalju.","Berendam, badan hangat, hati pelan."],
+  svg:`<svg viewBox="0 0 520 190" style="width:100%;height:auto;display:block"><path d="M110 150 L260 44 L410 150 Z" fill="#33526b" opacity=".85"/><path d="M218 78 L260 44 L302 78 L282 92 L260 80 L238 92 Z" fill="#fff"/><g fill="none" stroke="#a79c8a" stroke-width="4" stroke-linecap="round"><path class="sc-steam" d="M190 166 q-8-14 0-26"/><path class="sc-steam" d="M260 168 q-8-14 0-26" style="animation-delay:1s"/><path class="sc-steam" d="M330 166 q-8-14 0-26" style="animation-delay:2s"/></g><ellipse cx="260" cy="172" rx="170" ry="12" fill="#2e6f8e" opacity=".55"/><text x="36" y="44" font-size="15" letter-spacing="6" fill="#9a9184">箱根</text></svg>`},
+ {cap:["Ketuk adegannya — bab penutup dimulai.","Ransel penuh cerita, stempel terakhir menanti.","Benang yang terputus, kini terajut lagi."],
+  svg:`<svg viewBox="0 0 520 190" style="width:100%;height:auto;display:block"><circle cx="260" cy="92" r="52" fill="none" stroke="#3a3630" stroke-width="5" stroke-linecap="round" stroke-dasharray="300 40" opacity=".85" class="sc-float"/><circle cx="260" cy="92" r="9" fill="#b6362b"/><g class="sc-drift" fill="#d8d0bf"><ellipse cx="110" cy="52" rx="46" ry="11"/><ellipse cx="410" cy="140" rx="52" ry="12"/></g><text x="260" y="172" text-anchor="middle" font-size="15" letter-spacing="8" fill="#9a9184">完結</text></svg>`}
+];
+let bcSceneTap=0, bcSceneDay=0;
+function renderBookScene(){
+  const box=document.getElementById("bc-scene"); if(!box) return;
+  const day=(typeof st!=="undefined"&&st.day)?st.day:1;
+  if(day!==bcSceneDay){ bcSceneDay=day; bcSceneTap=0; }
+  const sc=BOOK_SCENES[day-1];
+  box.innerHTML=sc.svg;
+  const cap=document.getElementById("bc-scene-cap");
+  if(cap) cap.textContent=sc.cap[Math.min(bcSceneTap,sc.cap.length-1)];
+}
+(function(){
+  const box=document.getElementById("bc-scene"); if(!box) return;
+  const tap=()=>{ bcSceneTap++; renderBookScene(); box.classList.remove("sc-tapped"); void box.offsetWidth; box.classList.add("sc-tapped"); };
+  box.addEventListener("click",tap);
+  box.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); tap(); } });
+  renderBookScene();
+  setInterval(renderBookScene,1500);
+})();
+
